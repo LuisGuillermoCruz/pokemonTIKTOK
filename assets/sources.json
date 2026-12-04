@@ -1,0 +1,72 @@
+{
+  "retrieved": "2026-12-03",
+  "provider": "Pokémon Database",
+  "attribution": "Pokémon images & names © Nintendo / Game Freak. Sprite hosting: Pokémon Database.",
+  "galleries": [
+    "https://pokemondb.net/sprites/venusaur",
+    "https://pokemondb.net/sprites/charizard"
+  ],
+  "note": "Los PNG de Let's Go tienen un solo cuadro. Los GIF de Black/White incluyen animación de reposo en bucle, no secuencias de caminar ni de ataques específicos. Los frontales miran hacia la izquierda; invertir horizontalmente el luchador del lado izquierdo para que mire al rival.",
+  "files": [
+    {
+      "file": "venusaur.png",
+      "url": "https://img.pokemondb.net/sprites/lets-go-pikachu-eevee/normal/venusaur.png",
+      "game": "Let's Go Pikachu / Let's Go Eevee",
+      "animated": false,
+      "view": "front",
+      "width": 112,
+      "height": 112,
+      "frames": 1
+    },
+    {
+      "file": "charizard.png",
+      "url": "https://img.pokemondb.net/sprites/lets-go-pikachu-eevee/normal/charizard.png",
+      "game": "Let's Go Pikachu / Let's Go Eevee",
+      "animated": false,
+      "view": "front",
+      "width": 112,
+      "height": 112,
+      "frames": 1
+    },
+    {
+      "file": "venusaur.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/normal/venusaur.gif",
+      "game": "Black / White",
+      "animated": true,
+      "view": "front",
+      "width": 86,
+      "height": 71,
+      "frames": 167
+    },
+    {
+      "file": "venusaur-back.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/venusaur.gif",
+      "game": "Black / White",
+      "animated": true,
+      "view": "back",
+      "width": 89,
+      "height": 63,
+      "frames": 167
+    },
+    {
+      "file": "charizard.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/normal/charizard.gif",
+      "game": "Black / White",
+      "animated": true,
+      "view": "front",
+      "width": 89,
+      "height": 91,
+      "frames": 143
+    },
+    {
+      "file": "charizard-back.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/charizard.gif",
+      "game": "Black / White",
+      "animated": true,
+      "view": "back",
+      "width": 98,
+      "height": 83,
+      "frames": 143
+    }
+  ]
+}

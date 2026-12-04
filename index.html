@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111b17">
+  <title>Poké Arena · Atrapa y combate</title>
+  <link rel="icon" href="assets/venusaur.png">
+  <link rel="stylesheet" href="rounds.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="/"><span class="pokeball" aria-hidden="true"></span>POKÉ<span>ARENA</span><small>LIVE LAB</small></a><div class="connection"><i id="connection-dot"></i><span id="connection-label">Conectando…</span></div><a class="stream-link" href="?overlay=1" target="_blank" rel="noopener">Vista para stream</a></header>
+  <main class="workspace">
+    <section class="game-column" aria-label="Ronda Pokémon">
+      <div class="page-heading"><div><p class="eyebrow">KANTO + JOHTO · 251 POKÉMON</p><h1>Atrapa. Combate. Celebra<span>.</span></h1></div><span class="local-badge">PRUEBA LOCAL</span></div>
+      <div class="screen-frame"><div class="game-screen" id="game-screen" data-phase="capture">
+        <div class="screen-grain" aria-hidden="true"></div>
+        <div class="scene-header"><span class="scene-brand"><span class="pokeball tiny" aria-hidden="true"></span>POKÉ ARENA</span><span class="round-pill">RONDA <strong id="round-number">01</strong></span></div>
+
+        <section class="lobby-scene" id="lobby-scene" aria-labelledby="lobby-title">
+          <div class="lobby-heading"><span class="phase-tag"><i></i>CAPTURAS ABIERTAS</span><h2 id="lobby-title">Da <em>50 tap taps</em><br>y atrapa un Pokémon.</h2><p>Tu próximo luchador está por aparecer.</p></div>
+          <div class="lobby-roster-heading"><span>LOS PARTICIPANTES</span><strong><span id="lobby-count">0</span> / 10</strong></div>
+          <div class="capture-grid" id="capture-grid" aria-label="Diez espacios para Pokémon"></div>
+          <div class="screen-progress"><div><span>PRÓXIMA CAPTURA</span><strong id="screen-progress-value">0 / 50</strong></div><div class="screen-progress-track"><span id="screen-progress-bar"></span></div><p id="screen-progress-help">Faltan 50 tap taps para el siguiente Pokémon.</p></div>
+          <div class="idle-notice"><span class="clock-icon" aria-hidden="true">◷</span><div><strong id="idle-time">02:00</strong><span id="idle-note">Sin tap taps, entrarán 2 Pokémon del streamer.</span></div></div>
+        </section>
+
+        <section class="battle-scene" id="battle-scene" aria-label="Duelo de Pokémon" hidden>
+          <div class="battle-hud"><span class="phase-tag battle-phase"><i></i>DUELO EN CURSO</span><div class="alive-counter"><strong id="alive-count">10</strong><span id="alive-label">EN PIE</span></div></div>
+          <div class="arena-camera" id="arena-camera"><svg class="field-lines" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true"><path d="M55 180H545V800H55Z"/><path d="M55 490H545"/><circle cx="300" cy="490" r="125"/><circle cx="300" cy="490" r="94"/><path class="field-center" d="M300 365V615M175 490H425"/><path class="field-corner" d="M55 225V180h45M500 180h45v45M545 755v45h-45M100 800H55v-45"/></svg><div class="fighter-layer" id="fighter-layer"></div><svg id="effects" class="effects" viewBox="0 0 600 900" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          <div class="battle-event" id="battle-event" role="status">El duelo está por comenzar.</div>
+          <div class="battle-footer"><span>SOLO UNO SERÁ EL GANADOR</span><strong id="battle-eliminated">0 eliminados</strong></div>
+        </section>
+
+        <section class="countdown-scene" id="countdown-scene" aria-label="Cuenta regresiva" hidden><div class="countdown-content"><span class="phase-tag">¡PARTICIPANTES LISTOS!</span><h2>El duelo comienza en</h2><strong id="countdown-number">10</strong><p id="countdown-roster-count">10 Pokémon. Un solo ganador.</p><span class="closed-tag">CAPTURAS CERRADAS</span></div></section>
+
+        <section class="winner-scene" id="winner-scene" aria-label="Ganador de la ronda" hidden><div class="winner-heading"><span class="winner-crown" aria-hidden="true">♛</span><p>ÚLTIMO EN PIE</p><h2>¡Tenemos ganador!</h2></div><div class="winner-details"><span class="winner-round" id="winner-round">CAMPEÓN DE LA RONDA 01</span><h3 id="winner-name">Pokémon</h3><p id="winner-owner">Entrenador</p><div class="winner-stats" id="winner-stats"></div><span class="next-round" id="next-round">Nueva ronda en 8 s</span></div><div class="confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+
+        <div class="waiting-screen" id="waiting-screen"><span class="pokeball" aria-hidden="true"></span><h2>Preparando la arena</h2><p id="waiting-message">Conectando con el servidor local…</p></div>
+      </div></div>
+      <div class="screen-caption"><span>10 espacios · un solo ganador</span><span>Capturas cada 50 tap taps</span></div>
+    </section>
+
+    <aside class="control-column" aria-label="Controles de la prueba">
+      <section class="panel capture-panel"><div class="panel-heading"><h2>Prueba las capturas</h2><span class="simulation-tag">SIMULADAS</span></div><p class="panel-description" id="capture-description">Cada 50 tap taps se llena un espacio. El duelo comienza al reunir diez Pokémon.</p><label class="input-label" for="participant-name">Nombre del participante</label><input id="participant-name" class="text-input" maxlength="40" value="Jugador 1" autocomplete="off"><div class="tap-progress-heading"><div><strong id="tap-progress">0</strong><span> / 50</span></div><span id="tap-remaining">Faltan 50</span></div><div class="tap-meter" id="tap-meter" role="progressbar" aria-label="Progreso de captura" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0"><span id="tap-progress-bar"></span></div><div class="tap-buttons"><button data-taps="1"><span aria-hidden="true">♥</span> +1 tap</button><button data-taps="10">+10</button><button data-taps="50">+50</button></div><div class="capture-lock" id="capture-lock" hidden>Capturas cerradas. Espera a la siguiente ronda.</div><div class="tap-stats"><span><strong id="tap-total">0</strong> tap taps</span><span><strong id="slot-total">0 / 10</strong> espacios</span></div></section>
+      <section class="panel round-panel"><div class="panel-heading"><h2>Esta ronda</h2><span class="status-badge" id="phase-label">CAPTURA</span></div><div class="round-summary"><div><strong id="round-participants">0</strong><span>participantes</span></div><div><strong id="round-attacks">0</strong><span>ataques</span></div><div><strong id="round-defeats">0</strong><span>eliminados</span></div></div><p class="round-event" id="round-event">Esperando la primera captura.</p><div class="previous-winner" id="previous-winner" hidden><img id="previous-winner-image" alt=""><div><span>CAMPEÓN ANTERIOR</span><strong id="previous-winner-name"></strong><small id="previous-winner-owner"></small></div></div></section>
+      <section class="panel settings-panel"><div class="panel-heading"><h2>Pokémon del streamer</h2><span class="idle-badge">2 MIN</span></div><p class="panel-description">Tras dos minutos sin tap taps, entrarán dos Pokémon si no hay ninguno, o uno si solo hay un participante. Si ya hay dos o más, comienza el duelo con los inscritos.</p><form id="streamer-form"><label class="input-label" for="streamer-name">Nombre del streamer</label><div class="input-action"><input id="streamer-name" class="text-input" maxlength="40" value="Streamer" required autocomplete="off"><button type="submit">Guardar</button></div><p id="settings-status" class="settings-status" role="status">Ese nombre aparecerá en sus Pokémon.</p></form></section>
+      <section class="panel rules-panel"><h2>Así se juega</h2><ol><li>Da 50 tap taps para atrapar un Pokémon.</li><li>Al completar los diez espacios, comienza una cuenta de 10 segundos.</li><li>Los inscritos se enfrentan sin reapariciones ni nuevos ingresos.</li><li>El último en pie celebra y comienza otra ronda.</li></ol><a class="source-link" href="https://pokemondb.net/sprites" target="_blank" rel="noopener">Ver los sprites en Pokémon Database</a></section>
+      <div class="session-footer"><span>Sin conexión real a TikTok</span><button id="reset">Reiniciar ronda</button></div>
+    </aside>
+  </main>
+  <footer class="site-footer"><span>Poké Arena · prueba local para Mac y Windows</span><a href="README.md" target="_blank">Guía de uso</a></footer>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

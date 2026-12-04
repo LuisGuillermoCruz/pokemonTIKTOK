@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.local/
+.codex/
+.agents/
+.aws/
+*.part
+*.tmp
+npm-debug.log*

@@ -1,0 +1,9 @@
+{
+  "name": "pokemon-animation-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prueba local de sprites y movimientos Pokémon para Mac y Windows",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.mjs --open", "test": "node --test server.test.mjs taps.test.mjs battle.test.mjs rounds.test.mjs" }
+}

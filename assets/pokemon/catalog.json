@@ -1,0 +1,2010 @@
+[
+  {
+    "slug": "bulbasaur",
+    "name": "Bulbasaur",
+    "id": 1,
+    "generation": 1,
+    "sprite": "assets/pokemon/bulbasaur.gif",
+    "animated": true
+  },
+  {
+    "slug": "ivysaur",
+    "name": "Ivysaur",
+    "id": 2,
+    "generation": 1,
+    "sprite": "assets/pokemon/ivysaur.gif",
+    "animated": true
+  },
+  {
+    "slug": "venusaur",
+    "name": "Venusaur",
+    "id": 3,
+    "generation": 1,
+    "sprite": "assets/pokemon/venusaur.gif",
+    "animated": true
+  },
+  {
+    "slug": "charmander",
+    "name": "Charmander",
+    "id": 4,
+    "generation": 1,
+    "sprite": "assets/pokemon/charmander.gif",
+    "animated": true
+  },
+  {
+    "slug": "charmeleon",
+    "name": "Charmeleon",
+    "id": 5,
+    "generation": 1,
+    "sprite": "assets/pokemon/charmeleon.gif",
+    "animated": true
+  },
+  {
+    "slug": "charizard",
+    "name": "Charizard",
+    "id": 6,
+    "generation": 1,
+    "sprite": "assets/pokemon/charizard.gif",
+    "animated": true
+  },
+  {
+    "slug": "squirtle",
+    "name": "Squirtle",
+    "id": 7,
+    "generation": 1,
+    "sprite": "assets/pokemon/squirtle.gif",
+    "animated": true
+  },
+  {
+    "slug": "wartortle",
+    "name": "Wartortle",
+    "id": 8,
+    "generation": 1,
+    "sprite": "assets/pokemon/wartortle.gif",
+    "animated": true
+  },
+  {
+    "slug": "blastoise",
+    "name": "Blastoise",
+    "id": 9,
+    "generation": 1,
+    "sprite": "assets/pokemon/blastoise.gif",
+    "animated": true
+  },
+  {
+    "slug": "caterpie",
+    "name": "Caterpie",
+    "id": 10,
+    "generation": 1,
+    "sprite": "assets/pokemon/caterpie.gif",
+    "animated": true
+  },
+  {
+    "slug": "metapod",
+    "name": "Metapod",
+    "id": 11,
+    "generation": 1,
+    "sprite": "assets/pokemon/metapod.gif",
+    "animated": true
+  },
+  {
+    "slug": "butterfree",
+    "name": "Butterfree",
+    "id": 12,
+    "generation": 1,
+    "sprite": "assets/pokemon/butterfree.gif",
+    "animated": true
+  },
+  {
+    "slug": "weedle",
+    "name": "Weedle",
+    "id": 13,
+    "generation": 1,
+    "sprite": "assets/pokemon/weedle.gif",
+    "animated": true
+  },
+  {
+    "slug": "kakuna",
+    "name": "Kakuna",
+    "id": 14,
+    "generation": 1,
+    "sprite": "assets/pokemon/kakuna.gif",
+    "animated": true
+  },
+  {
+    "slug": "beedrill",
+    "name": "Beedrill",
+    "id": 15,
+    "generation": 1,
+    "sprite": "assets/pokemon/beedrill.gif",
+    "animated": true
+  },
+  {
+    "slug": "pidgey",
+    "name": "Pidgey",
+    "id": 16,
+    "generation": 1,
+    "sprite": "assets/pokemon/pidgey.gif",
+    "animated": true
+  },
+  {
+    "slug": "pidgeotto",
+    "name": "Pidgeotto",
+    "id": 17,
+    "generation": 1,
+    "sprite": "assets/pokemon/pidgeotto.gif",
+    "animated": true
+  },
+  {
+    "slug": "pidgeot",
+    "name": "Pidgeot",
+    "id": 18,
+    "generation": 1,
+    "sprite": "assets/pokemon/pidgeot.gif",
+    "animated": true
+  },
+  {
+    "slug": "rattata",
+    "name": "Rattata",
+    "id": 19,
+    "generation": 1,
+    "sprite": "assets/pokemon/rattata.gif",
+    "animated": true
+  },
+  {
+    "slug": "raticate",
+    "name": "Raticate",
+    "id": 20,
+    "generation": 1,
+    "sprite": "assets/pokemon/raticate.gif",
+    "animated": true
+  },
+  {
+    "slug": "spearow",
+    "name": "Spearow",
+    "id": 21,
+    "generation": 1,
+    "sprite": "assets/pokemon/spearow.gif",
+    "animated": true
+  },
+  {
+    "slug": "fearow",
+    "name": "Fearow",
+    "id": 22,
+    "generation": 1,
+    "sprite": "assets/pokemon/fearow.gif",
+    "animated": true
+  },
+  {
+    "slug": "ekans",
+    "name": "Ekans",
+    "id": 23,
+    "generation": 1,
+    "sprite": "assets/pokemon/ekans.gif",
+    "animated": true
+  },
+  {
+    "slug": "arbok",
+    "name": "Arbok",
+    "id": 24,
+    "generation": 1,
+    "sprite": "assets/pokemon/arbok.gif",
+    "animated": true
+  },
+  {
+    "slug": "pikachu",
+    "name": "Pikachu",
+    "id": 25,
+    "generation": 1,
+    "sprite": "assets/pokemon/pikachu.gif",
+    "animated": true
+  },
+  {
+    "slug": "raichu",
+    "name": "Raichu",
+    "id": 26,
+    "generation": 1,
+    "sprite": "assets/pokemon/raichu.gif",
+    "animated": true
+  },
+  {
+    "slug": "sandshrew",
+    "name": "Sandshrew",
+    "id": 27,
+    "generation": 1,
+    "sprite": "assets/pokemon/sandshrew.gif",
+    "animated": true
+  },
+  {
+    "slug": "sandslash",
+    "name": "Sandslash",
+    "id": 28,
+    "generation": 1,
+    "sprite": "assets/pokemon/sandslash.gif",
+    "animated": true
+  },
+  {
+    "slug": "nidoran-f",
+    "name": "Nidoran♀",
+    "id": 29,
+    "generation": 1,
+    "sprite": "assets/pokemon/nidoran-f.gif",
+    "animated": true
+  },
+  {
+    "slug": "nidorina",
+    "name": "Nidorina",
+    "id": 30,
+    "generation": 1,
+    "sprite": "assets/pokemon/nidorina.gif",
+    "animated": true
+  },
+  {
+    "slug": "nidoqueen",
+    "name": "Nidoqueen",
+    "id": 31,
+    "generation": 1,
+    "sprite": "assets/pokemon/nidoqueen.gif",
+    "animated": true
+  },
+  {
+    "slug": "nidoran-m",
+    "name": "Nidoran♂",
+    "id": 32,
+    "generation": 1,
+    "sprite": "assets/pokemon/nidoran-m.gif",
+    "animated": true
+  },
+  {
+    "slug": "nidorino",
+    "name": "Nidorino",
+    "id": 33,
+    "generation": 1,
+    "sprite": "assets/pokemon/nidorino.gif",
+    "animated": true
+  },
+  {
+    "slug": "nidoking",
+    "name": "Nidoking",
+    "id": 34,
+    "generation": 1,
+    "sprite": "assets/pokemon/nidoking.gif",
+    "animated": true
+  },
+  {
+    "slug": "clefairy",
+    "name": "Clefairy",
+    "id": 35,
+    "generation": 1,
+    "sprite": "assets/pokemon/clefairy.gif",
+    "animated": true
+  },
+  {
+    "slug": "clefable",
+    "name": "Clefable",
+    "id": 36,
+    "generation": 1,
+    "sprite": "assets/pokemon/clefable.gif",
+    "animated": true
+  },
+  {
+    "slug": "vulpix",
+    "name": "Vulpix",
+    "id": 37,
+    "generation": 1,
+    "sprite": "assets/pokemon/vulpix.gif",
+    "animated": true
+  },
+  {
+    "slug": "ninetales",
+    "name": "Ninetales",
+    "id": 38,
+    "generation": 1,
+    "sprite": "assets/pokemon/ninetales.gif",
+    "animated": true
+  },
+  {
+    "slug": "jigglypuff",
+    "name": "Jigglypuff",
+    "id": 39,
+    "generation": 1,
+    "sprite": "assets/pokemon/jigglypuff.gif",
+    "animated": true
+  },
+  {
+    "slug": "wigglytuff",
+    "name": "Wigglytuff",
+    "id": 40,
+    "generation": 1,
+    "sprite": "assets/pokemon/wigglytuff.gif",
+    "animated": true
+  },
+  {
+    "slug": "zubat",
+    "name": "Zubat",
+    "id": 41,
+    "generation": 1,
+    "sprite": "assets/pokemon/zubat.gif",
+    "animated": true
+  },
+  {
+    "slug": "golbat",
+    "name": "Golbat",
+    "id": 42,
+    "generation": 1,
+    "sprite": "assets/pokemon/golbat.gif",
+    "animated": true
+  },
+  {
+    "slug": "oddish",
+    "name": "Oddish",
+    "id": 43,
+    "generation": 1,
+    "sprite": "assets/pokemon/oddish.gif",
+    "animated": true
+  },
+  {
+    "slug": "gloom",
+    "name": "Gloom",
+    "id": 44,
+    "generation": 1,
+    "sprite": "assets/pokemon/gloom.gif",
+    "animated": true
+  },
+  {
+    "slug": "vileplume",
+    "name": "Vileplume",
+    "id": 45,
+    "generation": 1,
+    "sprite": "assets/pokemon/vileplume.gif",
+    "animated": true
+  },
+  {
+    "slug": "paras",
+    "name": "Paras",
+    "id": 46,
+    "generation": 1,
+    "sprite": "assets/pokemon/paras.gif",
+    "animated": true
+  },
+  {
+    "slug": "parasect",
+    "name": "Parasect",
+    "id": 47,
+    "generation": 1,
+    "sprite": "assets/pokemon/parasect.gif",
+    "animated": true
+  },
+  {
+    "slug": "venonat",
+    "name": "Venonat",
+    "id": 48,
+    "generation": 1,
+    "sprite": "assets/pokemon/venonat.gif",
+    "animated": true
+  },
+  {
+    "slug": "venomoth",
+    "name": "Venomoth",
+    "id": 49,
+    "generation": 1,
+    "sprite": "assets/pokemon/venomoth.gif",
+    "animated": true
+  },
+  {
+    "slug": "diglett",
+    "name": "Diglett",
+    "id": 50,
+    "generation": 1,
+    "sprite": "assets/pokemon/diglett.gif",
+    "animated": true
+  },
+  {
+    "slug": "dugtrio",
+    "name": "Dugtrio",
+    "id": 51,
+    "generation": 1,
+    "sprite": "assets/pokemon/dugtrio.gif",
+    "animated": true
+  },
+  {
+    "slug": "meowth",
+    "name": "Meowth",
+    "id": 52,
+    "generation": 1,
+    "sprite": "assets/pokemon/meowth.gif",
+    "animated": true
+  },
+  {
+    "slug": "persian",
+    "name": "Persian",
+    "id": 53,
+    "generation": 1,
+    "sprite": "assets/pokemon/persian.gif",
+    "animated": true
+  },
+  {
+    "slug": "psyduck",
+    "name": "Psyduck",
+    "id": 54,
+    "generation": 1,
+    "sprite": "assets/pokemon/psyduck.gif",
+    "animated": true
+  },
+  {
+    "slug": "golduck",
+    "name": "Golduck",
+    "id": 55,
+    "generation": 1,
+    "sprite": "assets/pokemon/golduck.gif",
+    "animated": true
+  },
+  {
+    "slug": "mankey",
+    "name": "Mankey",
+    "id": 56,
+    "generation": 1,
+    "sprite": "assets/pokemon/mankey.gif",
+    "animated": true
+  },
+  {
+    "slug": "primeape",
+    "name": "Primeape",
+    "id": 57,
+    "generation": 1,
+    "sprite": "assets/pokemon/primeape.gif",
+    "animated": true
+  },
+  {
+    "slug": "growlithe",
+    "name": "Growlithe",
+    "id": 58,
+    "generation": 1,
+    "sprite": "assets/pokemon/growlithe.gif",
+    "animated": true
+  },
+  {
+    "slug": "arcanine",
+    "name": "Arcanine",
+    "id": 59,
+    "generation": 1,
+    "sprite": "assets/pokemon/arcanine.gif",
+    "animated": true
+  },
+  {
+    "slug": "poliwag",
+    "name": "Poliwag",
+    "id": 60,
+    "generation": 1,
+    "sprite": "assets/pokemon/poliwag.gif",
+    "animated": true
+  },
+  {
+    "slug": "poliwhirl",
+    "name": "Poliwhirl",
+    "id": 61,
+    "generation": 1,
+    "sprite": "assets/pokemon/poliwhirl.gif",
+    "animated": true
+  },
+  {
+    "slug": "poliwrath",
+    "name": "Poliwrath",
+    "id": 62,
+    "generation": 1,
+    "sprite": "assets/pokemon/poliwrath.gif",
+    "animated": true
+  },
+  {
+    "slug": "abra",
+    "name": "Abra",
+    "id": 63,
+    "generation": 1,
+    "sprite": "assets/pokemon/abra.gif",
+    "animated": true
+  },
+  {
+    "slug": "kadabra",
+    "name": "Kadabra",
+    "id": 64,
+    "generation": 1,
+    "sprite": "assets/pokemon/kadabra.gif",
+    "animated": true
+  },
+  {
+    "slug": "alakazam",
+    "name": "Alakazam",
+    "id": 65,
+    "generation": 1,
+    "sprite": "assets/pokemon/alakazam.gif",
+    "animated": true
+  },
+  {
+    "slug": "machop",
+    "name": "Machop",
+    "id": 66,
+    "generation": 1,
+    "sprite": "assets/pokemon/machop.gif",
+    "animated": true
+  },
+  {
+    "slug": "machoke",
+    "name": "Machoke",
+    "id": 67,
+    "generation": 1,
+    "sprite": "assets/pokemon/machoke.gif",
+    "animated": true
+  },
+  {
+    "slug": "machamp",
+    "name": "Machamp",
+    "id": 68,
+    "generation": 1,
+    "sprite": "assets/pokemon/machamp.gif",
+    "animated": true
+  },
+  {
+    "slug": "bellsprout",
+    "name": "Bellsprout",
+    "id": 69,
+    "generation": 1,
+    "sprite": "assets/pokemon/bellsprout.gif",
+    "animated": true
+  },
+  {
+    "slug": "weepinbell",
+    "name": "Weepinbell",
+    "id": 70,
+    "generation": 1,
+    "sprite": "assets/pokemon/weepinbell.gif",
+    "animated": true
+  },
+  {
+    "slug": "victreebel",
+    "name": "Victreebel",
+    "id": 71,
+    "generation": 1,
+    "sprite": "assets/pokemon/victreebel.gif",
+    "animated": true
+  },
+  {
+    "slug": "tentacool",
+    "name": "Tentacool",
+    "id": 72,
+    "generation": 1,
+    "sprite": "assets/pokemon/tentacool.gif",
+    "animated": true
+  },
+  {
+    "slug": "tentacruel",
+    "name": "Tentacruel",
+    "id": 73,
+    "generation": 1,
+    "sprite": "assets/pokemon/tentacruel.gif",
+    "animated": true
+  },
+  {
+    "slug": "geodude",
+    "name": "Geodude",
+    "id": 74,
+    "generation": 1,
+    "sprite": "assets/pokemon/geodude.gif",
+    "animated": true
+  },
+  {
+    "slug": "graveler",
+    "name": "Graveler",
+    "id": 75,
+    "generation": 1,
+    "sprite": "assets/pokemon/graveler.gif",
+    "animated": true
+  },
+  {
+    "slug": "golem",
+    "name": "Golem",
+    "id": 76,
+    "generation": 1,
+    "sprite": "assets/pokemon/golem.gif",
+    "animated": true
+  },
+  {
+    "slug": "ponyta",
+    "name": "Ponyta",
+    "id": 77,
+    "generation": 1,
+    "sprite": "assets/pokemon/ponyta.gif",
+    "animated": true
+  },
+  {
+    "slug": "rapidash",
+    "name": "Rapidash",
+    "id": 78,
+    "generation": 1,
+    "sprite": "assets/pokemon/rapidash.gif",
+    "animated": true
+  },
+  {
+    "slug": "slowpoke",
+    "name": "Slowpoke",
+    "id": 79,
+    "generation": 1,
+    "sprite": "assets/pokemon/slowpoke.gif",
+    "animated": true
+  },
+  {
+    "slug": "slowbro",
+    "name": "Slowbro",
+    "id": 80,
+    "generation": 1,
+    "sprite": "assets/pokemon/slowbro.gif",
+    "animated": true
+  },
+  {
+    "slug": "magnemite",
+    "name": "Magnemite",
+    "id": 81,
+    "generation": 1,
+    "sprite": "assets/pokemon/magnemite.gif",
+    "animated": true
+  },
+  {
+    "slug": "magneton",
+    "name": "Magneton",
+    "id": 82,
+    "generation": 1,
+    "sprite": "assets/pokemon/magneton.gif",
+    "animated": true
+  },
+  {
+    "slug": "farfetchd",
+    "name": "Farfetch'd",
+    "id": 83,
+    "generation": 1,
+    "sprite": "assets/pokemon/farfetchd.gif",
+    "animated": true
+  },
+  {
+    "slug": "doduo",
+    "name": "Doduo",
+    "id": 84,
+    "generation": 1,
+    "sprite": "assets/pokemon/doduo.gif",
+    "animated": true
+  },
+  {
+    "slug": "dodrio",
+    "name": "Dodrio",
+    "id": 85,
+    "generation": 1,
+    "sprite": "assets/pokemon/dodrio.gif",
+    "animated": true
+  },
+  {
+    "slug": "seel",
+    "name": "Seel",
+    "id": 86,
+    "generation": 1,
+    "sprite": "assets/pokemon/seel.gif",
+    "animated": true
+  },
+  {
+    "slug": "dewgong",
+    "name": "Dewgong",
+    "id": 87,
+    "generation": 1,
+    "sprite": "assets/pokemon/dewgong.gif",
+    "animated": true
+  },
+  {
+    "slug": "grimer",
+    "name": "Grimer",
+    "id": 88,
+    "generation": 1,
+    "sprite": "assets/pokemon/grimer.gif",
+    "animated": true
+  },
+  {
+    "slug": "muk",
+    "name": "Muk",
+    "id": 89,
+    "generation": 1,
+    "sprite": "assets/pokemon/muk.gif",
+    "animated": true
+  },
+  {
+    "slug": "shellder",
+    "name": "Shellder",
+    "id": 90,
+    "generation": 1,
+    "sprite": "assets/pokemon/shellder.gif",
+    "animated": true
+  },
+  {
+    "slug": "cloyster",
+    "name": "Cloyster",
+    "id": 91,
+    "generation": 1,
+    "sprite": "assets/pokemon/cloyster.gif",
+    "animated": true
+  },
+  {
+    "slug": "gastly",
+    "name": "Gastly",
+    "id": 92,
+    "generation": 1,
+    "sprite": "assets/pokemon/gastly.gif",
+    "animated": true
+  },
+  {
+    "slug": "haunter",
+    "name": "Haunter",
+    "id": 93,
+    "generation": 1,
+    "sprite": "assets/pokemon/haunter.gif",
+    "animated": true
+  },
+  {
+    "slug": "gengar",
+    "name": "Gengar",
+    "id": 94,
+    "generation": 1,
+    "sprite": "assets/pokemon/gengar.gif",
+    "animated": true
+  },
+  {
+    "slug": "onix",
+    "name": "Onix",
+    "id": 95,
+    "generation": 1,
+    "sprite": "assets/pokemon/onix.gif",
+    "animated": true
+  },
+  {
+    "slug": "drowzee",
+    "name": "Drowzee",
+    "id": 96,
+    "generation": 1,
+    "sprite": "assets/pokemon/drowzee.gif",
+    "animated": true
+  },
+  {
+    "slug": "hypno",
+    "name": "Hypno",
+    "id": 97,
+    "generation": 1,
+    "sprite": "assets/pokemon/hypno.gif",
+    "animated": true
+  },
+  {
+    "slug": "krabby",
+    "name": "Krabby",
+    "id": 98,
+    "generation": 1,
+    "sprite": "assets/pokemon/krabby.gif",
+    "animated": true
+  },
+  {
+    "slug": "kingler",
+    "name": "Kingler",
+    "id": 99,
+    "generation": 1,
+    "sprite": "assets/pokemon/kingler.gif",
+    "animated": true
+  },
+  {
+    "slug": "voltorb",
+    "name": "Voltorb",
+    "id": 100,
+    "generation": 1,
+    "sprite": "assets/pokemon/voltorb.gif",
+    "animated": true
+  },
+  {
+    "slug": "electrode",
+    "name": "Electrode",
+    "id": 101,
+    "generation": 1,
+    "sprite": "assets/pokemon/electrode.gif",
+    "animated": true
+  },
+  {
+    "slug": "exeggcute",
+    "name": "Exeggcute",
+    "id": 102,
+    "generation": 1,
+    "sprite": "assets/pokemon/exeggcute.gif",
+    "animated": true
+  },
+  {
+    "slug": "exeggutor",
+    "name": "Exeggutor",
+    "id": 103,
+    "generation": 1,
+    "sprite": "assets/pokemon/exeggutor.gif",
+    "animated": true
+  },
+  {
+    "slug": "cubone",
+    "name": "Cubone",
+    "id": 104,
+    "generation": 1,
+    "sprite": "assets/pokemon/cubone.gif",
+    "animated": true
+  },
+  {
+    "slug": "marowak",
+    "name": "Marowak",
+    "id": 105,
+    "generation": 1,
+    "sprite": "assets/pokemon/marowak.gif",
+    "animated": true
+  },
+  {
+    "slug": "hitmonlee",
+    "name": "Hitmonlee",
+    "id": 106,
+    "generation": 1,
+    "sprite": "assets/pokemon/hitmonlee.gif",
+    "animated": true
+  },
+  {
+    "slug": "hitmonchan",
+    "name": "Hitmonchan",
+    "id": 107,
+    "generation": 1,
+    "sprite": "assets/pokemon/hitmonchan.gif",
+    "animated": true
+  },
+  {
+    "slug": "lickitung",
+    "name": "Lickitung",
+    "id": 108,
+    "generation": 1,
+    "sprite": "assets/pokemon/lickitung.gif",
+    "animated": true
+  },
+  {
+    "slug": "koffing",
+    "name": "Koffing",
+    "id": 109,
+    "generation": 1,
+    "sprite": "assets/pokemon/koffing.gif",
+    "animated": true
+  },
+  {
+    "slug": "weezing",
+    "name": "Weezing",
+    "id": 110,
+    "generation": 1,
+    "sprite": "assets/pokemon/weezing.gif",
+    "animated": true
+  },
+  {
+    "slug": "rhyhorn",
+    "name": "Rhyhorn",
+    "id": 111,
+    "generation": 1,
+    "sprite": "assets/pokemon/rhyhorn.gif",
+    "animated": true
+  },
+  {
+    "slug": "rhydon",
+    "name": "Rhydon",
+    "id": 112,
+    "generation": 1,
+    "sprite": "assets/pokemon/rhydon.gif",
+    "animated": true
+  },
+  {
+    "slug": "chansey",
+    "name": "Chansey",
+    "id": 113,
+    "generation": 1,
+    "sprite": "assets/pokemon/chansey.gif",
+    "animated": true
+  },
+  {
+    "slug": "tangela",
+    "name": "Tangela",
+    "id": 114,
+    "generation": 1,
+    "sprite": "assets/pokemon/tangela.gif",
+    "animated": true
+  },
+  {
+    "slug": "kangaskhan",
+    "name": "Kangaskhan",
+    "id": 115,
+    "generation": 1,
+    "sprite": "assets/pokemon/kangaskhan.gif",
+    "animated": true
+  },
+  {
+    "slug": "horsea",
+    "name": "Horsea",
+    "id": 116,
+    "generation": 1,
+    "sprite": "assets/pokemon/horsea.gif",
+    "animated": true
+  },
+  {
+    "slug": "seadra",
+    "name": "Seadra",
+    "id": 117,
+    "generation": 1,
+    "sprite": "assets/pokemon/seadra.gif",
+    "animated": true
+  },
+  {
+    "slug": "goldeen",
+    "name": "Goldeen",
+    "id": 118,
+    "generation": 1,
+    "sprite": "assets/pokemon/goldeen.gif",
+    "animated": true
+  },
+  {
+    "slug": "seaking",
+    "name": "Seaking",
+    "id": 119,
+    "generation": 1,
+    "sprite": "assets/pokemon/seaking.gif",
+    "animated": true
+  },
+  {
+    "slug": "staryu",
+    "name": "Staryu",
+    "id": 120,
+    "generation": 1,
+    "sprite": "assets/pokemon/staryu.gif",
+    "animated": true
+  },
+  {
+    "slug": "starmie",
+    "name": "Starmie",
+    "id": 121,
+    "generation": 1,
+    "sprite": "assets/pokemon/starmie.gif",
+    "animated": true
+  },
+  {
+    "slug": "mr-mime",
+    "name": "Mr. Mime",
+    "id": 122,
+    "generation": 1,
+    "sprite": "assets/pokemon/mr-mime.gif",
+    "animated": true
+  },
+  {
+    "slug": "scyther",
+    "name": "Scyther",
+    "id": 123,
+    "generation": 1,
+    "sprite": "assets/pokemon/scyther.gif",
+    "animated": true
+  },
+  {
+    "slug": "jynx",
+    "name": "Jynx",
+    "id": 124,
+    "generation": 1,
+    "sprite": "assets/pokemon/jynx.gif",
+    "animated": true
+  },
+  {
+    "slug": "electabuzz",
+    "name": "Electabuzz",
+    "id": 125,
+    "generation": 1,
+    "sprite": "assets/pokemon/electabuzz.gif",
+    "animated": true
+  },
+  {
+    "slug": "magmar",
+    "name": "Magmar",
+    "id": 126,
+    "generation": 1,
+    "sprite": "assets/pokemon/magmar.gif",
+    "animated": true
+  },
+  {
+    "slug": "pinsir",
+    "name": "Pinsir",
+    "id": 127,
+    "generation": 1,
+    "sprite": "assets/pokemon/pinsir.gif",
+    "animated": true
+  },
+  {
+    "slug": "tauros",
+    "name": "Tauros",
+    "id": 128,
+    "generation": 1,
+    "sprite": "assets/pokemon/tauros.gif",
+    "animated": true
+  },
+  {
+    "slug": "magikarp",
+    "name": "Magikarp",
+    "id": 129,
+    "generation": 1,
+    "sprite": "assets/pokemon/magikarp.gif",
+    "animated": true
+  },
+  {
+    "slug": "gyarados",
+    "name": "Gyarados",
+    "id": 130,
+    "generation": 1,
+    "sprite": "assets/pokemon/gyarados.gif",
+    "animated": true
+  },
+  {
+    "slug": "lapras",
+    "name": "Lapras",
+    "id": 131,
+    "generation": 1,
+    "sprite": "assets/pokemon/lapras.gif",
+    "animated": true
+  },
+  {
+    "slug": "ditto",
+    "name": "Ditto",
+    "id": 132,
+    "generation": 1,
+    "sprite": "assets/pokemon/ditto.gif",
+    "animated": true
+  },
+  {
+    "slug": "eevee",
+    "name": "Eevee",
+    "id": 133,
+    "generation": 1,
+    "sprite": "assets/pokemon/eevee.gif",
+    "animated": true
+  },
+  {
+    "slug": "vaporeon",
+    "name": "Vaporeon",
+    "id": 134,
+    "generation": 1,
+    "sprite": "assets/pokemon/vaporeon.gif",
+    "animated": true
+  },
+  {
+    "slug": "jolteon",
+    "name": "Jolteon",
+    "id": 135,
+    "generation": 1,
+    "sprite": "assets/pokemon/jolteon.gif",
+    "animated": true
+  },
+  {
+    "slug": "flareon",
+    "name": "Flareon",
+    "id": 136,
+    "generation": 1,
+    "sprite": "assets/pokemon/flareon.gif",
+    "animated": true
+  },
+  {
+    "slug": "porygon",
+    "name": "Porygon",
+    "id": 137,
+    "generation": 1,
+    "sprite": "assets/pokemon/porygon.gif",
+    "animated": true
+  },
+  {
+    "slug": "omanyte",
+    "name": "Omanyte",
+    "id": 138,
+    "generation": 1,
+    "sprite": "assets/pokemon/omanyte.gif",
+    "animated": true
+  },
+  {
+    "slug": "omastar",
+    "name": "Omastar",
+    "id": 139,
+    "generation": 1,
+    "sprite": "assets/pokemon/omastar.gif",
+    "animated": true
+  },
+  {
+    "slug": "kabuto",
+    "name": "Kabuto",
+    "id": 140,
+    "generation": 1,
+    "sprite": "assets/pokemon/kabuto.gif",
+    "animated": true
+  },
+  {
+    "slug": "kabutops",
+    "name": "Kabutops",
+    "id": 141,
+    "generation": 1,
+    "sprite": "assets/pokemon/kabutops.gif",
+    "animated": true
+  },
+  {
+    "slug": "aerodactyl",
+    "name": "Aerodactyl",
+    "id": 142,
+    "generation": 1,
+    "sprite": "assets/pokemon/aerodactyl.gif",
+    "animated": true
+  },
+  {
+    "slug": "snorlax",
+    "name": "Snorlax",
+    "id": 143,
+    "generation": 1,
+    "sprite": "assets/pokemon/snorlax.gif",
+    "animated": true
+  },
+  {
+    "slug": "articuno",
+    "name": "Articuno",
+    "id": 144,
+    "generation": 1,
+    "sprite": "assets/pokemon/articuno.gif",
+    "animated": true
+  },
+  {
+    "slug": "zapdos",
+    "name": "Zapdos",
+    "id": 145,
+    "generation": 1,
+    "sprite": "assets/pokemon/zapdos.gif",
+    "animated": true
+  },
+  {
+    "slug": "moltres",
+    "name": "Moltres",
+    "id": 146,
+    "generation": 1,
+    "sprite": "assets/pokemon/moltres.gif",
+    "animated": true
+  },
+  {
+    "slug": "dratini",
+    "name": "Dratini",
+    "id": 147,
+    "generation": 1,
+    "sprite": "assets/pokemon/dratini.gif",
+    "animated": true
+  },
+  {
+    "slug": "dragonair",
+    "name": "Dragonair",
+    "id": 148,
+    "generation": 1,
+    "sprite": "assets/pokemon/dragonair.gif",
+    "animated": true
+  },
+  {
+    "slug": "dragonite",
+    "name": "Dragonite",
+    "id": 149,
+    "generation": 1,
+    "sprite": "assets/pokemon/dragonite.gif",
+    "animated": true
+  },
+  {
+    "slug": "mewtwo",
+    "name": "Mewtwo",
+    "id": 150,
+    "generation": 1,
+    "sprite": "assets/pokemon/mewtwo.gif",
+    "animated": true
+  },
+  {
+    "slug": "mew",
+    "name": "Mew",
+    "id": 151,
+    "generation": 1,
+    "sprite": "assets/pokemon/mew.gif",
+    "animated": true
+  },
+  {
+    "slug": "chikorita",
+    "name": "Chikorita",
+    "id": 152,
+    "generation": 2,
+    "sprite": "assets/pokemon/chikorita.gif",
+    "animated": true
+  },
+  {
+    "slug": "bayleef",
+    "name": "Bayleef",
+    "id": 153,
+    "generation": 2,
+    "sprite": "assets/pokemon/bayleef.gif",
+    "animated": true
+  },
+  {
+    "slug": "meganium",
+    "name": "Meganium",
+    "id": 154,
+    "generation": 2,
+    "sprite": "assets/pokemon/meganium.gif",
+    "animated": true
+  },
+  {
+    "slug": "cyndaquil",
+    "name": "Cyndaquil",
+    "id": 155,
+    "generation": 2,
+    "sprite": "assets/pokemon/cyndaquil.gif",
+    "animated": true
+  },
+  {
+    "slug": "quilava",
+    "name": "Quilava",
+    "id": 156,
+    "generation": 2,
+    "sprite": "assets/pokemon/quilava.gif",
+    "animated": true
+  },
+  {
+    "slug": "typhlosion",
+    "name": "Typhlosion",
+    "id": 157,
+    "generation": 2,
+    "sprite": "assets/pokemon/typhlosion.gif",
+    "animated": true
+  },
+  {
+    "slug": "totodile",
+    "name": "Totodile",
+    "id": 158,
+    "generation": 2,
+    "sprite": "assets/pokemon/totodile.gif",
+    "animated": true
+  },
+  {
+    "slug": "croconaw",
+    "name": "Croconaw",
+    "id": 159,
+    "generation": 2,
+    "sprite": "assets/pokemon/croconaw.gif",
+    "animated": true
+  },
+  {
+    "slug": "feraligatr",
+    "name": "Feraligatr",
+    "id": 160,
+    "generation": 2,
+    "sprite": "assets/pokemon/feraligatr.gif",
+    "animated": true
+  },
+  {
+    "slug": "sentret",
+    "name": "Sentret",
+    "id": 161,
+    "generation": 2,
+    "sprite": "assets/pokemon/sentret.gif",
+    "animated": true
+  },
+  {
+    "slug": "furret",
+    "name": "Furret",
+    "id": 162,
+    "generation": 2,
+    "sprite": "assets/pokemon/furret.gif",
+    "animated": true
+  },
+  {
+    "slug": "hoothoot",
+    "name": "Hoothoot",
+    "id": 163,
+    "generation": 2,
+    "sprite": "assets/pokemon/hoothoot.gif",
+    "animated": true
+  },
+  {
+    "slug": "noctowl",
+    "name": "Noctowl",
+    "id": 164,
+    "generation": 2,
+    "sprite": "assets/pokemon/noctowl.gif",
+    "animated": true
+  },
+  {
+    "slug": "ledyba",
+    "name": "Ledyba",
+    "id": 165,
+    "generation": 2,
+    "sprite": "assets/pokemon/ledyba.gif",
+    "animated": true
+  },
+  {
+    "slug": "ledian",
+    "name": "Ledian",
+    "id": 166,
+    "generation": 2,
+    "sprite": "assets/pokemon/ledian.gif",
+    "animated": true
+  },
+  {
+    "slug": "spinarak",
+    "name": "Spinarak",
+    "id": 167,
+    "generation": 2,
+    "sprite": "assets/pokemon/spinarak.gif",
+    "animated": true
+  },
+  {
+    "slug": "ariados",
+    "name": "Ariados",
+    "id": 168,
+    "generation": 2,
+    "sprite": "assets/pokemon/ariados.gif",
+    "animated": true
+  },
+  {
+    "slug": "crobat",
+    "name": "Crobat",
+    "id": 169,
+    "generation": 2,
+    "sprite": "assets/pokemon/crobat.gif",
+    "animated": true
+  },
+  {
+    "slug": "chinchou",
+    "name": "Chinchou",
+    "id": 170,
+    "generation": 2,
+    "sprite": "assets/pokemon/chinchou.gif",
+    "animated": true
+  },
+  {
+    "slug": "lanturn",
+    "name": "Lanturn",
+    "id": 171,
+    "generation": 2,
+    "sprite": "assets/pokemon/lanturn.gif",
+    "animated": true
+  },
+  {
+    "slug": "pichu",
+    "name": "Pichu",
+    "id": 172,
+    "generation": 2,
+    "sprite": "assets/pokemon/pichu.gif",
+    "animated": true
+  },
+  {
+    "slug": "cleffa",
+    "name": "Cleffa",
+    "id": 173,
+    "generation": 2,
+    "sprite": "assets/pokemon/cleffa.gif",
+    "animated": true
+  },
+  {
+    "slug": "igglybuff",
+    "name": "Igglybuff",
+    "id": 174,
+    "generation": 2,
+    "sprite": "assets/pokemon/igglybuff.gif",
+    "animated": true
+  },
+  {
+    "slug": "togepi",
+    "name": "Togepi",
+    "id": 175,
+    "generation": 2,
+    "sprite": "assets/pokemon/togepi.gif",
+    "animated": true
+  },
+  {
+    "slug": "togetic",
+    "name": "Togetic",
+    "id": 176,
+    "generation": 2,
+    "sprite": "assets/pokemon/togetic.gif",
+    "animated": true
+  },
+  {
+    "slug": "natu",
+    "name": "Natu",
+    "id": 177,
+    "generation": 2,
+    "sprite": "assets/pokemon/natu.gif",
+    "animated": true
+  },
+  {
+    "slug": "xatu",
+    "name": "Xatu",
+    "id": 178,
+    "generation": 2,
+    "sprite": "assets/pokemon/xatu.gif",
+    "animated": true
+  },
+  {
+    "slug": "mareep",
+    "name": "Mareep",
+    "id": 179,
+    "generation": 2,
+    "sprite": "assets/pokemon/mareep.gif",
+    "animated": true
+  },
+  {
+    "slug": "flaaffy",
+    "name": "Flaaffy",
+    "id": 180,
+    "generation": 2,
+    "sprite": "assets/pokemon/flaaffy.gif",
+    "animated": true
+  },
+  {
+    "slug": "ampharos",
+    "name": "Ampharos",
+    "id": 181,
+    "generation": 2,
+    "sprite": "assets/pokemon/ampharos.gif",
+    "animated": true
+  },
+  {
+    "slug": "bellossom",
+    "name": "Bellossom",
+    "id": 182,
+    "generation": 2,
+    "sprite": "assets/pokemon/bellossom.gif",
+    "animated": true
+  },
+  {
+    "slug": "marill",
+    "name": "Marill",
+    "id": 183,
+    "generation": 2,
+    "sprite": "assets/pokemon/marill.gif",
+    "animated": true
+  },
+  {
+    "slug": "azumarill",
+    "name": "Azumarill",
+    "id": 184,
+    "generation": 2,
+    "sprite": "assets/pokemon/azumarill.gif",
+    "animated": true
+  },
+  {
+    "slug": "sudowoodo",
+    "name": "Sudowoodo",
+    "id": 185,
+    "generation": 2,
+    "sprite": "assets/pokemon/sudowoodo.gif",
+    "animated": true
+  },
+  {
+    "slug": "politoed",
+    "name": "Politoed",
+    "id": 186,
+    "generation": 2,
+    "sprite": "assets/pokemon/politoed.gif",
+    "animated": true
+  },
+  {
+    "slug": "hoppip",
+    "name": "Hoppip",
+    "id": 187,
+    "generation": 2,
+    "sprite": "assets/pokemon/hoppip.gif",
+    "animated": true
+  },
+  {
+    "slug": "skiploom",
+    "name": "Skiploom",
+    "id": 188,
+    "generation": 2,
+    "sprite": "assets/pokemon/skiploom.gif",
+    "animated": true
+  },
+  {
+    "slug": "jumpluff",
+    "name": "Jumpluff",
+    "id": 189,
+    "generation": 2,
+    "sprite": "assets/pokemon/jumpluff.gif",
+    "animated": true
+  },
+  {
+    "slug": "aipom",
+    "name": "Aipom",
+    "id": 190,
+    "generation": 2,
+    "sprite": "assets/pokemon/aipom.gif",
+    "animated": true
+  },
+  {
+    "slug": "sunkern",
+    "name": "Sunkern",
+    "id": 191,
+    "generation": 2,
+    "sprite": "assets/pokemon/sunkern.gif",
+    "animated": true
+  },
+  {
+    "slug": "sunflora",
+    "name": "Sunflora",
+    "id": 192,
+    "generation": 2,
+    "sprite": "assets/pokemon/sunflora.gif",
+    "animated": true
+  },
+  {
+    "slug": "yanma",
+    "name": "Yanma",
+    "id": 193,
+    "generation": 2,
+    "sprite": "assets/pokemon/yanma.gif",
+    "animated": true
+  },
+  {
+    "slug": "wooper",
+    "name": "Wooper",
+    "id": 194,
+    "generation": 2,
+    "sprite": "assets/pokemon/wooper.gif",
+    "animated": true
+  },
+  {
+    "slug": "quagsire",
+    "name": "Quagsire",
+    "id": 195,
+    "generation": 2,
+    "sprite": "assets/pokemon/quagsire.gif",
+    "animated": true
+  },
+  {
+    "slug": "espeon",
+    "name": "Espeon",
+    "id": 196,
+    "generation": 2,
+    "sprite": "assets/pokemon/espeon.gif",
+    "animated": true
+  },
+  {
+    "slug": "umbreon",
+    "name": "Umbreon",
+    "id": 197,
+    "generation": 2,
+    "sprite": "assets/pokemon/umbreon.gif",
+    "animated": true
+  },
+  {
+    "slug": "murkrow",
+    "name": "Murkrow",
+    "id": 198,
+    "generation": 2,
+    "sprite": "assets/pokemon/murkrow.gif",
+    "animated": true
+  },
+  {
+    "slug": "slowking",
+    "name": "Slowking",
+    "id": 199,
+    "generation": 2,
+    "sprite": "assets/pokemon/slowking.gif",
+    "animated": true
+  },
+  {
+    "slug": "misdreavus",
+    "name": "Misdreavus",
+    "id": 200,
+    "generation": 2,
+    "sprite": "assets/pokemon/misdreavus.gif",
+    "animated": true
+  },
+  {
+    "slug": "unown",
+    "name": "Unown",
+    "id": 201,
+    "generation": 2,
+    "sprite": "assets/pokemon/unown.gif",
+    "animated": true
+  },
+  {
+    "slug": "wobbuffet",
+    "name": "Wobbuffet",
+    "id": 202,
+    "generation": 2,
+    "sprite": "assets/pokemon/wobbuffet.gif",
+    "animated": true
+  },
+  {
+    "slug": "girafarig",
+    "name": "Girafarig",
+    "id": 203,
+    "generation": 2,
+    "sprite": "assets/pokemon/girafarig.gif",
+    "animated": true
+  },
+  {
+    "slug": "pineco",
+    "name": "Pineco",
+    "id": 204,
+    "generation": 2,
+    "sprite": "assets/pokemon/pineco.gif",
+    "animated": true
+  },
+  {
+    "slug": "forretress",
+    "name": "Forretress",
+    "id": 205,
+    "generation": 2,
+    "sprite": "assets/pokemon/forretress.gif",
+    "animated": true
+  },
+  {
+    "slug": "dunsparce",
+    "name": "Dunsparce",
+    "id": 206,
+    "generation": 2,
+    "sprite": "assets/pokemon/dunsparce.gif",
+    "animated": true
+  },
+  {
+    "slug": "gligar",
+    "name": "Gligar",
+    "id": 207,
+    "generation": 2,
+    "sprite": "assets/pokemon/gligar.gif",
+    "animated": true
+  },
+  {
+    "slug": "steelix",
+    "name": "Steelix",
+    "id": 208,
+    "generation": 2,
+    "sprite": "assets/pokemon/steelix.gif",
+    "animated": true
+  },
+  {
+    "slug": "snubbull",
+    "name": "Snubbull",
+    "id": 209,
+    "generation": 2,
+    "sprite": "assets/pokemon/snubbull.gif",
+    "animated": true
+  },
+  {
+    "slug": "granbull",
+    "name": "Granbull",
+    "id": 210,
+    "generation": 2,
+    "sprite": "assets/pokemon/granbull.gif",
+    "animated": true
+  },
+  {
+    "slug": "qwilfish",
+    "name": "Qwilfish",
+    "id": 211,
+    "generation": 2,
+    "sprite": "assets/pokemon/qwilfish.gif",
+    "animated": true
+  },
+  {
+    "slug": "scizor",
+    "name": "Scizor",
+    "id": 212,
+    "generation": 2,
+    "sprite": "assets/pokemon/scizor.gif",
+    "animated": true
+  },
+  {
+    "slug": "shuckle",
+    "name": "Shuckle",
+    "id": 213,
+    "generation": 2,
+    "sprite": "assets/pokemon/shuckle.gif",
+    "animated": true
+  },
+  {
+    "slug": "heracross",
+    "name": "Heracross",
+    "id": 214,
+    "generation": 2,
+    "sprite": "assets/pokemon/heracross.gif",
+    "animated": true
+  },
+  {
+    "slug": "sneasel",
+    "name": "Sneasel",
+    "id": 215,
+    "generation": 2,
+    "sprite": "assets/pokemon/sneasel.gif",
+    "animated": true
+  },
+  {
+    "slug": "teddiursa",
+    "name": "Teddiursa",
+    "id": 216,
+    "generation": 2,
+    "sprite": "assets/pokemon/teddiursa.gif",
+    "animated": true
+  },
+  {
+    "slug": "ursaring",
+    "name": "Ursaring",
+    "id": 217,
+    "generation": 2,
+    "sprite": "assets/pokemon/ursaring.gif",
+    "animated": true
+  },
+  {
+    "slug": "slugma",
+    "name": "Slugma",
+    "id": 218,
+    "generation": 2,
+    "sprite": "assets/pokemon/slugma.gif",
+    "animated": true
+  },
+  {
+    "slug": "magcargo",
+    "name": "Magcargo",
+    "id": 219,
+    "generation": 2,
+    "sprite": "assets/pokemon/magcargo.gif",
+    "animated": true
+  },
+  {
+    "slug": "swinub",
+    "name": "Swinub",
+    "id": 220,
+    "generation": 2,
+    "sprite": "assets/pokemon/swinub.gif",
+    "animated": true
+  },
+  {
+    "slug": "piloswine",
+    "name": "Piloswine",
+    "id": 221,
+    "generation": 2,
+    "sprite": "assets/pokemon/piloswine.gif",
+    "animated": true
+  },
+  {
+    "slug": "corsola",
+    "name": "Corsola",
+    "id": 222,
+    "generation": 2,
+    "sprite": "assets/pokemon/corsola.gif",
+    "animated": true
+  },
+  {
+    "slug": "remoraid",
+    "name": "Remoraid",
+    "id": 223,
+    "generation": 2,
+    "sprite": "assets/pokemon/remoraid.gif",
+    "animated": true
+  },
+  {
+    "slug": "octillery",
+    "name": "Octillery",
+    "id": 224,
+    "generation": 2,
+    "sprite": "assets/pokemon/octillery.gif",
+    "animated": true
+  },
+  {
+    "slug": "delibird",
+    "name": "Delibird",
+    "id": 225,
+    "generation": 2,
+    "sprite": "assets/pokemon/delibird.gif",
+    "animated": true
+  },
+  {
+    "slug": "mantine",
+    "name": "Mantine",
+    "id": 226,
+    "generation": 2,
+    "sprite": "assets/pokemon/mantine.gif",
+    "animated": true
+  },
+  {
+    "slug": "skarmory",
+    "name": "Skarmory",
+    "id": 227,
+    "generation": 2,
+    "sprite": "assets/pokemon/skarmory.gif",
+    "animated": true
+  },
+  {
+    "slug": "houndour",
+    "name": "Houndour",
+    "id": 228,
+    "generation": 2,
+    "sprite": "assets/pokemon/houndour.gif",
+    "animated": true
+  },
+  {
+    "slug": "houndoom",
+    "name": "Houndoom",
+    "id": 229,
+    "generation": 2,
+    "sprite": "assets/pokemon/houndoom.gif",
+    "animated": true
+  },
+  {
+    "slug": "kingdra",
+    "name": "Kingdra",
+    "id": 230,
+    "generation": 2,
+    "sprite": "assets/pokemon/kingdra.gif",
+    "animated": true
+  },
+  {
+    "slug": "phanpy",
+    "name": "Phanpy",
+    "id": 231,
+    "generation": 2,
+    "sprite": "assets/pokemon/phanpy.gif",
+    "animated": true
+  },
+  {
+    "slug": "donphan",
+    "name": "Donphan",
+    "id": 232,
+    "generation": 2,
+    "sprite": "assets/pokemon/donphan.gif",
+    "animated": true
+  },
+  {
+    "slug": "porygon2",
+    "name": "Porygon2",
+    "id": 233,
+    "generation": 2,
+    "sprite": "assets/pokemon/porygon2.gif",
+    "animated": true
+  },
+  {
+    "slug": "stantler",
+    "name": "Stantler",
+    "id": 234,
+    "generation": 2,
+    "sprite": "assets/pokemon/stantler.gif",
+    "animated": true
+  },
+  {
+    "slug": "smeargle",
+    "name": "Smeargle",
+    "id": 235,
+    "generation": 2,
+    "sprite": "assets/pokemon/smeargle.gif",
+    "animated": true
+  },
+  {
+    "slug": "tyrogue",
+    "name": "Tyrogue",
+    "id": 236,
+    "generation": 2,
+    "sprite": "assets/pokemon/tyrogue.gif",
+    "animated": true
+  },
+  {
+    "slug": "hitmontop",
+    "name": "Hitmontop",
+    "id": 237,
+    "generation": 2,
+    "sprite": "assets/pokemon/hitmontop.gif",
+    "animated": true
+  },
+  {
+    "slug": "smoochum",
+    "name": "Smoochum",
+    "id": 238,
+    "generation": 2,
+    "sprite": "assets/pokemon/smoochum.gif",
+    "animated": true
+  },
+  {
+    "slug": "elekid",
+    "name": "Elekid",
+    "id": 239,
+    "generation": 2,
+    "sprite": "assets/pokemon/elekid.gif",
+    "animated": true
+  },
+  {
+    "slug": "magby",
+    "name": "Magby",
+    "id": 240,
+    "generation": 2,
+    "sprite": "assets/pokemon/magby.gif",
+    "animated": true
+  },
+  {
+    "slug": "miltank",
+    "name": "Miltank",
+    "id": 241,
+    "generation": 2,
+    "sprite": "assets/pokemon/miltank.gif",
+    "animated": true
+  },
+  {
+    "slug": "blissey",
+    "name": "Blissey",
+    "id": 242,
+    "generation": 2,
+    "sprite": "assets/pokemon/blissey.gif",
+    "animated": true
+  },
+  {
+    "slug": "raikou",
+    "name": "Raikou",
+    "id": 243,
+    "generation": 2,
+    "sprite": "assets/pokemon/raikou.gif",
+    "animated": true
+  },
+  {
+    "slug": "entei",
+    "name": "Entei",
+    "id": 244,
+    "generation": 2,
+    "sprite": "assets/pokemon/entei.gif",
+    "animated": true
+  },
+  {
+    "slug": "suicune",
+    "name": "Suicune",
+    "id": 245,
+    "generation": 2,
+    "sprite": "assets/pokemon/suicune.gif",
+    "animated": true
+  },
+  {
+    "slug": "larvitar",
+    "name": "Larvitar",
+    "id": 246,
+    "generation": 2,
+    "sprite": "assets/pokemon/larvitar.gif",
+    "animated": true
+  },
+  {
+    "slug": "pupitar",
+    "name": "Pupitar",
+    "id": 247,
+    "generation": 2,
+    "sprite": "assets/pokemon/pupitar.gif",
+    "animated": true
+  },
+  {
+    "slug": "tyranitar",
+    "name": "Tyranitar",
+    "id": 248,
+    "generation": 2,
+    "sprite": "assets/pokemon/tyranitar.gif",
+    "animated": true
+  },
+  {
+    "slug": "lugia",
+    "name": "Lugia",
+    "id": 249,
+    "generation": 2,
+    "sprite": "assets/pokemon/lugia.gif",
+    "animated": true
+  },
+  {
+    "slug": "ho-oh",
+    "name": "Ho-oh",
+    "id": 250,
+    "generation": 2,
+    "sprite": "assets/pokemon/ho-oh.gif",
+    "animated": true
+  },
+  {
+    "slug": "celebi",
+    "name": "Celebi",
+    "id": 251,
+    "generation": 2,
+    "sprite": "assets/pokemon/celebi.gif",
+    "animated": true
+  }
+]

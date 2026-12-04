@@ -1,0 +1,243 @@
+.combat-panel {
+  border-color: #526745;
+  background: linear-gradient(145deg, #273625, #1b2620 75%);
+}
+
+.combat-panel .panel-heading {
+  margin-bottom: 10px;
+}
+
+.combat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #6e9251;
+  border-radius: 4px;
+  padding: 5px 7px;
+  color: #d1f5a3;
+  background: #415a2b55;
+  font: 10px ui-monospace, monospace;
+  letter-spacing: .6px;
+}
+
+.combat-badge::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #c2f578;
+}
+
+.combat-note {
+  margin: 0;
+  color: #b4c4a9;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.manual-note { margin-top: 14px; font-size: 12px; }
+.spawn-guest { --spawn-facing: 1; }
+.fighter-label, .spawn-guest-name { pointer-events: none; }
+
+.combat-summary,
+.combat-summary-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.combat-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #405337;
+  border-radius: 7px;
+  padding: 10px 12px;
+  background: #15231a66;
+}
+
+.combat-stat strong {
+  color: #d3efb3;
+  font-size: 23px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -.5px;
+}
+
+.combat-stat span {
+  color: #9eb58e;
+  font-size: 12px;
+}
+
+.combat-event {
+  min-height: 39px;
+  margin: 14px 0 0;
+  border-top: 1px solid #3a4d30;
+  padding-top: 12px;
+  color: #c3d6b4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.spawn-guest-name {
+  top: -10px;
+}
+
+.guest-health {
+  position: absolute;
+  top: 17px;
+  left: 15%;
+  width: 70%;
+  height: 4px;
+  overflow: hidden;
+  border: 1px solid #14271c;
+  border-radius: 4px;
+  background: #12261c;
+  box-shadow: 0 1px 2px #0004;
+}
+
+.guest-health > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background: #b9ee71;
+  transition: width .14s linear, background-color .14s linear;
+}
+
+.guest-health[data-low="true"] > span {
+  background: #f3aa78;
+}
+
+.guest-health-text {
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #e5f2d8;
+  border-radius: 3px;
+  padding: 1px 4px;
+  background: #15271bc9;
+  font: 9px ui-monospace, monospace;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.guest-state {
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #cadfb5;
+  background: #173122db;
+  border-radius: 3px;
+  padding: 3px 5px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.guest-state:empty {
+  display: none;
+}
+
+.spawn-guest[data-motion="idle"] .spawn-guest-body {
+  animation: none;
+}
+
+.spawn-guest[data-motion="walk"] .spawn-guest-body {
+  animation: battle-guest-walk .3s linear infinite;
+}
+
+.spawn-guest[data-motion="attack"] .spawn-guest-body {
+  animation: battle-guest-strike .48s ease-in-out;
+  filter: drop-shadow(0 0 5px #d2fa9b66);
+}
+
+.spawn-guest[data-motion="hit"] .spawn-guest-body {
+  animation: battle-guest-hit .32s linear;
+  filter: drop-shadow(0 0 7px #ff987a);
+}
+
+.spawn-guest[data-motion="faint"] .spawn-guest-body {
+  animation: none;
+  opacity: .25;
+  transform: rotate(calc(var(--spawn-facing) * -15deg)) scale(.82);
+  filter: grayscale(.85);
+  transition: opacity .3s, transform .3s;
+}
+
+.spawn-guest[data-motion="faint"] .spawn-guest-name,
+.spawn-guest[data-motion="faint"] .guest-health-text {
+  opacity: .65;
+}
+
+.spawn-guest[data-motion="faint"] .guest-health > span {
+  background: #ce8d73;
+}
+
+.spawn-guest[data-motion="respawn"] .spawn-guest-body {
+  animation: battle-guest-respawn .65s ease-out;
+  filter: drop-shadow(0 0 9px #d9ff96);
+}
+
+.spawn-guest[data-motion="heal"] .spawn-guest-body {
+  animation: battle-guest-heal .65s ease-in-out;
+  filter: drop-shadow(0 0 9px #b8fa8a);
+}
+
+@keyframes battle-guest-walk {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-4px) rotate(2deg); }
+}
+
+@keyframes battle-guest-strike {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(calc(var(--spawn-facing) * 6px)) rotate(calc(var(--spawn-facing) * 4deg)); }
+  62% { transform: translateX(calc(var(--spawn-facing) * -13px)) rotate(calc(var(--spawn-facing) * -6deg)); }
+}
+
+@keyframes battle-guest-hit {
+  0%, 60% { opacity: .35; transform: translateX(-5px); }
+  30%, 90% { opacity: 1; transform: translateX(5px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes battle-guest-respawn {
+  0% { transform: scale(.05); opacity: 0; }
+  70% { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes battle-guest-heal {
+  50% { transform: translateY(-6px); }
+}
+
+.overlay .guest-health {
+  top: 17px;
+}
+
+.overlay .guest-health-text {
+  top: 23px;
+}
+
+@media (max-width: 760px) {
+  .combat-panel { grid-column: span 2; }
+  .combat-summary, .combat-summary-row { gap: 10px; }
+  .combat-stat { padding: 11px 12px; }
+  .combat-note { font-size: 14px; }
+  .spawn-guest-name { top: -8px; }
+  .guest-health { top: 15px; }
+  .guest-health-text { top: 21px; font-size: 8px; }
+  .guest-state { font-size: 9px; bottom: -12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spawn-guest[data-motion] .spawn-guest-body {
+    animation: none !important;
+    transition: none;
+  }
+  .guest-health > span { transition: none; }
+}
