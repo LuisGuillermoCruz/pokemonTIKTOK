@@ -49,7 +49,7 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     return {
       id, pokemonId, spawnIndex, owner, level, team, x:clamp(x,22,78), y:clamp(y,42,82), hp: maxHp, maxHp,
       facing: x < 50 ? -1 : 1, motion: isStarter || elimination ? 'idle' : 'respawn', motionUntil: isStarter || elimination ? 0 : time + 650,
-      targetId: null, kills: 0, respawnAt: 0, cooldown: time + (isStarter || elimination ? 400 : 1000),
+      motionStartedAt:time, targetId: null, kills: 0, respawnAt: 0, cooldown: time + (isStarter || elimination ? 400 : 1000),
       homeX: x, homeY: y, life: ++lifeId, immuneUntil: time + (isStarter || elimination ? 0 : 1000),
       manualUntil: 0, manualTarget: null,
       attackStyle: moves[0].style, attackName: '', attackSerial: 0,
@@ -124,6 +124,7 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     return best;
   }
   function animate(fighter, motion, duration) {
+    fighter.motionStartedAt=time;
     fighter.motion = motion;
     fighter.motionUntil = time + duration;
   }
@@ -322,8 +323,8 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
   }
   function snapshot() {
     const publicFighters = [...fighters.values()].map(fighter => {
-      const { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial, teleportUntil, teleports } = fighter;
-      return { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial, teleportUntil, teleports };
+      const { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial, teleportUntil, teleports, motionStartedAt } = fighter;
+      return { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial, teleportUntil, teleports, motionStartedAt };
     });
     return { version: 1, time, fighters: publicFighters, effects: clone(effects), attacks, totalDefeats, lastEvent: { ...lastEvent } };
   }

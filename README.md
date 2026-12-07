@@ -188,3 +188,9 @@ Los ataques se actualizan a 30 cuadros por segundo y usan el mismo reloj interpo
 ### Animaciones completas en Windows
 
 El juego ya no desactiva sus efectos automáticamente según `prefers-reduced-motion` del sistema operativo. Ese ajuste ocultaba confeti y Pokébola, quitaba poses de golpes y ataques y antes desactivaba la interpolación: podía provocar diferencias importantes entre equipos. El modo predeterminado del juego usa las animaciones completas. El botón **Reducir animaciones / Activar animaciones completas** permite elegirlo explícitamente para cada navegador. Incluso en modo reducido, los desplazamientos mantienen interpolación. El botón de cámara móvil sigue funcionando por separado.
+
+### Verificar versión y fluidez
+
+La versión de render `render-20261207-4` usa poses de caminar, atacar y daño determinadas por el reloj del servidor, y posiciona los luchadores mediante transformaciones en lugar de cambiar el layout con `left/top` cada cuadro. Los ataques consecutivos se reinician según su tiempo real aunque conserven el mismo nombre de animación.
+
+El panel **Estado del renderizado** muestra versión, FPS, cuadros de más de 50 ms y si servidor/página coinciden. El enlace **Comprobar FPS en modo stream** abre la misma vista con su diagnóstico, sin modificar la escena. La fuente normal `?overlay=1` no muestra ese panel. Si el `.bat` encuentra un servidor antiguo en el puerto, lo avisa y no lo reutiliza silenciosamente: hay que cerrar la ventana anterior y abrirlo de nuevo. Tras actualizar en Windows, debe aparecer `render-20261207-4` y **Servidor y página actualizados**.

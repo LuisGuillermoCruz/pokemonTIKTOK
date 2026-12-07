@@ -1,3 +1,5 @@
+import {fighterPose} from './fighter-pose.js';
+import {createRenderDiagnostics} from './render-diagnostics.js';
 import { createMotionSetting } from './motion.js';
 import { createGameViewport } from './viewport.js';
 import { sampleRenderClock } from './render-clock.js';
@@ -27,6 +29,7 @@ import { normalizeAvatarUrl } from './avatars.js';
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const xml = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[char]));
   const arenaAudio = createArenaAudio();
+  const diagnostics=createRenderDiagnostics();
   const battlePresentation = createBattlePresentation({catalog,sprites});
   let state = null;
   let previousState = null;
@@ -249,7 +252,7 @@ import { normalizeAvatarUrl } from './avatars.js';
       if (!current.has(id) || current.get(id).pokemonId !== item.pokemonId) { item.el.remove(); fighterEls.delete(id); }
     }
     for (const entry of state.roster) {
-      if (fighterEls.has(entry.id)) { const item = fighterEls.get(entry.id); updateOwnerBadge(item, entry); const image = item.el.querySelector('.fighter-core img'); image.dataset.mega = entry.mega || ''; image.src = sprites.source(catalog.get(entry.pokemonId), entry.mega); continue; }
+      if (fighterEls.has(entry.id)) { const item = fighterEls.get(entry.id); updateOwnerBadge(item, entry); const image = item.el.querySelector('.fighter-core img'); image.dataset.mega = entry.mega || ''; const src=sprites.source(catalog.get(entry.pokemonId),entry.mega,image.dataset.back==='true');if(image.getAttribute('src')!==src)image.src=src;continue; }
       const pokemon = catalog.get(entry.pokemonId);
       const el = document.createElement('div');
       el.className = 'round-fighter';
@@ -289,7 +292,7 @@ import { normalizeAvatarUrl } from './avatars.js';
       status.className = 'fighter-status';
       el.append(shadow, core, label, health, status);
       $('#fighter-layer').append(el);
-      const item = { el, pokemonId: entry.pokemonId, health, fill, status, owner, photo, initials, avatarUrl: null };
+      const item = { el, image, core, pokemonId: entry.pokemonId, health, fill, status, owner, photo, initials, avatarUrl: null };
       updateOwnerBadge(item, entry);
       fighterEls.set(entry.id, item);
     }
@@ -417,10 +420,10 @@ import { normalizeAvatarUrl } from './avatars.js';
       const interpolate = state.phase === 'battle' && prior && previousState?.round === state.round && Math.hypot(prior.x - f.x, prior.y - f.y) < 12;
       const x = interpolate ? prior.x + (f.x - prior.x) * alpha : f.x;
       const y = interpolate ? prior.y + (f.y - prior.y) * alpha : f.y;
-      item.el.style.left = `${x}%`;
-      item.el.style.top = `${y}%`;
+      item.el.style.setProperty('--fighter-x',`${(x*3.6).toFixed(2)}px`);
+      item.el.style.setProperty('--fighter-y',`${(y*6.4).toFixed(2)}px`);
       item.el.style.zIndex = String(200+Math.round(y));
-      const image=item.el.querySelector('.fighter-core img');
+      const image=item.image;
       const target=state.battle.fighters.find(t=>t.id===f.targetId);
       const dy=prior&&Math.abs(f.y-prior.y)>.02?f.y-prior.y:target?target.y-f.y:0;
       if(state.phase==='celebration')image.dataset.back='false';
@@ -432,7 +435,10 @@ import { normalizeAvatarUrl } from './avatars.js';
       item.el.dataset.attackStyle = f.attackStyle || 'charge';
       item.el.classList.toggle('winner', state.phase === 'celebration' && (state.winner?.id === f.id || (state.finalMode && state.finalSurvivors?.some(e=>e.id===f.id))));
       if (item.el.dataset.motion !== f.motion) item.el.dataset.motion = f.motion;
-      item.health.classList.toggle('low', f.hp <= 30);
+      const pose=fighterPose(f,time,{winner:item.el.classList.contains('winner'),reduced:reducedMotion});
+      item.core.style.transform=pose.transform;item.core.style.opacity=String(pose.opacity);
+      if(item.hp===f.hp&&item.maxHp===f.maxHp)continue;item.hp=f.hp;item.maxHp=f.maxHp;
+      item.health.classList.toggle('low', f.hp / f.maxHp <= .3);
       item.fill.style.width = `${100 * f.hp / f.maxHp}%`;
       item.status.textContent = f.hp === 0 ? 'ELIMINADO' : `${f.hp} PS`;
       item.el.setAttribute('aria-label', `${catalog.get(f.pokemonId)?.name || 'Pokémon'}, de ${f.owner}: ${f.hp === 0 ? 'eliminado' : `${f.hp} PS`}`);
@@ -576,9 +582,9 @@ import { normalizeAvatarUrl } from './avatars.js';
       stateAt = performance.now();
       reconcileRoster();
       updatePhase();
-    } catch { /* Reconnect/render continue even if a frame is malformed. */ }
+    } catch(error) {diagnostics.error(error);}
   });
-  function frame(now) { render(now); requestAnimationFrame(frame); }
+  function frame(now) { requestAnimationFrame(frame);diagnostics.frame(now);try{render(now);}catch(error){diagnostics.error(error);} }
   updateButtons();
   loadCatalog();
   requestAnimationFrame(frame);

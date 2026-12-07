@@ -1,3 +1,4 @@
+import {BUILD} from './build.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -77,7 +78,7 @@ test('serves local files, identifies rounds and protects paths and origins', asy
   const guide = await fetch(url + '/README.md');
   assert.equal(guide.status, 200);
   assert.match(guide.headers.get('content-type'), /text\/plain/);
-  assert.deepEqual(await (await fetch(url + '/api/health')).json(), { ok: true, app: 'pokemon-animation-lab', protocol: 1, rounds: 2 });
+  assert.deepEqual(await (await fetch(url + '/api/health')).json(), { ok: true, app: 'pokemon-animation-lab', protocol: 1, rounds: 2, build:BUILD });
   assert.equal((await fetch(url + '/%2e%2e%2fsecret.html')).status, 403);
   assert.equal((await fetch(url + '/server.mjs')).status, 404);
   await symlink('/etc/hosts', path.join(root, 'outside.html'));

@@ -70,3 +70,8 @@ body.reduced-effects .opening-ball{animation:none;opacity:0}body.reduced-effects
 .world-ground:before{opacity:.045}.world-stage[data-arena="volcano"] .world-ground:before{opacity:.065}.world-stage[data-arena="snow"] .world-ground:before{opacity:.025}
 
 .camera-controls{flex-wrap:wrap}.camera-controls #game-motion{font-size:11px;min-height:34px;padding:7px 10px}.camera-controls span{flex:1}
+
+/* Transform-only positioning and server-timed poses are identical on all platforms. */
+.world-stage .round-fighter{left:0;top:0;will-change:transform;transform:translate(var(--fighter-x,0px),var(--fighter-y,0px)) translate(-50%,-100%) rotate(var(--counter-roll)) scaleY(var(--sprite-upright-scale,1))}.world-stage .round-fighter .fighter-core{animation:none!important;filter:none!important;will-change:transform,opacity}.world-stage .round-fighter.teleporting .fighter-core{animation:boss-teleport .6s ease-out!important}.render-diagnostics p{font-size:12px;line-height:1.5;color:#b7cba8}.render-diagnostics .version-mismatch{color:#ffc58c}
+
+.overlay-diagnostics{position:fixed;z-index:300;bottom:8px;left:8px;max-width:280px;padding:8px;background:#101e18ed}.overlay-diagnostics h2{font-size:12px;margin:0}.overlay-diagnostics p{font-size:10px;margin:5px 0}.render-diagnostics a{font-size:11px;color:#d3f6a8}

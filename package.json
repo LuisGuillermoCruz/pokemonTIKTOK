@@ -5,5 +5,5 @@
   "type": "module",
   "description": "Prueba local de sprites y movimientos Pokémon para Mac y Windows",
   "engines": { "node": ">=18" },
-  "scripts": { "start": "node server.mjs --open", "test": "node --test server.test.mjs taps.test.mjs battle.test.mjs rounds.test.mjs progression.test.mjs evolution-scene.test.mjs presentation-queue.test.mjs arena-audio.test.mjs final-support.test.mjs render-clock.test.mjs motion.test.mjs" }
+  "scripts": { "start": "node server.mjs --open", "test": "node --test server.test.mjs taps.test.mjs battle.test.mjs rounds.test.mjs progression.test.mjs evolution-scene.test.mjs presentation-queue.test.mjs arena-audio.test.mjs final-support.test.mjs render-clock.test.mjs motion.test.mjs fighter-pose.test.mjs" }
 }

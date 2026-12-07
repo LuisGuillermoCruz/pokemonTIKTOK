@@ -1,3 +1,4 @@
+import { BUILD } from './build.js';
 import http from 'node:http';
 import { createReadStream, readFileSync } from 'node:fs';
 import { stat, realpath } from 'node:fs/promises';
@@ -97,7 +98,7 @@ export function createDemoServer({ root = ROOT, catalog, randomIndex, roundOptio
       }
     }
     if (url.pathname === '/api/health' && req.method === 'GET') {
-      json(res, 200, { ok: true, app: APP, protocol: 1, rounds: 2 }); return;
+      json(res, 200, { ok: true, app: APP, protocol: 1, rounds: 2, build:BUILD }); return;
     }
     if (url.pathname === '/api/events' && req.method === 'GET') {
       res.writeHead(200, {
@@ -259,6 +260,7 @@ async function main() {
         const response = await fetch(`${url}/api/health`, { signal: AbortSignal.timeout(2000) });
         const health = await response.json();
         if (response.ok && health.app === APP && health.protocol === 1) {
+          if(health.build!==BUILD){console.error('Hay un servidor de una versión anterior abierto. Cierra la ventana anterior de Iniciar Pokemon y vuelve a ejecutar este archivo.');process.exitCode=1;return;}
           console.log(`La demo ya está abierta en ${url}`);
           if (shouldOpen) openBrowser(url);
           return;
