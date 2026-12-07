@@ -41,4 +41,4 @@
 @keyframes attack-toss{0%,100%{transform:none}25%{transform:scale(1.08,.88) translateY(3px)}50%{transform:translateY(-11px) rotate(calc(var(--facing) * -6deg))}}
 @keyframes attack-spit{0%,100%{transform:none}30%{transform:scale(1.08,.94) translateX(calc(var(--facing) * 6px))}58%{transform:scale(.94,1.04) translateX(calc(var(--facing) * -12px))}}
 @keyframes attack-energy{0%,100%{transform:none}30%{transform:translateY(-5px) scale(1.06)}60%{transform:translateX(calc(var(--facing) * -9px)) scale(1.02,.98)}}
-@media(prefers-reduced-motion:reduce){.round-fighter .fighter-core{animation:none!important}}
+body.reduced-effects .round-fighter .fighter-core{animation:none!important}

@@ -184,3 +184,7 @@ En la final del recorrido de prueba se habilitan los taps reales del panel: usa 
 La arena se diseña en una superficie lógica fija de 360 × 640 y se escala completa, tanto en administración como en stream. La cámara mantiene la inclinación y seguimiento usando composición 2D, sin capas `preserve-3d` anidadas. La textura del suelo es un PNG local para evitar filtros de ruido SVG en cada cuadro. Se conserva el mismo orden de decoración, Pokémon, nombres y efectos en ambos modos.
 
 Los ataques se actualizan a 30 cuadros por segundo y usan el mismo reloj interpolado que los luchadores. Se reutilizan los contenedores SVG por efecto y no se reconstruye la lista de clasificados en cada mensaje del servidor. Los sprites del roster se precargan. Estas correcciones reducen variaciones por GPU y tamaño de ventana; el rendimiento final de Windows debe comprobarse en ese equipo con la versión actualizada.
+
+### Animaciones completas en Windows
+
+El juego ya no desactiva sus efectos automáticamente según `prefers-reduced-motion` del sistema operativo. Ese ajuste ocultaba confeti y Pokébola, quitaba poses de golpes y ataques y antes desactivaba la interpolación: podía provocar diferencias importantes entre equipos. El modo predeterminado del juego usa las animaciones completas. El botón **Reducir animaciones / Activar animaciones completas** permite elegirlo explícitamente para cada navegador. Incluso en modo reducido, los desplazamientos mantienen interpolación. El botón de cámara móvil sigue funcionando por separado.

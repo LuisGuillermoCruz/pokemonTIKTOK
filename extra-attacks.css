@@ -15,4 +15,4 @@
 @keyframes extra-toss{0%,100%{transform:none}25%{transform:scale(1.07,.91) translateY(3px)}55%{transform:translateY(-8px) rotate(calc(var(--facing) * -6deg))}}
 @keyframes extra-brace{0%,100%{transform:none}35%,70%{transform:scale(1.08,.9) translateY(3px)}}
 @keyframes extra-transform{0%,100%{transform:none;opacity:1}25%{transform:scale(.86,1.1);opacity:.55}50%{transform:scale(1.12,.87);opacity:.8}75%{transform:scale(.94,1.05);opacity:.65}}
-@media(prefers-reduced-motion:reduce){.round-fighter .fighter-core{animation:none!important}}
+body.reduced-effects .round-fighter .fighter-core{animation:none!important}

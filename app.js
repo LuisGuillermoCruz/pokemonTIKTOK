@@ -1,3 +1,4 @@
+import { createMotionSetting } from './motion.js';
 import { createGameViewport } from './viewport.js';
 import { sampleRenderClock } from './render-clock.js';
 import { hasMegaEvolution } from './megas.js';
@@ -20,7 +21,7 @@ import { normalizeAvatarUrl } from './avatars.js';
   const sprites = createSpriteMode({ catalog });
   const fighterEls = new Map();
   const slotEls = [];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = createMotionSetting();
   const arenaView = createArenaCamera({ reducedMotion });
   const evolutionScene = createMultiEvolution({ catalog, sprites, reducedMotion });
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
@@ -407,7 +408,7 @@ import { normalizeAvatarUrl } from './avatars.js';
     if (!state) return;
     const clock=sampleRenderClock(state,previousState,stateAt,now);
     const {age,time}=clock;
-    const alpha=reducedMotion?1:clock.alpha;
+    const alpha=clock.alpha;
     const old = new Map(previousState?.battle.fighters.map((f) => [f.id, f]) || []);
     for (const f of state.battle.fighters) {
       const item = fighterEls.get(f.id);
