@@ -1,0 +1,9 @@
+.round-fighter .fighter-label{top:-5%;flex-direction:row;align-items:center;gap:4px;padding:0;max-width:125%;border:0;border-radius:0;background:transparent;min-height:19px;box-shadow:none}
+.round-fighter .fighter-label>strong{font-size:clamp(8px,1.65cqw,10px);font-weight:650;line-height:1.2;max-width:70px;color:#f7fff0;text-shadow:0 1px 2px #10291e,1px 0 2px #10291e,-1px 0 2px #10291e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.owner-avatar{display:grid;place-items:center;position:relative;flex:none;width:19px;height:19px;border:1px solid #bdd8a377;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,#617949,#354932);color:#e6f3d5}
+.owner-avatar>img{width:100%;height:100%;object-fit:cover;border-radius:50%;image-rendering:auto}
+.owner-avatar>img[hidden],.owner-initials[hidden]{display:none}
+.owner-initials{font-size:8px;line-height:1;font-weight:700}
+.round-fighter .fighter-health{top:21%;height:3px;left:23%;width:54%}
+.round-fighter .fighter-status{display:none}
+.avatar-input-label{margin-top:14px}

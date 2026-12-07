@@ -1,3 +1,5 @@
+import { getPokemonMoves } from './movesets.js';
+
 const STARTERS = [
   { id: 'venusaur', pokemonId: 3, spawnIndex: 0, x: 31, y: 72 },
   { id: 'charizard', pokemonId: 6, spawnIndex: 0, x: 70, y: 35 },
@@ -7,12 +9,16 @@ const SLOTS = [
   { x: 81, y: 83 }, { x: 17, y: 32 }, { x: 51, y: 58 }, { x: 84, y: 35 }, { x: 43, y: 72 },
 ];
 const MOTIONS = new Set(['attack', 'hit', 'respawn', 'heal']);
+// Forcejeo is a battle fallback, not an added learned move. It only prevents
+// two copying-only repertoires from trapping a demonstration in an endless loop.
+const STRUGGLE = Object.freeze({ id: 165, slug: 'struggle', name: 'Forcejeo', type: 'normal', style: 'charge', hue: 42, duration: 700, mode: 'damage', fallback: true });
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const distance = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 1.25);
 const clone = value => JSON.parse(JSON.stringify(value));
 
 /** Deterministic, dependency-free combat model shared by all local views. */
-export function createBattle({ catalog = [], elimination = false } = {}) {
+export function createBattle({ catalog = [], elimination = false, showcase = false, movesForPokemon = getPokemonMoves } = {}) {
+  const repertoire = pokemonId => movesForPokemon(pokemonId).map(move => ({ ...move }));
   const pokemonNames = new Map(catalog.map(p => [p.id, p.name]));
   pokemonNames.set(3, 'Venusaur');
   pokemonNames.set(6, 'Charizard');
@@ -35,14 +41,19 @@ export function createBattle({ catalog = [], elimination = false } = {}) {
     effects.push({ id: ++effectId, type, x: fighter.x, y: fighter.y - 5, start: time, duration: 800, hue: hue(fighter), ...extra });
     if (effects.length > 60) effects.splice(0, effects.length - 60);
   }
-  function makeFighter({ id, pokemonId, spawnIndex, x, y, owner = 'Espectador' }) {
+  function makeFighter({ id, pokemonId, spawnIndex, x, y, owner = 'Espectador', level = 1 }) {
+    level = Number.isInteger(level) ? Math.max(1, Math.min(100, level)) : 1;
+    const maxHp = 100 + 5 * (level - 1);
     const isStarter = spawnIndex === 0;
+    const moves = repertoire(pokemonId);
     return {
-      id, pokemonId, spawnIndex, owner, x, y, hp: 100, maxHp: 100,
+      id, pokemonId, spawnIndex, owner, level, x, y, hp: maxHp, maxHp,
       facing: x < 50 ? -1 : 1, motion: isStarter || elimination ? 'idle' : 'respawn', motionUntil: isStarter || elimination ? 0 : time + 650,
       targetId: null, kills: 0, respawnAt: 0, cooldown: time + (isStarter || elimination ? 400 : 1000),
       homeX: x, homeY: y, life: ++lifeId, immuneUntil: time + (isStarter || elimination ? 0 : 1000),
       manualUntil: 0, manualTarget: null,
+      attackStyle: moves[0].style, attackName: '', attackSerial: 0,
+      moves, moveCursor: 0, guarded: false,
     };
   }
   function reset() {
@@ -63,7 +74,7 @@ export function createBattle({ catalog = [], elimination = false } = {}) {
     if (!Array.isArray(roster) || roster.length > 10) throw new TypeError('La arena acepta hasta diez apariciones.');
     const incoming = new Map();
     for (const supplied of roster) {
-      const entry = elimination && supplied ? { instanceId: supplied.id, pokemonId: supplied.pokemonId, spawnIndex: supplied.slot, owner: supplied.owner } : supplied;
+      const entry = elimination && supplied ? { instanceId: supplied.id, pokemonId: supplied.pokemonId, spawnIndex: supplied.slot, owner: supplied.owner, level: supplied.level } : supplied;
       const validId = entry && (elimination ? /^round-[1-9]\d*-slot-([1-9]|10)$/.test(entry.instanceId) && entry.instanceId.endsWith(`-slot-${entry.spawnIndex}`) : /^spawn-[1-9]\d*$/.test(entry.instanceId) && entry.instanceId === `spawn-${entry.spawnIndex}`);
       if (!entry || !validId || !Number.isInteger(entry.pokemonId)
         || entry.pokemonId < 1 || entry.pokemonId > 251 || !Number.isSafeInteger(entry.spawnIndex) || entry.spawnIndex < 1
@@ -73,17 +84,28 @@ export function createBattle({ catalog = [], elimination = false } = {}) {
       incoming.set(entry.instanceId, entry);
     }
     for (const [id, fighter] of fighters) {
-      if (fighter.spawnIndex > 0 && (!incoming.has(id) || incoming.get(id).pokemonId !== fighter.pokemonId)) fighters.delete(id);
+      if (fighter.spawnIndex > 0 && (!incoming.has(id) || incoming.get(id).pokemonId !== fighter.pokemonId || (incoming.get(id).level ?? 1) !== fighter.level)) fighters.delete(id);
     }
     for (const entry of incoming.values()) {
       if (fighters.has(entry.instanceId)) continue;
       const slot = SLOTS[(entry.spawnIndex - 1) % SLOTS.length];
-      const fighter = makeFighter({ id: entry.instanceId, pokemonId: entry.pokemonId, spawnIndex: entry.spawnIndex, owner: entry.owner, ...slot });
+      const fighter = makeFighter({ id: entry.instanceId, pokemonId: entry.pokemonId, spawnIndex: entry.spawnIndex, owner: entry.owner, level: entry.level, ...slot });
       fighters.set(fighter.id, fighter);
       if (!elimination) effect('respawn', fighter, { duration: 750 });
     }
     for (const fighter of fighters.values()) if (fighter.targetId && !fighters.has(fighter.targetId)) fighter.targetId = null;
     impacts = impacts.filter(impact => fighters.has(impact.attackerId) && fighters.has(impact.targetId));
+    return snapshot();
+  }
+  function upgrade(entry) {
+    const fighter = fighters.get(entry.id);
+    if (!fighter || fighter.hp <= 0) throw new Error('El Pokémon no está activo.');
+    const level = Math.max(fighter.level, Math.min(100, entry.level));
+    const maxHp = 100 + 5 * (level - 1);
+    fighter.hp = Math.min(maxHp, fighter.hp + maxHp - fighter.maxHp);
+    fighter.maxHp = maxHp; fighter.level = level;
+    fighter.pokemonId = entry.pokemonId;
+    fighter.moves = repertoire(entry.pokemonId); fighter.moveCursor = 0;
     return snapshot();
   }
   function nearest(fighter) {
@@ -105,13 +127,21 @@ export function createBattle({ catalog = [], elimination = false } = {}) {
       || attacker.cooldown > time || defender.immuneUntil > time || distance(attacker, defender) > 22) return false;
     attacker.targetId = defender.id;
     attacker.facing = defender.x >= attacker.x ? -1 : 1;
-    attacker.cooldown = time + 1200 + (attacker.pokemonId * 71 % 550);
-    animate(attacker, 'attack', 500);
+    const move = attacker.moves[attacker.moveCursor++ % attacker.moves.length];
+    const style = move.style, attackName = move.name;
+    const mode = move.mode || 'damage';
+    attacker.cooldown = time + (showcase ? 1800 : 1200 + (attacker.pokemonId * 71 % 550)) + (mode === 'guard' ? 400 : 0);
+    attacker.attackStyle = style;
+    attacker.attackName = attackName;
+    attacker.attackSerial++;
+    animate(attacker, 'attack', move.duration + 120);
     attacks++;
-    const damage = 14 + ((attacker.pokemonId * 13 + attacks * 7) % 9);
-    effect('projectile', attacker, { toX: defender.x, toY: defender.y - 5, duration: 340 });
-    impacts.push({ at: time + 300, attackerId: attacker.id, targetId: defender.id, attackerLife: attacker.life, targetLife: defender.life, damage });
-    emit('attack', `¡${name(attacker)} ataca a ${name(defender)}!`);
+    const baseDamage = showcase ? 7 + ((attacker.pokemonId + attacker.attackSerial) % 3) : 14 + ((attacker.pokemonId * 13 + attacks * 7) % 9);
+    const damage = Math.round(baseDamage * (1 + .04 * (attacker.level - 1)));
+    const effectTarget = mode === 'guard' || mode === 'transform' ? attacker : defender;
+    effect('projectile', attacker, { toX: effectTarget.x, toY: effectTarget.y - 5, duration: move.duration, style, attackName, hue: move.hue });
+    impacts.push({ at: time + Math.round(move.duration * .9), attackerId: attacker.id, targetId: defender.id, attackerLife: attacker.life, targetLife: defender.life, damage, style, attackName, hue: move.hue, mode });
+    emit('attack', mode === 'guard' ? `¡${name(attacker)} usa ${attackName} para protegerse!` : `¡${name(attacker)} usa ${attackName} contra ${name(defender)}!`);
     return true;
   }
   function respawn(fighter) {
@@ -125,6 +155,9 @@ export function createBattle({ catalog = [], elimination = false } = {}) {
     fighter.manualTarget = null;
     fighter.manualUntil = 0;
     fighter.targetId = null;
+    fighter.moves = repertoire(fighter.pokemonId);
+    fighter.moveCursor = 0;
+    fighter.guarded = false;
     animate(fighter, 'respawn', 650);
     impacts = impacts.filter(impact => impact.targetId !== fighter.id && impact.attackerId !== fighter.id);
     effect('respawn', fighter, { duration: 800 });
@@ -137,9 +170,26 @@ export function createBattle({ catalog = [], elimination = false } = {}) {
       const attacker = fighters.get(impact.attackerId);
       const defender = fighters.get(impact.targetId);
       if (!attacker?.hp || !defender?.hp || attacker.life !== impact.attackerLife || defender.life !== impact.targetLife || defender.immuneUntil > time) continue;
-      defender.hp = Math.max(0, defender.hp - impact.damage);
-      effect('damage', defender, { text: `−${impact.damage}`, duration: 900 });
-      effect('impact', defender, { duration: 420 });
+      if (impact.mode === 'guard') {
+        attacker.guarded = true;
+        effect('impact', attacker, { duration: 420, style: impact.style, attackName: impact.attackName, hue: impact.hue });
+        continue;
+      }
+      if (impact.mode === 'transform') {
+        // Copy attacks, not health or identity. Removing copying moves avoids
+        // recopying loops; a copying-only opponent gets the arena's Forcejeo.
+        const copied = defender.moves.filter(move => move.mode !== 'transform');
+        attacker.moves = (copied.some(move => move.mode === 'damage') ? copied : [STRUGGLE]).map(move => ({ ...move }));
+        attacker.moveCursor = 0;
+        effect('impact', attacker, { duration: 500, style: impact.style, attackName: impact.attackName, hue: impact.hue });
+        emit('attack', `¡${name(attacker)} copia los movimientos de ${name(defender)}!`);
+        continue;
+      }
+      const damage = defender.guarded ? Math.max(1, Math.round(impact.damage * .6)) : impact.damage;
+      defender.guarded = false;
+      defender.hp = Math.max(0, defender.hp - damage);
+      effect('damage', defender, { text: `−${damage}`, duration: 900 });
+      effect('impact', defender, { duration: 420, style: impact.style, attackName: impact.attackName, hue: impact.hue });
       if (defender.hp === 0) {
         defender.motion = 'faint';
         defender.motionUntil = time + 2600;
@@ -254,11 +304,11 @@ export function createBattle({ catalog = [], elimination = false } = {}) {
   }
   function snapshot() {
     const publicFighters = [...fighters.values()].map(fighter => {
-      const { id, pokemonId, spawnIndex, owner, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown } = fighter;
-      return { id, pokemonId, spawnIndex, owner, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown };
+      const { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial } = fighter;
+      return { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial };
     });
     return { version: 1, time, fighters: publicFighters, effects: clone(effects), attacks, totalDefeats, lastEvent: { ...lastEvent } };
   }
   reset();
-  return { syncRoster, tick, snapshot, action, reset };
+  return { upgrade, syncRoster, tick, snapshot, action, reset };
 }

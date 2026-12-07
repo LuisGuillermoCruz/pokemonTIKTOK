@@ -1,6 +1,12 @@
+import { createPresentationQueue } from './presentation-queue.js';
+import { findEvolutions } from './evolution-scene.js';
+import { megaForm } from './megas.js';
 import { randomInt } from 'node:crypto';
 import { createBattle } from './battle.mjs';
 import { validateCatalog, validateTapDelta } from './taps.mjs';
+import { trainerKey } from './progression.mjs';
+import { EVOLUTIONS } from './evolutions.js';
+import { normalizeAvatarUrl } from './avatars.js';
 
 export const ROUND_CAPACITY = 10;
 export const ROUND_TAP_THRESHOLD = 50;
@@ -22,22 +28,38 @@ export function createRounds({
   idleMs = 120000,
   countdownMs = 10000,
   celebrationMs = 8000,
+  trainers = null,
 } = {}) {
   const pokemonIds = validateCatalog(catalog);
+  const pokemonIdsSet = new Set(pokemonIds);
   for (const [label, value] of Object.entries({ idleMs, countdownMs, celebrationMs })) {
     if (!Number.isFinite(value) || value <= 0) throw new TypeError(`${label} debe ser positivo y finito.`);
   }
   let streamerName = normalizeDisplayName(initialStreamerName);
-  const battle = createBattle({ catalog, elimination: true });
+  let battle = createBattle({ catalog, elimination: true });
   let time = 0;
   let round = 1;
   let phase = 'capture';
   let deadline = 0;
-  let lastTapAt = 0;
+  let captureStartedAt = 0;
   let total = 0;
   let roster = [];
   let winner = null;
   let lastResult = null;
+  let trainingOwners = new Map();
+  let trainingEvent = '';
+  let presentations = createPresentationQueue();
+  function record(entry, old, initialPath) {
+    if (!trainers) return;
+    let events;
+    if (!old) {
+      const first = initialPath?.[0] || entry.pokemonId;
+      events = [{kind:'capture',from:first,to:first,owner:entry.owner}];
+      if (initialPath) for (let i=1;i<initialPath.length;i++) events.push({kind:'evolution',from:initialPath[i-1],to:initialPath[i],owner:entry.owner});
+    }
+    else events = findEvolutions({round,roster:[old]}, {round,progression:true,roster:[entry],trainerProfiles:[trainers.peek(entry.owner)]}).map(e=>({...e,kind:'evolution'}));
+    presentations.add(events.map(e=>({...e,avatarUrl:entry.avatarUrl || ''})),time);
+  }
 
   function snapshot() {
     return {
@@ -45,11 +67,16 @@ export function createRounds({
       round,
       phase,
       time,
-      phaseRemainingMs: phase === 'countdown' || phase === 'celebration' ? Math.max(0, deadline - time) : 0,
-      idleRemainingMs: phase === 'capture' ? Math.max(0, idleMs - (time - lastTapAt)) : 0,
+      phaseRemainingMs: phase === 'countdown' || phase === 'celebration' ? deadline ? Math.max(0, deadline - time) : countdownMs : 0,
+      idleRemainingMs: phase === 'capture' ? Math.max(0, idleMs - (time - captureStartedAt)) : 0,
       streamerName,
       capacity: ROUND_CAPACITY,
       threshold: ROUND_TAP_THRESHOLD,
+      progression: Boolean(trainers),
+      trainerProfiles: trainers ? [...trainingOwners.values()].map(owner => trainers.peek(owner)) : [],
+      trainingEvent,
+      presentations: presentations.view(time),
+      awaitingPresentations: phase === 'countdown' && !deadline,
       taps: { total, progress: total % ROUND_TAP_THRESHOLD },
       roster: roster.map(entry => ({ ...entry })),
       battle: battle.snapshot(),
@@ -60,39 +87,125 @@ export function createRounds({
   function clearRound() {
     phase = 'capture';
     deadline = 0;
-    lastTapAt = time;
+    captureStartedAt = time;
     total = 0;
     roster = [];
+    trainingOwners = new Map();
+    trainingEvent = '';
+    presentations = createPresentationQueue();
     winner = null;
-    battle.reset();
+    battle = createBattle({ catalog, elimination: true });
   }
   function reset() {
     round++;
     clearRound();
     return snapshot();
   }
+  function startDemoDuel(pokemonIds = [6, 3]) {
+    if (!Array.isArray(pokemonIds) || pokemonIds.length !== 2 || pokemonIds.some(id => !Number.isInteger(id) || !pokemonIdsSet.has(id)) || pokemonIds[0] === pokemonIds[1]) {
+      throw new TypeError('Elige dos Pokémon diferentes, con números del 1 al 251.');
+    }
+    round++;
+    clearRound();
+    roster = pokemonIds.map((pokemonId, index) => ({
+      id: `round-${round}-slot-${index + 1}`, pokemonId, slot: index + 1,
+      owner: 'Prueba', isStreamer: false,
+    }));
+    total = roster.length * ROUND_TAP_THRESHOLD;
+    battle = createBattle({ catalog, elimination: true, showcase: true });
+    battle.syncRoster(roster);
+    phase = 'battle';
+    return snapshot();
+  }
   function addPokemon(owner, isStreamer = false) {
     const previousId = roster.at(-1)?.pokemonId;
-    const available = previousId ? pokemonIds.filter(id => id !== previousId) : pokemonIds;
+    const pool = trainers ? EVOLUTIONS.roots : pokemonIds;
+    const available = previousId ? pool.filter(id => id !== previousId) : pool;
     const index = randomIndex(available.length);
     if (!Number.isInteger(index) || index < 0 || index >= available.length) throw new Error('El generador aleatorio devolvió una posición inválida.');
     const slot = roster.length + 1;
-    roster.push({ id: `round-${round}-slot-${slot}`, pokemonId: available[index], slot, owner, isStreamer });
+    const pokemonId = available[index];
+    roster.push({ id: `round-${round}-slot-${slot}`, pokemonId, slot, owner, isStreamer, ...(trainers ? { level: 1, xp: 0, nextEvolutionLevel: EVOLUTIONS.children[pokemonId]?.length ? 3 : null } : {}) });
     battle.syncRoster(roster);
+    record(roster.at(-1));
   }
   function beginCountdown() {
     if (roster.length < 2) throw new Error('Se necesitan al menos dos Pokémon para comenzar.');
     phase = 'countdown';
-    deadline = time + countdownMs;
+    deadline = presentations.busy(time) ? 0 : time + countdownMs;
   }
-  function tap({ count = 1, owner = 'Espectador' } = {}) {
+  function changeTrainerPokemon(owner, restore = false) {
+    const cleanOwner = normalizeDisplayName(owner);
+    if (!trainers) throw new Error('Entrenamiento no disponible.');
+    if (phase !== 'capture') throw new Error('Espera a la pantalla de inicio para cambiar el Pokémon.');
+    const old = roster.find(p=>!p.isStreamer && trainerKey(p.owner)===trainerKey(cleanOwner));
+    const beforeEntry = old ? {...old} : null;
+    const profile = restore ? trainers.restore(cleanOwner) : trainers.reroll(cleanOwner);
+    // Reuse the same enrolment path without adding experience or fake taps.
+    trainingOwners.set(trainerKey(cleanOwner), profile.owner);
+    let entry = roster.find(p => !p.isStreamer && trainerKey(p.owner) === trainerKey(profile.owner));
+    if (profile.captured) {
+      if (!entry) { const slot = roster.length + 1; entry = { id: `round-${round}-slot-${slot}`, slot, owner: profile.owner, isStreamer: false }; roster.push(entry); }
+      Object.assign(entry, { mega: null, pokemonId: profile.pokemonId, level: profile.level, xp: profile.xp, avatarUrl: profile.avatarUrl || '', nextEvolutionLevel: profile.nextEvolutionLevel, tapsToEvolution: profile.tapsToEvolution });
+    } else if (entry) {
+      roster.splice(roster.indexOf(entry), 1);
+      roster.forEach((p, index) => { p.slot = index + 1; p.id = `round-${round}-slot-${p.slot}`; });
+    }
+    battle.syncRoster(roster);
+    if (entry && profile.captured) record(entry, beforeEntry?.pokemonId === entry.pokemonId ? beforeEntry : null);
+    trainingEvent = restore ? `${profile.owner} recuperó su Pokémon anterior.` : `${profile.owner}: nuevo Pokémon en nivel 1, listo para evolucionar.`;
+    if (roster.length === ROUND_CAPACITY) beginCountdown();
+    return snapshot();
+  }
+  function donut(owner) {
+    const cleanOwner = normalizeDisplayName(owner);
+    if (!trainers || phase !== 'capture') throw new Error('Espera a la siguiente captura.');
+    const entry = roster.find(p => !p.isStreamer && trainerKey(p.owner) === trainerKey(cleanOwner));
+    if (!entry) throw new Error('Primero incorpora tu Pokémon a esta ronda.');
+    const fighter = battle.snapshot().fighters.find(f => f.id === entry.id);
+    if (!fighter?.hp) throw new Error('Un Pokémon eliminado debe esperar a la siguiente ronda.');
+    const old = {...entry};
+    const profile = trainers.boost(cleanOwner);
+    Object.assign(entry, {pokemonId:profile.pokemonId, level:profile.level, xp:profile.xp, nextEvolutionLevel:profile.nextEvolutionLevel, tapsToEvolution:profile.tapsToEvolution, mega:megaForm(profile.pokemonId, round)});
+    trainingOwners.set(trainerKey(cleanOwner), profile.owner);
+    battle.upgrade(entry);
+    record(entry, old);
+    trainingEvent = entry.mega ? `¡${profile.owner} activó la megaevolución!` : `${profile.owner}: nivel ${profile.level}. Esta especie no tiene una megaforma disponible.`;
+    return snapshot();
+  }
+  function tap({ count = 1, owner = 'Espectador', avatarUrl } = {}) {
+    const photo = normalizeAvatarUrl(avatarUrl);
     if (!validateTapDelta(count)) throw new RangeError('count debe ser un entero entre 1 y 10000.');
     const cleanOwner = normalizeDisplayName(owner);
     if (phase !== 'capture') return { accepted: false, acceptedCount: 0, ignoredCount: count, reason: 'Las capturas están cerradas durante el duelo.', state: snapshot() };
+    if (trainers) {
+      const before = trainers.peek(cleanOwner);
+      const profile = trainers.tap(cleanOwner, count, photo);
+      trainingOwners.set(trainerKey(cleanOwner), profile.owner);
+      total += count;
+      if (profile.captured) {
+        let entry = roster.find(p => !p.isStreamer && trainerKey(p.owner) === trainerKey(profile.owner));
+        const wasEnrolled = Boolean(entry);
+        if (!entry) {
+          const slot = roster.length + 1;
+          entry = { id: `round-${round}-slot-${slot}`, slot, owner: profile.owner, isStreamer: false };
+          roster.push(entry);
+        }
+        const old = before.captured && before.pokemonId ? {...entry, pokemonId:before.pokemonId, mega:entry.mega} : null;
+        Object.assign(entry, { pokemonId: profile.pokemonId, level: profile.level, xp: profile.xp, avatarUrl: profile.avatarUrl || '',
+          nextEvolutionLevel: profile.nextEvolutionLevel, tapsToEvolution: profile.tapsToEvolution });
+        battle.syncRoster(roster);
+        record(entry, wasEnrolled ? old : null, !before.captured ? profile.path : null);
+        const pokemon = catalog.find(p => p.id === profile.pokemonId)?.name || 'Pokémon';
+        trainingEvent = before.pokemonId !== null && before.pokemonId !== profile.pokemonId ? `¡El Pokémon de ${profile.owner} evolucionó a ${pokemon}!`
+          : `${profile.owner}: ${pokemon} · nivel ${profile.level}`;
+      } else trainingEvent = `${profile.owner}: ${profile.taps}/50 tap taps para su primera captura.`;
+      if (roster.length === ROUND_CAPACITY) beginCountdown();
+      return { accepted: true, acceptedCount: count, ignoredCount: 0, state: snapshot() };
+    }
     const acceptedCount = Math.min(count, ROUND_CAPACITY * ROUND_TAP_THRESHOLD - total);
     const capturesBefore = Math.floor(total / ROUND_TAP_THRESHOLD);
     total += acceptedCount;
-    lastTapAt = time;
     const captures = Math.floor(total / ROUND_TAP_THRESHOLD) - capturesBefore;
     for (let i = 0; i < captures; i++) addPokemon(cleanOwner);
     if (roster.length === ROUND_CAPACITY) beginCountdown();
@@ -110,10 +223,12 @@ export function createRounds({
     deadline = time + celebrationMs;
   }
   function resolvePhase() {
-    if (phase === 'capture' && time - lastTapAt >= idleMs) {
+    if (phase === 'capture' && time - captureStartedAt >= idleMs) {
       while (roster.length < 2) addPokemon(streamerName, true);
       beginCountdown();
-    } else if (phase === 'countdown' && time >= deadline) {
+    } else if (phase === 'countdown' && !deadline && !presentations.busy(time)) {
+      deadline = time + countdownMs;
+    } else if (phase === 'countdown' && deadline && time >= deadline) {
       phase = 'battle';
       deadline = 0;
     } else if (phase === 'celebration' && time >= deadline) {
@@ -126,8 +241,8 @@ export function createRounds({
     let remaining = dt;
     while (remaining > 0) {
       resolvePhase();
-      const untilTransition = phase === 'capture' ? idleMs - (time - lastTapAt)
-        : phase === 'countdown' || phase === 'celebration' ? deadline - time : Infinity;
+      const untilTransition = phase === 'capture' ? idleMs - (time - captureStartedAt)
+        : phase === 'countdown' && !deadline ? presentations.next(time) - time : phase === 'countdown' || phase === 'celebration' ? deadline - time : Infinity;
       const step = Math.min(phase === 'battle' ? 50 : remaining, remaining, Math.max(.000001, untilTransition));
       time += step;
       if (phase === 'battle') { battle.tick(step); checkWinner(); }
@@ -140,5 +255,6 @@ export function createRounds({
     streamerName = normalizeDisplayName(value);
     return snapshot();
   }
-  return { tick, tap, snapshot, reset, setStreamerName };
+  return { tick, tap, snapshot, reset, startDemoDuel, setStreamerName,
+    donut, changeTrainerPokemon, trainerProfile: owner => trainers?.peek(normalizeDisplayName(owner)) ?? null };
 }

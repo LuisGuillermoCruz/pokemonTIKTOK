@@ -89,12 +89,11 @@ test('two to nine captured Pokémon start together after inactivity without extr
   }
 });
 
-test('accepted partial taps restart the inactivity timer; locked taps cannot affect a round', () => {
+test('partial taps do not extend the two-minute capture window; locked taps cannot affect a round', () => {
   const rounds = create();
   rounds.tick(119999);
   rounds.tap({ count: 1, owner: 'Ana' });
-  assert.equal(rounds.snapshot().idleRemainingMs, 120000);
-  assert.equal(rounds.tick(119999).phase, 'capture');
+  assert.equal(rounds.snapshot().idleRemainingMs, 1);
   assert.equal(rounds.tick(1).phase, 'countdown');
   const before = rounds.snapshot();
   rounds.tap({ count: 50, owner: 'Bloqueado' });
@@ -150,6 +149,84 @@ test('large ticks cross exact phase boundaries and new rounds use unique partici
   assert.equal(rounds.snapshot().streamerName, 'Streamer');
 });
 
+test('the demo replaces the current round with exactly Charizard and Venusaur fighting immediately', () => {
+  const rounds = create({ streamerName: 'Canal de Luis' });
+  rounds.tap({ count: 500, owner: 'Anterior' });
+  const previous = rounds.tick(13000);
+  assert.ok(previous.battle.attacks > 0);
+  const demo = rounds.startDemoDuel();
+  assert.equal(demo.round, previous.round + 1);
+  assert.equal(demo.phase, 'battle');
+  assert.equal(demo.phaseRemainingMs, 0);
+  assert.equal(demo.battle.time, 0);
+  assert.equal(demo.battle.attacks, 0);
+  assert.equal(demo.battle.totalDefeats, 0);
+  assert.deepEqual(demo.battle.effects, []);
+  assert.deepEqual(demo.roster, [
+    { id: 'round-2-slot-1', pokemonId: 6, slot: 1, owner: 'Prueba', isStreamer: false },
+    { id: 'round-2-slot-2', pokemonId: 3, slot: 2, owner: 'Prueba', isStreamer: false },
+  ]);
+  assert.deepEqual(demo.battle.fighters.map(f => f.pokemonId), [6, 3]);
+  assert.ok(demo.battle.fighters.every(f => f.hp === 100));
+  assert.deepEqual(demo.taps, { total: 100, progress: 0 });
+  assert.equal(demo.streamerName, 'Canal de Luis');
+  const blocked = rounds.tap({ count: 500, owner: 'No entra' });
+  assert.equal(blocked.accepted, false);
+  assert.equal(blocked.acceptedCount, 0);
+  assert.equal(blocked.ignoredCount, 500);
+  assert.deepEqual(blocked.state, demo);
+});
+
+test('the demo showcases varied attacks, eliminates one rival and returns to ordinary captures', () => {
+  const rounds = create();
+  const start = rounds.startDemoDuel();
+  const observedStyles = new Set();
+  let result = start;
+  for (let i = 0; i < 1000 && result.phase === 'battle'; i++) {
+    result = rounds.tick(50);
+    for (const effect of result.battle.effects) if (effect.type === 'projectile') observedStyles.add(effect.style);
+  }
+  for (const style of ['flamethrower', 'fire-spin', 'fire-blast', 'heat-wave', 'dragon-claw', 'air-slash', 'dragon-pulse', 'flare-blitz', 'vine-whip', 'leaf', 'solar-beam', 'petal-storm', 'seed-bomb', 'sludge-bomb', 'earthquake', 'energy-ball']) assert.ok(observedStyles.has(style), `show ${style} attacks`);
+  assert.equal(result.phase, 'celebration');
+  assert.equal(result.battle.totalDefeats, 1);
+  assert.equal(result.battle.fighters.filter(f => f.hp > 0).length, 1);
+  assert.ok(result.battle.fighters.filter(f => f.hp === 0).every(f => f.respawnAt === 0 && f.motion === 'faint'));
+  assert.ok([6, 3].includes(result.winner.pokemonId));
+  assert.equal(result.winner.id, result.battle.fighters.find(f => f.hp > 0).id);
+  assert.equal(rounds.tap({ count: 50, owner: 'No entra' }).accepted, false);
+  const next = rounds.tick(result.phaseRemainingMs);
+  assert.equal(next.phase, 'capture');
+  assert.equal(next.round, start.round + 1);
+  assert.deepEqual(next.roster, []);
+  assert.deepEqual(next.battle.fighters, []);
+  assert.deepEqual(next.taps, { total: 0, progress: 0 });
+  assert.deepEqual(next.lastResult, result.winner);
+  const captured = rounds.tap({ count: 50, owner: 'Ana' });
+  assert.equal(captured.accepted, true);
+  assert.equal(captured.state.roster.length, 1);
+  assert.equal(captured.state.roster[0].pokemonId, 1);
+  assert.equal(captured.state.roster[0].owner, 'Ana');
+});
+
+test('showcase balance does not leak into the next normal round after the demo celebration', () => {
+  let selection = 0;
+  const rounds = create({ randomIndex: () => [5, 2][selection++ % 2] });
+  let result = rounds.startDemoDuel();
+  for (let i = 0; i < 1800 && result.phase === 'battle'; i++) result = rounds.tick(50);
+  assert.equal(result.phase, 'celebration');
+  assert.equal(rounds.tick(result.phaseRemainingMs).phase, 'capture');
+  const captured = rounds.tap({ count: 100, owner: 'Normal' }).state;
+  assert.deepEqual(captured.roster.map(p => p.pokemonId), [6, 3]);
+  assert.equal(rounds.tick(130000).phase, 'battle');
+  let normal;
+  for (let i = 0; i < 100; i++) {
+    normal = rounds.tick(50);
+    if (normal.battle.fighters.every(f => f.hp < 100)) break;
+  }
+  assert.ok(normal.battle.fighters.every(f => f.attackSerial === 1));
+  assert.ok(normal.battle.fighters.every(f => 100 - f.hp >= 14 && 100 - f.hp <= 22));
+});
+
 test('display names, tap deltas, catalog and clocks are validated without corrupting the state', () => {
   const rounds = create();
   const before = rounds.snapshot();
@@ -165,4 +242,22 @@ test('display names, tap deltas, catalog and clocks are validated without corrup
   assert.throws(() => create({ catalog: catalog.slice(0, 200) }));
   assert.throws(() => create({ idleMs: 0 }));
   assert.throws(() => create({ countdownMs: -1 }));
+});
+
+
+test('the selectable demo validates its pair before changing the round', () => {
+  const rounds = create();
+  rounds.tap({ count: 50, owner: 'Ana' });
+  const before = rounds.snapshot();
+  for (const pair of [null, [], [25], [25, 9, 6], [0, 25], [25, 252], ['25', 9], [25, 25], [NaN, 9]]) {
+    assert.throws(() => rounds.startDemoDuel(pair));
+    assert.deepEqual(rounds.snapshot(), before);
+  }
+  const demo = rounds.startDemoDuel([25, 9]);
+  assert.equal(demo.phase, 'battle');
+  assert.equal(demo.round, before.round + 1);
+  assert.deepEqual(demo.roster.map(p => p.pokemonId), [25, 9]);
+  assert.deepEqual(demo.battle.fighters.map(f => f.pokemonId), [25, 9]);
+  assert.ok(demo.battle.fighters.every(f => f.hp === 100));
+  assert.equal(rounds.tap({ count: 50 }).accepted, false);
 });

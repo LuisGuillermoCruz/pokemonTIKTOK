@@ -5,11 +5,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 import { createRounds, normalizeDisplayName } from './rounds.mjs';
+import { createTrainerProgression } from './progression.mjs';
+import { normalizeAvatarUrl } from './avatars.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const APP = 'pokemon-animation-lab';
 const MAX_BODY = 8192;
-const ACTIONS = new Set(['reset', 'tap']);
+const ACTIONS = new Set(['reset', 'tap', 'demo-duel', 'trainer-reroll', 'trainer-restore', 'gift']);
 const RETIRED_ACTIONS = new Set(['move', 'attack', 'hit', 'heal', 'respawn']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
@@ -28,7 +30,13 @@ function validateAction(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return 'Acción inválida.';
   if (!ACTIONS.has(body.action) && !RETIRED_ACTIONS.has(body.action)) return 'Acción inválida.';
   if (body.source !== undefined && (typeof body.source !== 'string' || body.source.length > 80)) return 'source debe ser texto de hasta 80 caracteres.';
+  if (['trainer-reroll', 'trainer-restore', 'gift'].includes(body.action)) {
+    try { normalizeDisplayName(body.owner); } catch { return 'Indica el nombre del entrenador.'; }
+  }
+  if (body.action === 'gift' && !['rose', 'donut'].includes(body.gift)) return 'Regalos admitidos: rose (Rosa) y donut (Donita).';
+  if (body.action === 'demo-duel' && body.pokemonIds !== undefined && (!Array.isArray(body.pokemonIds) || body.pokemonIds.length !== 2 || body.pokemonIds.some(id => !Number.isInteger(id) || id < 1 || id > 251) || body.pokemonIds[0] === body.pokemonIds[1])) return 'Elige dos Pokémon diferentes, con números del 1 al 251.';
   if (body.action === 'tap') {
+    try { normalizeAvatarUrl(body.avatarUrl); } catch { return 'La foto debe ser una URL HTTPS válida.'; }
     if (body.count !== undefined && (!Number.isInteger(body.count) || body.count < 1 || body.count > 10000)) return 'count debe ser un entero entre 1 y 10000.';
     if (body.owner !== undefined) {
       try { normalizeDisplayName(body.owner); }
@@ -58,10 +66,11 @@ function readBody(req, maxBytes = MAX_BODY) {
   });
 }
 
-export function createDemoServer({ root = ROOT, catalog, randomIndex, roundOptions = {} } = {}) {
+export function createDemoServer({ root = ROOT, catalog, randomIndex, roundOptions = {}, trainerProgression = true } = {}) {
   const clients = new Set();
   const pokemonCatalog = catalog ?? JSON.parse(readFileSync(path.join(root, 'assets', 'pokemon', 'catalog.json'), 'utf8'));
-  const rounds = createRounds({ ...roundOptions, catalog: pokemonCatalog, randomIndex });
+  const trainers = trainerProgression ? createTrainerProgression({ file: path.join(root, '.local', 'trainers.json'), randomIndex }) : null;
+  const rounds = createRounds({ ...roundOptions, catalog: pokemonCatalog, randomIndex, trainers });
   let nextId = 0;
   let roundTimer;
   const broadcastRound = () => {
@@ -105,6 +114,11 @@ export function createDemoServer({ root = ROOT, catalog, randomIndex, roundOptio
     }
     if (url.pathname === '/api/round' && req.method === 'GET') {
       json(res, 200, rounds.snapshot()); return;
+    }
+    if (url.pathname === '/api/trainer' && req.method === 'GET') {
+      try { json(res, 200, { profile: rounds.trainerProfile(url.searchParams.get('owner') || 'Espectador') }); }
+      catch (error) { json(res, 400, { error: error.message }); }
+      return;
     }
     if (url.pathname === '/api/taps' && req.method === 'GET') {
       const state = rounds.snapshot();
@@ -151,12 +165,25 @@ export function createDemoServer({ root = ROOT, catalog, randomIndex, roundOptio
         if (body.action === 'tap') {
           event.count = body.count ?? 1;
           event.owner = body.owner === undefined ? 'Espectador' : normalizeDisplayName(body.owner);
-          const result = rounds.tap({ count: event.count, owner: event.owner });
+          const result = rounds.tap({ count: event.count, owner: event.owner, avatarUrl: body.avatarUrl });
           broadcastRound();
           json(res, 200, { ok: true, event, accepted: result.accepted, acceptedCount: result.acceptedCount, ignoredCount: result.ignoredCount, reason: result.reason, state: result.state, clients: clients.size });
           return;
         }
-        rounds.reset();
+        if (body.action === 'gift' && body.gift === 'donut') {
+          event.gift = 'donut'; event.owner = normalizeDisplayName(body.owner);
+          rounds.donut(body.owner);
+        }
+        else if (['trainer-reroll', 'trainer-restore', 'gift'].includes(body.action)) {
+          if (rounds.snapshot().phase !== 'capture') { json(res, 409, { error: 'Espera a la pantalla de inicio para cambiar el Pokémon.' }); return; }
+          if (body.action === 'gift') { event.gift = 'rose'; event.owner = normalizeDisplayName(body.owner); }
+          rounds.changeTrainerPokemon(body.owner, body.action === 'trainer-restore');
+        }
+        else if (body.action === 'demo-duel') {
+          if (body.pokemonIds !== undefined) event.pokemonIds = body.pokemonIds;
+          rounds.startDemoDuel(body.pokemonIds);
+        }
+        else rounds.reset();
         const state = broadcastRound();
         json(res, 200, { ok: true, event, state, clients: clients.size });
       } catch (error) {

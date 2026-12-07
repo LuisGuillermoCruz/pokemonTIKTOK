@@ -11,7 +11,7 @@ async function fixture(t, roundOptions = {}) {
   await writeFile(path.join(root, 'index.html'), '<!doctype html><title>Prueba</title>');
   await writeFile(path.join(root, 'README.md'), '# Guía de uso');
   const catalog = Array.from({ length: 251 }, (_, i) => ({ id: i + 1, name: `Pokemon ${i + 1}`, generation: i < 151 ? 1 : 2 }));
-  const server = createDemoServer({ root, catalog, randomIndex: () => 0, roundOptions });
+  const server = createDemoServer({ root, catalog, randomIndex: () => 0, roundOptions, trainerProgression: false });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const url = `http://127.0.0.1:${server.address().port}`;
@@ -84,6 +84,27 @@ test('serves local files, identifies rounds and protects paths and origins', asy
   assert.equal((await fetch(url + '/outside.html')).status, 403);
   assert.equal((await post(url, '/api/event', { action: 'tap' }, { Origin: 'https://example.com' })).status, 403);
   assert.equal((await post(url, '/api/settings', { streamerName: 'Ejemplo' }, { Origin: 'https://example.com' })).status, 403);
+});
+
+test('demo duel broadcasts exactly Charizard and Venusaur and locks new captures', async t => {
+  const { url } = await fixture(t);
+  const capture = await stream(url);
+  t.after(() => capture.close());
+  await capture.next();
+  await post(url, '/api/event', { action: 'tap', count: 50, owner: 'Ana' });
+  const response = await post(url, '/api/event', { action: 'demo-duel' });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.state.phase, 'battle');
+  assert.deepEqual(result.state.roster.map(p => p.pokemonId), [6, 3]);
+  const streamed = await until(capture, state => state.round === result.state.round);
+  assert.deepEqual(streamed.battle.fighters.map(f => f.pokemonId), [6, 3]);
+  const blocked = await (await post(url, '/api/event', { action: 'tap', count: 500 })).json();
+  assert.equal(blocked.accepted, false);
+  assert.equal(blocked.state.roster.length, 2);
+  const reset = await (await post(url, '/api/event', { action: 'reset' })).json();
+  assert.equal(reset.state.phase, 'capture');
+  assert.equal(reset.state.roster.length, 0);
 });
 
 test('captures every 50 taps, keeps remainder, caps at ten and locks excess taps', async t => {
@@ -179,10 +200,36 @@ test('validates deltas, owner names, settings, JSON sizes and media type', async
   for (const owner of ['', ' ', 1, null, 'a'.repeat(41), 'Ana\nBob']) assert.equal((await post(url, '/api/event', { action: 'tap', owner })).status, 400);
   for (const streamerName of ['', ' ', null, 42, 'x'.repeat(41), 'A\nB']) assert.equal((await post(url, '/api/settings', { streamerName })).status, 400);
   assert.equal((await post(url, '/api/event', { action: 'unknown' })).status, 400);
+  assert.equal((await post(url, '/api/event', { action: 'gift', gift: 'other', owner: 'Ana' })).status, 400);
+  assert.equal((await post(url, '/api/event', { action: 'gift', gift: 'rose' })).status, 400);
   assert.equal((await post(url, '/api/event', { action: 'tap', source: 123 })).status, 400);
   assert.equal((await post(url, '/api/event', { action: 'tap', source: 'x'.repeat(9000) })).status, 413);
   assert.equal((await fetch(url + '/api/event', { method: 'POST', body: '{}' })).status, 415);
   assert.equal((await fetch(url + '/api/settings', { method: 'POST', body: '{}' })).status, 415);
   assert.equal((await fetch(url + '/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{' })).status, 400);
   assert.equal((await getRound(url)).taps.total, 0);
+});
+
+
+test('selectable demo pairs are validated, broadcast and protected by the same origin rules', async t => {
+  const { url } = await fixture(t);
+  const capture = await stream(url);
+  t.after(() => capture.close());
+  await capture.next();
+  const before = await getRound(url);
+  for (const pokemonIds of [null, [], [25], [25, 9, 6], [0, 25], [25, 252], ['25', 9], [25, 25]]) {
+    assert.equal((await post(url, '/api/event', { action: 'demo-duel', pokemonIds })).status, 400);
+    const current = await getRound(url);
+    assert.equal(current.round, before.round);
+    assert.equal(current.phase, before.phase);
+    assert.deepEqual(current.roster, before.roster);
+  }
+  assert.equal((await post(url, '/api/event', { action: 'demo-duel', pokemonIds: [25, 9] }, { Origin: 'https://example.com' })).status, 403);
+  const response = await post(url, '/api/event', { action: 'demo-duel', pokemonIds: [25, 9] });
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.deepEqual(result.event.pokemonIds, [25, 9]);
+  assert.deepEqual(result.state.roster.map(p => p.pokemonId), [25, 9]);
+  const streamed = await until(capture, state => state.round === result.state.round);
+  assert.deepEqual(streamed.battle.fighters.map(f => f.pokemonId), [25, 9]);
 });

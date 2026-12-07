@@ -1,0 +1,112 @@
+{
+  "provider": "Pok\u00e9mon Database",
+  "catalog": "https://pokemondb.net/sprites",
+  "attribution": "Pok\u00e9mon \u00a9 Nintendo / Game Freak",
+  "files": [
+    {
+      "file": "assets/pokemon/mega/venusaur-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/venusaur-mega.png",
+      "sha256": "2594acc3d31374f27dc554229cbb3a4a4c215eab186c5f966ba1e1e69a6f75fd"
+    },
+    {
+      "file": "assets/pokemon/mega/charizard-mega-x.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/charizard-mega-x.png",
+      "sha256": "4df47f0b6bcdba664bf21a104ec3a2222803abd6eb2a3ea022a2a2d454ba6a12"
+    },
+    {
+      "file": "assets/pokemon/mega/charizard-mega-y.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/charizard-mega-y.png",
+      "sha256": "d16701c80f9ce7b3b5726e1f0810069c9613617a1af4fcd38ee847757cb809fd"
+    },
+    {
+      "file": "assets/pokemon/mega/blastoise-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/blastoise-mega.png",
+      "sha256": "bb5e07cde1715941249a0da8e5ad3cca0146b3bf00c67f8489fb898cf1321940"
+    },
+    {
+      "file": "assets/pokemon/mega/beedrill-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/beedrill-mega.png",
+      "sha256": "f9566767757f71261aba7da07d49b29812e573859eec5d15e50b17d8625677d7"
+    },
+    {
+      "file": "assets/pokemon/mega/pidgeot-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/pidgeot-mega.png",
+      "sha256": "b836afd3bce17421df6abde02d47cc4c025c781f0dd1151da9b8c5f7887fb186"
+    },
+    {
+      "file": "assets/pokemon/mega/alakazam-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/alakazam-mega.png",
+      "sha256": "fe0faf3b158d0a6c9e6cdec4df819d9cfc21277a264a4706b2f6de65a7742d68"
+    },
+    {
+      "file": "assets/pokemon/mega/slowbro-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/slowbro-mega.png",
+      "sha256": "f441836fe872446da2fd01faffeb88d038d0ff1734a91d178a0fbe36fc64f6ba"
+    },
+    {
+      "file": "assets/pokemon/mega/gengar-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/gengar-mega.png",
+      "sha256": "be96e454a2f0b2622ad1545e551cd9d6b16880ed8200c820f579a69dc9558738"
+    },
+    {
+      "file": "assets/pokemon/mega/kangaskhan-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/kangaskhan-mega.png",
+      "sha256": "05160f01dcb209e2f5acaf8536005437e45a28ec87f07ec5ddb1d18727d6a68f"
+    },
+    {
+      "file": "assets/pokemon/mega/pinsir-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/pinsir-mega.png",
+      "sha256": "bac5eaf690032b2486c70c4eab9e5213171027dacc2b913f9e717b74d0fac328"
+    },
+    {
+      "file": "assets/pokemon/mega/gyarados-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/gyarados-mega.png",
+      "sha256": "c99b28a4891175519475563de172935f98555cb71086847c4103d9821788fca5"
+    },
+    {
+      "file": "assets/pokemon/mega/aerodactyl-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/aerodactyl-mega.png",
+      "sha256": "d938c97259589997ae48e06db839a44bcead1fd411843a476ebb5fd8e96a5e32"
+    },
+    {
+      "file": "assets/pokemon/mega/mewtwo-mega-x.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/mewtwo-mega-x.png",
+      "sha256": "70114a82eb608e1508927c0b482673fbc9520a36d00c91ed836562b26737084f"
+    },
+    {
+      "file": "assets/pokemon/mega/mewtwo-mega-y.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/mewtwo-mega-y.png",
+      "sha256": "ec1eb73a8f9908033f770898c3b9ae21a540a113b953a64fa12187515eff5ce0"
+    },
+    {
+      "file": "assets/pokemon/mega/ampharos-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/ampharos-mega.png",
+      "sha256": "f74dfc20b4468c3d6061813dc3070252d011b1626ecbc03d6fe938e09e52e75e"
+    },
+    {
+      "file": "assets/pokemon/mega/steelix-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/steelix-mega.png",
+      "sha256": "c326ac32e762d42f29d34c6ab55cb1a98703fdcbe04e61db0b18ec1797c011b3"
+    },
+    {
+      "file": "assets/pokemon/mega/scizor-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/scizor-mega.png",
+      "sha256": "1cf2310aa5102753412f23cea84ed62cd24146e4cafbc8fc942c523d770b22fc"
+    },
+    {
+      "file": "assets/pokemon/mega/heracross-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/heracross-mega.png",
+      "sha256": "5e9e39ab89f8f8ea04d77058941968d495b1fc3391f7f9da53f13749f7d6f720"
+    },
+    {
+      "file": "assets/pokemon/mega/houndoom-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/houndoom-mega.png",
+      "sha256": "1d8ef42b85810ddab5bf0da58ba00658ead2a958aa703d954635b4ce92bf053f"
+    },
+    {
+      "file": "assets/pokemon/mega/tyranitar-mega.png",
+      "url": "https://img.pokemondb.net/sprites/home/normal/tyranitar-mega.png",
+      "sha256": "d8a7adabe4797baf201b2a7956b16ecea88e92ba31f3a0e3a47182343ca9f5cf"
+    }
+  ]
+}

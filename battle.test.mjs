@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createBattle } from './battle.mjs';
+import { getPokemonMoves } from './movesets.js';
 
 const spawn = (spawnIndex, pokemonId = 25) => ({ instanceId: `spawn-${spawnIndex}`, pokemonId, spawnIndex });
 
@@ -131,4 +132,238 @@ test('elimination battles contain only captured entrants and cannot revive defea
   assert.equal(result.fighters.find(f => f.id === defeated.id).hp, 0);
   assert.equal(result.fighters.filter(f => f.hp > 0).length, 1);
   assert.equal(result.totalDefeats, 1);
+});
+
+test('every species can participate in an authoritative elimination duel', () => {
+  for (let pokemonId = 1; pokemonId <= 251; pokemonId++) {
+    const battle = createBattle({ elimination: true, showcase: true });
+    battle.syncRoster([
+      { id: 'round-1-slot-1', pokemonId, slot: 1, owner: 'Ana' },
+      { id: 'round-1-slot-2', pokemonId: pokemonId === 6 ? 3 : 6, slot: 2, owner: 'Luis' },
+    ]);
+    let state;
+    const seen = new Map();
+    for (let i = 0; i < 1800; i++) {
+      state = battle.tick(50);
+      const fighter = state.fighters[0];
+      if (fighter.attackSerial) seen.set(fighter.attackSerial, fighter.attackName);
+      if (state.totalDefeats) break;
+    }
+    assert.ok(state.fighters[0].attackSerial > 0, `#${pokemonId} must cast its repertoire`);
+    if (![132, 235].includes(pokemonId)) {
+      const expected = getPokemonMoves(pokemonId).map(move => move.name);
+      assert.deepEqual([...seen.values()].slice(0, expected.length), expected, `#${pokemonId} uses its complete repertoire before repeating`);
+    }
+    assert.equal(state.fighters.filter(f => f.hp > 0).length, 1, `#${pokemonId} duel finishes within 90 seconds`);
+    assert.ok(state.fighters.every(f => f.maxHp === 100 && f.respawnAt === 0));
+    assert.ok(state.effects.length <= 60);
+  }
+});
+
+test('damage lands with the selected attack travel time and preserves the attacker palette', () => {
+  const battle = createBattle({ elimination: true });
+  battle.syncRoster([
+    { id: 'round-1-slot-1', pokemonId: 6, slot: 1, owner: 'Ana' },
+    { id: 'round-1-slot-2', pokemonId: 9, slot: 2, owner: 'Luis' },
+  ]);
+  let projectile;
+  for (let i = 0; i < 150 && !projectile; i++) projectile = battle.tick(50).effects.find(e => e.type === 'projectile' && e.style === 'flamethrower');
+  assert.ok(projectile);
+  const state = battle.snapshot();
+  const targetId = state.fighters[0].targetId;
+  const hp = state.fighters.find(f => f.id === targetId).hp;
+  const untilImpact = projectile.start + Math.round(projectile.duration * .9) - state.time;
+  battle.tick(untilImpact - 1);
+  assert.equal(battle.snapshot().fighters.find(f => f.id === targetId).hp, hp);
+  const landed = battle.tick(1);
+  assert.ok(landed.fighters.find(f => f.id === targetId).hp < hp);
+  const impact = landed.effects.find(e => e.type === 'impact' && e.style === 'flamethrower');
+  assert.ok(impact);
+  assert.equal(impact.hue, projectile.hue);
+  assert.equal(impact.attackName, projectile.attackName);
+});
+
+const signatureRoster = [
+  { id: 'round-1-slot-1', pokemonId: 6, slot: 1, owner: 'Prueba' },
+  { id: 'round-1-slot-2', pokemonId: 3, slot: 2, owner: 'Prueba' },
+];
+const expectedRotations = [
+  [
+    ['flamethrower', 'Lanzallamas'], ['fire-spin', 'Giro Fuego'],
+    ['fire-blast', 'Llamarada'], ['heat-wave', 'Onda Ígnea'],
+    ['dragon-claw', 'Garra Dragón'], ['air-slash', 'Tajo Aéreo'],
+    ['dragon-pulse', 'Pulso Dragón'], ['flare-blitz', 'Envite Ígneo'],
+  ],
+  [
+    ['vine-whip', 'Látigo Cepa'], ['leaf', 'Hoja Afilada'],
+    ['solar-beam', 'Rayo Solar'], ['petal-storm', 'Tormenta Floral'],
+    ['seed-bomb', 'Bomba Germen'], ['sludge-bomb', 'Bomba Lodo'],
+    ['earthquake', 'Terremoto'], ['energy-ball', 'Energibola'],
+  ],
+];
+
+test('showcase rivals display eight distinct moves each before a single knockout within ninety seconds', () => {
+  const battle = createBattle({ elimination: true, showcase: true });
+  battle.syncRoster(signatureRoster);
+  const rotations = [new Map(), new Map()];
+  const timings = new Set();
+  const palettes = new Set();
+  let sawCompleteRotationsAlive = false;
+  let state;
+  for (let i = 0; i < 1800; i++) {
+    state = battle.tick(50);
+    state.fighters.forEach((fighter, index) => {
+      if (fighter.attackSerial) rotations[index].set(fighter.attackSerial, [fighter.attackStyle, fighter.attackName]);
+    });
+    for (const effect of state.effects.filter(e => e.type === 'projectile')) {
+      assert.ok(effect.duration >= 700 && effect.duration <= 1200);
+      timings.add(effect.duration);
+      palettes.add(effect.hue);
+    }
+    if (rotations.every(rotation => rotation.size >= 8) && state.fighters.every(f => f.hp > 0)) sawCompleteRotationsAlive = true;
+    if (state.totalDefeats) break;
+  }
+  assert.ok(sawCompleteRotationsAlive, 'both complete repertoires must fit in one 100-PS duel');
+  for (let index = 0; index < 2; index++) {
+    const rotation = [...rotations[index].values()];
+    assert.deepEqual(rotation.slice(0, 8), expectedRotations[index]);
+    assert.equal(new Set(rotation.slice(0, 8).map(([style]) => style)).size, 8);
+    assert.deepEqual(rotation[8], expectedRotations[index][0], 'only repeat after all eight moves');
+  }
+  assert.ok(timings.size >= 6, 'moves have distinct visual timing');
+  assert.ok(palettes.size >= 10, 'moves carry their own palettes');
+  assert.ok(state.time < 90000);
+  assert.equal(state.totalDefeats, 1);
+  assert.equal(state.fighters.filter(f => f.hp > 0).length, 1);
+  assert.ok(state.fighters.every(f => f.maxHp === 100));
+  const defeatedId = state.fighters.find(f => f.hp === 0).id;
+  const later = battle.tick(10000);
+  assert.equal(later.fighters.find(f => f.id === defeatedId).hp, 0);
+  assert.equal(later.fighters.find(f => f.id === defeatedId).respawnAt, 0);
+});
+
+test('normal rounds retain the original signature-species damage and cadence while showcase tuning stays opt-in', () => {
+  const runFirstVolley = showcase => {
+    const battle = createBattle({ elimination: true, showcase });
+    battle.syncRoster(signatureRoster);
+    const projectiles = new Map();
+    let state;
+    for (let i = 0; i < 100; i++) {
+      state = battle.tick(50);
+      for (const effect of state.effects) if (effect.type === 'projectile') projectiles.set(effect.style, effect);
+      if (state.fighters.every(f => f.hp < 100)) break;
+    }
+    assert.ok(state.fighters.every(f => f.attackSerial === 1));
+    return { ...state, projectiles };
+  };
+  const normal = runFirstVolley(false);
+  const showcase = runFirstVolley(true);
+  for (let index = 0; index < 2; index++) {
+    const fighter = normal.fighters[index];
+    const effect = normal.projectiles.get(fighter.attackStyle);
+    assert.ok(effect);
+    assert.equal(fighter.cooldown - effect.start, 1200 + fighter.pokemonId * 71 % 550);
+    assert.ok(100 - normal.fighters[1 - index].hp >= 14);
+    assert.ok(100 - normal.fighters[1 - index].hp <= 22);
+    const showcaseFighter = showcase.fighters[index];
+    const showcaseEffect = showcase.projectiles.get(showcaseFighter.attackStyle);
+    assert.equal(showcaseFighter.cooldown - showcaseEffect.start, 1800);
+    assert.equal(showcase.fighters[1 - index].hp, 92);
+  }
+});
+
+test('expanded signature attacks remain bounded and produce one survivor in mixed-species tournaments', () => {
+  const battle = createBattle({ elimination: true });
+  battle.syncRoster([6, 3, 9, 25, 65, 94, 95, 144, 152, 248].map((pokemonId, index) => ({
+    id: `round-1-slot-${index + 1}`, pokemonId, slot: index + 1, owner: 'Torneo',
+  })));
+  let state;
+  for (let i = 0; i < 1800; i++) {
+    state = battle.tick(50);
+    assert.ok(state.effects.length <= 60);
+    if (state.totalDefeats === 9) break;
+  }
+  assert.equal(state.totalDefeats, 9);
+  assert.equal(state.fighters.filter(f => f.hp > 0).length, 1);
+  assert.ok(state.fighters.filter(f => f.hp === 0).every(f => f.respawnAt === 0));
+});
+
+const fixtureMove = (name, mode, style = mode === 'damage' ? 'charge' : mode) => ({ id: 1, slug: name, name, mode, style, hue: 42, duration: 500 });
+const fixtureRoster = [
+  { id: 'round-1-slot-1', pokemonId: 25, slot: 1, owner: 'A' },
+  { id: 'round-1-slot-2', pokemonId: 26, slot: 2, owner: 'B' },
+];
+
+test('a defensive move protects one incoming strike without healing or stacking', () => {
+  const run = protectedFighter => {
+    const battle = createBattle({ elimination: true, movesForPokemon: id => id === 25 && protectedFighter
+      ? [fixtureMove('Coraza', 'guard'), fixtureMove('Ataque', 'damage'), fixtureMove('Ataque', 'damage')]
+      : [fixtureMove('Ataque', 'damage')] });
+    battle.syncRoster(fixtureRoster);
+    const losses = [];
+    let previous = 100;
+    for (let i = 0; i < 180 && losses.length < 2; i++) {
+      const state = battle.tick(50), hp = state.fighters[0].hp;
+      assert.ok(hp <= previous, 'guard cannot heal');
+      if (hp < previous) losses.push(previous - hp);
+      previous = hp;
+    }
+    return losses;
+  };
+  const ordinary = run(false), guarded = run(true);
+  assert.equal(guarded[0], Math.round(ordinary[0] * .6));
+  assert.ok(guarded[1] >= 14 && guarded[1] <= 22, 'protection is consumed by the first hit');
+});
+
+test('Transformación copies the rival moves while preserving identity and current health', () => {
+  const attack = fixtureMove('Rayo', 'damage', 'lightning');
+  const battle = createBattle({ elimination: true, showcase: true, movesForPokemon: id => id === 25 ? [fixtureMove('Transformación', 'transform')] : [attack] });
+  battle.syncRoster(fixtureRoster);
+  let state;
+  for (let i = 0; i < 160; i++) {
+    state = battle.tick(50);
+    if (state.fighters[0].attackName === 'Rayo') break;
+  }
+  assert.equal(state.fighters[0].attackName, 'Rayo');
+  assert.equal(state.fighters[0].attackStyle, 'lightning');
+  assert.equal(state.fighters[0].pokemonId, 25);
+  assert.equal(state.fighters[0].maxHp, 100);
+  assert.ok(state.fighters[0].hp < 100 && state.fighters[0].hp > 0);
+});
+
+test('two copying-only rivals fall back to Forcejeo and produce a winner', () => {
+  const battle = createBattle({ elimination: true, showcase: true, movesForPokemon: () => [fixtureMove('Transformación', 'transform')] });
+  battle.syncRoster(fixtureRoster);
+  let state, fallbackSeen = false;
+  for (let i = 0; i < 1800; i++) {
+    state = battle.tick(50);
+    fallbackSeen ||= state.fighters.some(f => f.attackName === 'Forcejeo');
+    if (state.totalDefeats) break;
+  }
+  assert.ok(fallbackSeen);
+  assert.equal(state.totalDefeats, 1);
+  assert.equal(state.fighters.filter(f => f.hp > 0).length, 1);
+});
+
+
+test('trainer levels increase health and damage, and training refreshes lobby stats', () => {
+  function firstHit(level) {
+    const battle = createBattle({ elimination: true });
+    const roster = [1, 2].map(slot => ({id: `round-1-slot-${slot}`,slot,pokemonId:25,owner:`Player ${slot}`,level:slot === 1 ? level : 1}));
+    battle.syncRoster(roster);
+    assert.equal(battle.snapshot().fighters[0].maxHp,100 + 5 * (level - 1));
+    for (let i = 0; i < 500; i++) {
+      const state = battle.tick(50);
+      const target = state.fighters[1];
+      if (target.hp < target.maxHp) return target.maxHp - target.hp;
+    }
+    assert.fail('attack must land');
+  }
+  assert.equal(firstHit(10), Math.round(firstHit(1) * 1.36));
+  const battle = createBattle({elimination:true});
+  const entry = {id:'round-1-slot-1',slot:1,pokemonId:25,owner:'Ana',level:1};
+  battle.syncRoster([entry]);
+  battle.syncRoster([{...entry,level:2}]);
+  assert.equal(battle.snapshot().fighters[0].hp,105);
+  assert.equal(battle.snapshot().fighters[0].level,2);
 });

@@ -1,0 +1,22 @@
+.battle-scene{background:linear-gradient(#9fbfc9,#d9eaed 32%,#edf5f4)}
+.arena-camera{transform-style:preserve-3d}
+.world-stage{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 62%;will-change:transform;--counter-tilt:0deg;--counter-roll:0deg}
+.world-ground{position:absolute;inset:-40%;border-radius:14%;background:radial-gradient(ellipse at 16% 23%,#a3c2ce77,transparent 15%),radial-gradient(ellipse at 88% 64%,#a3bdc84d,transparent 18%),repeating-linear-gradient(38deg,transparent 0 52px,#b5cdd42b 53px 55px,transparent 56px 110px),linear-gradient(150deg,#e7f1f0,#f8fbf9 48%,#cbdfe2);box-shadow:inset 0 0 90px #6e9cab55;transform:translateZ(-3px)}
+.world-ground:after{content:"";position:absolute;inset:10%;background-image:radial-gradient(ellipse,#91afbd55 0 1px,transparent 2px);background-size:23px 35px;opacity:.45}
+.world-stage .field-lines{stroke:#769da4;opacity:.3;stroke-dasharray:3 8}
+.world-stage .fighter-layer{transform-style:flat;transform:translateZ(0)}
+.world-stage .round-fighter{transform-origin:50% 100%;transform:translate(-50%,-100%) rotateZ(var(--counter-roll)) rotateX(var(--counter-tilt));transform-style:preserve-3d}
+.world-stage .fighter-shadow{background:#3b616c55;filter:blur(3px)}
+.world-prop{position:absolute;width:calc(21% * var(--prop-size));height:calc(24% * var(--prop-size));transform-origin:50% 100%;transform:translate(-50%,-100%) rotateZ(var(--counter-roll)) rotateX(var(--counter-tilt));pointer-events:none}
+.world-prop svg{width:100%;height:100%;overflow:visible}
+.world-rock{width:calc(17% * var(--prop-size));height:calc(9% * var(--prop-size))}
+.world-stage .effects{z-index:100;transform:translateZ(3px)}
+.world-stage.celebrating .world-prop{opacity:.35;transition:opacity 1s}
+.camera-controls{display:flex;align-items:center;gap:12px;margin-top:17px;border-top:1px solid var(--line);padding-top:14px}
+.camera-controls button{border:1px solid #829e60;background:#354b2a;border-radius:7px;color:#deedc9;padding:10px 12px;font-size:14px;min-height:42px;flex:none}
+.camera-controls span{color:#a9bd9a;font-size:13px;line-height:1.5}
+.game-screen[data-phase="battle"] .scene-brand,.game-screen[data-phase="celebration"] .scene-brand{color:#294b4f}
+.game-screen[data-phase="battle"] .round-pill,.game-screen[data-phase="celebration"] .round-pill{background:#173b3ee6;border-color:#aac1be}
+.battle-scene .alive-counter,.battle-scene .alive-counter strong{color:#25494d}
+.battle-scene .battle-footer,.battle-scene .battle-footer strong{color:#3e6366}
+@media(prefers-reduced-motion:reduce){.world-stage{will-change:auto}.world-prop{transition:none!important}}
