@@ -1,3 +1,5 @@
+import { createGameViewport } from './viewport.js';
+import { sampleRenderClock } from './render-clock.js';
 import { hasMegaEvolution } from './megas.js';
 import { createBattlePresentation } from './battle-presentation.js';
 import { createArenaAudio } from './arena-audio.js';
@@ -13,6 +15,7 @@ import { normalizeAvatarUrl } from './avatars.js';
   const $ = (selector) => document.querySelector(selector);
   const overlay = new URLSearchParams(location.search).get('overlay') === '1';
   document.body.classList.toggle('overlay', overlay);
+  createGameViewport();
   const catalog = new Map();
   const sprites = createSpriteMode({ catalog });
   const fighterEls = new Map();
@@ -27,6 +30,9 @@ import { normalizeAvatarUrl } from './avatars.js';
   let state = null;
   let previousState = null;
   let stateAt = 0;
+  let finalistsRenderKey='';
+  let effectsFrameAt=-Infinity;
+  const effectNodes=new Map();
   let connected = false;
   let catalogReady = false;
   let catalogError = false;
@@ -194,6 +200,7 @@ import { normalizeAvatarUrl } from './avatars.js';
       const slot = slotEls[index];
       const entry = state.roster[index];
       const pokemon = entry && catalog.get(entry.pokemonId);
+      if(pokemon)sprites.preload(pokemon,entry.mega);
       const key = entry ? `${entry.id}:${entry.pokemonId}:${entry.owner}:${entry.level}:${entry.xp}:${entry.mega || ''}` : '';
       if (slot.key === key) continue;
       const wasEmpty = !slot.key;
@@ -299,8 +306,11 @@ import { normalizeAvatarUrl } from './avatars.js';
     document.querySelector('.battle-phase').lastChild.textContent = state.finalMode ? ' FINAL CONTRA '+bossName.toLocaleUpperCase('es') : ' DUELO EN CURSO';
     document.querySelector('.battle-footer>span').textContent = state.finalMode ? 'TUS TAPS CURAN A TU POKÉMON · EL PÚBLICO CURA AL JEFE' : 'SOLO UNO SERÁ EL GANADOR';
     document.querySelector('.winner-heading h2').textContent = state.finalMode ? '¡Final terminada!' : '¡Tenemos ganador!';
-    const finalists = $('#finalists'); finalists.replaceChildren(); finalists.hidden = !state.finalists?.length;
+    const finalists = $('#finalists');finalists.hidden=!state.finalists?.length;
+    const finalistKey=JSON.stringify(state.finalists||[]);
+    if(finalistKey!==finalistsRenderKey){finalistsRenderKey=finalistKey;finalists.replaceChildren();
     for(const [index,entry] of (state.finalists||[]).entries()){const card=document.createElement('div');const image=document.createElement('img');image.src=sprites.source(catalog.get(entry.pokemonId));image.alt=catalog.get(entry.pokemonId)?.name || 'Pokémon';const label=document.createElement('span');label.textContent=`${index+1}. ${entry.owner} · Nv ${entry.level||1}`;card.append(image,label);finalists.append(card);}
+    }
     $('#final-title').hidden = !state.finalists?.length;
     $('#lobby-scene').hidden = state.finalMode || !['capture', 'countdown'].includes(state.phase);
     $('#countdown-scene').hidden = state.phase !== 'countdown';
@@ -367,11 +377,14 @@ import { normalizeAvatarUrl } from './avatars.js';
     updateButtons();
   }
   function renderEffects(time) {
-    if (!state || state.phase !== 'battle') { $('#effects').innerHTML = ''; return; }
+    const host=$('#effects');
+    if (!state || state.phase !== 'battle') {if(effectNodes.size){host.replaceChildren();effectNodes.clear();}return;}
+    const visible=new Set();
     let markup = '';
     for (const e of state.battle.effects) {
       const p = clamp((time - e.start) / e.duration, 0, 1);
       if (p >= 1) continue;
+      visible.add(e.id);markup='';
       const x = e.x * 6, y = e.y * 9;
       if (e.type === 'projectile' || e.type === 'impact') {
         const travel=e.type==='projectile'?Math.min(1,p/.9):0;
@@ -380,8 +393,10 @@ import { normalizeAvatarUrl } from './avatars.js';
       } else if (e.type === 'damage' || e.type === 'heal') {
         markup += `<text x="${x}" y="${y - 38 - p * 45}" opacity="${1 - p * p}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="800" stroke="#183326" stroke-width="4" paint-order="stroke" fill="#ffe1ad">${xml(e.text)}</text>`;
       }
+      let node=effectNodes.get(e.id);if(!node){node=document.createElementNS('http://www.w3.org/2000/svg','g');host.append(node);effectNodes.set(e.id,node);}
+      node.innerHTML=markup;
     }
-    $('#effects').innerHTML = markup;
+    for(const [id,node]of effectNodes)if(!visible.has(id)){node.remove();effectNodes.delete(id);}
   }
   function render(now) {
     const healthy = connected && state && catalogReady && now - stateAt < 4000;
@@ -390,9 +405,9 @@ import { normalizeAvatarUrl } from './avatars.js';
       $('#waiting-message').textContent = catalogError ? 'No se pudo cargar el catálogo. Copia la carpeta assets completa y recarga.' : connected && !state ? 'Reinicia Iniciar Pokemon para cargar la nueva versión por rondas.' : 'Mantén abierto el servidor local. La arena se reconectará automáticamente.';
     }
     if (!state) return;
-    const age = Math.min(150, Math.max(0, now - stateAt));
-    const time = state.battle.time + (state.phase === 'battle' ? age : 0);
-    const alpha = reducedMotion ? 1 : clamp(age / 100, 0, 1);
+    const clock=sampleRenderClock(state,previousState,stateAt,now);
+    const {age,time}=clock;
+    const alpha=reducedMotion?1:clock.alpha;
     const old = new Map(previousState?.battle.fighters.map((f) => [f.id, f]) || []);
     for (const f of state.battle.fighters) {
       const item = fighterEls.get(f.id);
@@ -423,7 +438,7 @@ import { normalizeAvatarUrl } from './avatars.js';
     }
     arenaView.update(state, now);
     evolutionScene.update(state, now);
-    renderEffects(time);
+    if(now-effectsFrameAt>=1000/30){renderEffects(time);effectsFrameAt=now;}
     if (state.phase === 'capture') {
       const seconds = Math.max(0, Math.ceil((state.idleRemainingMs - age) / 1000));
       $('#idle-time').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;

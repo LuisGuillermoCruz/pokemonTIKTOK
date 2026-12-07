@@ -88,7 +88,7 @@ export function createArenaCamera({ reducedMotion = false } = {}) {
       const dt = Math.min(80, Math.max(0, now - previousTime)); previousTime = now;
       const blend = reducedMotion ? 1 : 1 - Math.exp(-dt / 650);
       for (const key of Object.keys(view)) view[key] += (target[key] - view[key]) * blend;
-      stage.style.transform = `perspective(1000px) translate(${view.x}%,${view.y}%) rotateX(${view.tilt}deg) rotateZ(${view.roll}deg) scale(${view.zoom})`;
+      stage.style.transform = `translate(${view.x}%,${view.y}%) scale(1,${Math.cos(view.tilt*Math.PI/180)}) rotate(${view.roll}deg) scale(${view.zoom})`;
       stage.style.setProperty('--counter-tilt', `${-view.tilt}deg`);
       stage.style.setProperty('--counter-roll', `${-view.roll}deg`);
       stage.style.setProperty('--sprite-upright-scale', String(1 / Math.max(.7, Math.cos(view.tilt * Math.PI / 180))));

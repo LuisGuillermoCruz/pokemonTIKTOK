@@ -6,6 +6,8 @@ export function createSpriteMode({ catalog, onChange = () => {} }) {
   let mode = 'animated';
   try { mode = localStorage.getItem(STORAGE_KEY) || 'animated'; } catch {}
   let still=mode==='still';
+  const loaded=new Map();
+  function preload(pokemon,mega){for(const back of [false,true]){const src=source(pokemon,mega,back);if(!loaded.has(src)){const image=new Image();image.decoding='async';image.src=src;loaded.set(src,image);}}}
 
   const animatedButton = document.getElementById('sprite-mode-animated');
   const directionalButton=document.getElementById('sprite-mode-directional');
@@ -40,5 +42,5 @@ export function createSpriteMode({ catalog, onChange = () => {} }) {
   directionalButton?.addEventListener('click',()=>setMode('directional'));
   window.addEventListener('storage',event=>{if(event.key!==STORAGE_KEY&&event.key!==null)return;setMode(event.newValue||'animated');});
   update();
-  return { get directional(){return mode==='directional';}, get still() { return still; }, source, refresh };
+  return { get directional(){return mode==='directional';}, get still() { return still; }, source, refresh, preload };
 }

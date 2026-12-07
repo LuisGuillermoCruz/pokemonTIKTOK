@@ -178,3 +178,9 @@ Los Pokémon y sus partículas se reducen; todo el plano de luchadores y efectos
 El jefe pasa a nivel `ceil(promedio de finalistas × 1.25)`, máximo 100, con tres veces los PS normales de ese nivel: tres finalistas de nivel 20 enfrentan nivel 25 con 660 PS. El público acumula 100 taps por una curación de 2% de PS máximos, limitada globalmente a 4% durante cualquier ventana de cinco segundos, aunque sean viewers diferentes. Cada entrenador acumula 50 taps por 5% de PS de su Pokémon, con máximo de 10% en cinco segundos. Se redondean los PS hacia abajo. No se revive. Los bloques que exceden el límite se descartan, sin guardarse como curaciones futuras.
 
 En la final del recorrido de prueba se habilitan los taps reales del panel: usa un nombre de finalista para ayudarlo o cualquier otro nombre para apoyar al jefe. **+100** y **+1000** permiten comprobar el límite; el panel muestra nivel, PS exactos, progreso y última curación. Los diez Pokémon simulados siguen en nivel 20.
+
+### Renderizado consistente en Windows y Mac
+
+La arena se diseña en una superficie lógica fija de 360 × 640 y se escala completa, tanto en administración como en stream. La cámara mantiene la inclinación y seguimiento usando composición 2D, sin capas `preserve-3d` anidadas. La textura del suelo es un PNG local para evitar filtros de ruido SVG en cada cuadro. Se conserva el mismo orden de decoración, Pokémon, nombres y efectos en ambos modos.
+
+Los ataques se actualizan a 30 cuadros por segundo y usan el mismo reloj interpolado que los luchadores. Se reutilizan los contenedores SVG por efecto y no se reconstruye la lista de clasificados en cada mensaje del servidor. Los sprites del roster se precargan. Estas correcciones reducen variaciones por GPU y tamaño de ventana; el rendimiento final de Windows debe comprobarse en ese equipo con la versión actualizada.

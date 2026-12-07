@@ -17,3 +17,5 @@
 .trainer-card{display:flex;align-items:center;gap:13px;margin:17px 0;padding:13px;border:1px solid #526a3e;border-radius:9px;background:#13231a}.trainer-card img{width:76px;height:76px;object-fit:contain;image-rendering:pixelated}.trainer-card>div{display:flex;flex-direction:column;gap:5px}.trainer-card strong{font-size:16px;color:#e0efcb}.trainer-card span{color:#c5ed89;font-size:14px;font-weight:700}.trainer-card p{margin:0;color:#acbf9b;font-size:13px;line-height:1.5}body.still-sprites .trainer-card img{image-rendering:auto}
 
 .trainer-swap{margin:10px 0 17px}.trainer-swap button{width:100%;padding:11px;border:1px solid #69854c;border-radius:7px;background:#354b2b;color:#e1edcb;font-size:14px;min-height:43px;margin-bottom:6px}.trainer-swap button:disabled{opacity:.45}.trainer-swap button[hidden]{display:none}.trainer-swap p{color:#9eb18c;font-size:12px;line-height:1.5;margin:5px 0}
+
+.game-viewport{position:relative;width:100%;aspect-ratio:9/16;overflow:hidden;border-radius:10px}.overlay .game-viewport{height:100dvh;aspect-ratio:auto;border-radius:0}
