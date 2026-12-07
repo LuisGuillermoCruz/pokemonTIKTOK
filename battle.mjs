@@ -17,7 +17,7 @@ const distance = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 1.25);
 const clone = value => JSON.parse(JSON.stringify(value));
 
 /** Deterministic, dependency-free combat model shared by all local views. */
-export function createBattle({ catalog = [], elimination = false, showcase = false, movesForPokemon = getPokemonMoves } = {}) {
+export function createBattle({ catalog = [], elimination = false, showcase = false, teams = false, movesForPokemon = getPokemonMoves } = {}) {
   const repertoire = pokemonId => movesForPokemon(pokemonId).map(move => ({ ...move }));
   const pokemonNames = new Map(catalog.map(p => [p.id, p.name]));
   pokemonNames.set(3, 'Venusaur');
@@ -41,19 +41,19 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     effects.push({ id: ++effectId, type, x: fighter.x, y: fighter.y - 5, start: time, duration: 800, hue: hue(fighter), ...extra });
     if (effects.length > 60) effects.splice(0, effects.length - 60);
   }
-  function makeFighter({ id, pokemonId, spawnIndex, x, y, owner = 'Espectador', level = 1 }) {
+  function makeFighter({ id, pokemonId, spawnIndex, x, y, owner = 'Espectador', level = 1, team = null }) {
     level = Number.isInteger(level) ? Math.max(1, Math.min(100, level)) : 1;
-    const maxHp = 100 + 5 * (level - 1);
+    const maxHp = (100 + 5 * (level - 1)) * (teams && team==='boss' ? 3 : 1);
     const isStarter = spawnIndex === 0;
     const moves = repertoire(pokemonId);
     return {
-      id, pokemonId, spawnIndex, owner, level, x, y, hp: maxHp, maxHp,
+      id, pokemonId, spawnIndex, owner, level, team, x:clamp(x,22,78), y:clamp(y,42,82), hp: maxHp, maxHp,
       facing: x < 50 ? -1 : 1, motion: isStarter || elimination ? 'idle' : 'respawn', motionUntil: isStarter || elimination ? 0 : time + 650,
       targetId: null, kills: 0, respawnAt: 0, cooldown: time + (isStarter || elimination ? 400 : 1000),
       homeX: x, homeY: y, life: ++lifeId, immuneUntil: time + (isStarter || elimination ? 0 : 1000),
       manualUntil: 0, manualTarget: null,
       attackStyle: moves[0].style, attackName: '', attackSerial: 0,
-      moves, moveCursor: 0, guarded: false,
+      moves, moveCursor: 0, guarded: false, teleportAt:.8, teleportUntil:0, teleports:0,
     };
   }
   function reset() {
@@ -74,7 +74,7 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     if (!Array.isArray(roster) || roster.length > 10) throw new TypeError('La arena acepta hasta diez apariciones.');
     const incoming = new Map();
     for (const supplied of roster) {
-      const entry = elimination && supplied ? { instanceId: supplied.id, pokemonId: supplied.pokemonId, spawnIndex: supplied.slot, owner: supplied.owner, level: supplied.level } : supplied;
+      const entry = elimination && supplied ? { instanceId: supplied.id, pokemonId: supplied.pokemonId, spawnIndex: supplied.slot, owner: supplied.owner, level: supplied.level, team:supplied.team, x:supplied.x, y:supplied.y } : supplied;
       const validId = entry && (elimination ? /^round-[1-9]\d*-slot-([1-9]|10)$/.test(entry.instanceId) && entry.instanceId.endsWith(`-slot-${entry.spawnIndex}`) : /^spawn-[1-9]\d*$/.test(entry.instanceId) && entry.instanceId === `spawn-${entry.spawnIndex}`);
       if (!entry || !validId || !Number.isInteger(entry.pokemonId)
         || entry.pokemonId < 1 || entry.pokemonId > 251 || !Number.isSafeInteger(entry.spawnIndex) || entry.spawnIndex < 1
@@ -89,13 +89,18 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     for (const entry of incoming.values()) {
       if (fighters.has(entry.instanceId)) continue;
       const slot = SLOTS[(entry.spawnIndex - 1) % SLOTS.length];
-      const fighter = makeFighter({ id: entry.instanceId, pokemonId: entry.pokemonId, spawnIndex: entry.spawnIndex, owner: entry.owner, level: entry.level, ...slot });
+      const fighter = makeFighter({ id: entry.instanceId, pokemonId: entry.pokemonId, spawnIndex: entry.spawnIndex, owner: entry.owner, level: entry.level, team:entry.team, ...slot, ...(teams ? {x:entry.x,y:entry.y} : {}) });
       fighters.set(fighter.id, fighter);
       if (!elimination) effect('respawn', fighter, { duration: 750 });
     }
     for (const fighter of fighters.values()) if (fighter.targetId && !fighters.has(fighter.targetId)) fighter.targetId = null;
     impacts = impacts.filter(impact => fighters.has(impact.attackerId) && fighters.has(impact.targetId));
     return snapshot();
+  }
+  function heal(id, amount) {
+    const f=fighters.get(id); if(!f?.hp)return 0;
+    const gained=Math.min(amount,f.maxHp-f.hp); f.hp+=gained;
+    if(gained)effect('heal',f,{text:`+${gained}`,duration:700}); return gained;
   }
   function upgrade(entry) {
     const fighter = fighters.get(entry.id);
@@ -112,7 +117,7 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     let best = null;
     let bestDistance = Infinity;
     for (const other of fighters.values()) {
-      if (other.id === fighter.id || other.hp <= 0 || other.immuneUntil > time) continue;
+      if ((teams && other.team === fighter.team) || other.id === fighter.id || other.hp <= 0 || other.immuneUntil > time) continue;
       const d = distance(fighter, other);
       if (d < bestDistance) { best = other; bestDistance = d; }
     }
@@ -199,7 +204,20 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
         attacker.kills++;
         totalDefeats++;
         emit('defeat', `¡${name(attacker)} derrotó a ${name(defender)}!`);
-      } else animate(defender, 'hit', 320);
+      } else {
+        animate(defender,'hit',320);
+        if(teams && defender.team==='boss' && defender.hp/defender.maxHp<=defender.teleportAt){
+          while(defender.hp/defender.maxHp<=defender.teleportAt)defender.teleportAt-=.2;
+          effect('impact',defender,{style:'psychic',duration:600});
+          const heroes=[...fighters.values()].filter(f=>f.team==='heroes'&&f.hp>0);
+          const spots=[[24,46],[76,46],[26,78],[74,78],[50,43]];
+          const score=([x,y])=>Math.min(...heroes.map(f=>Math.hypot(f.x-x,f.y-y)),100)+Math.hypot(defender.x-x,defender.y-y)*.25;
+          spots.sort((a,b)=>score(b)-score(a));[defender.x,defender.y]=spots[0];
+          defender.teleportUntil=time+600;defender.immuneUntil=time+400;defender.teleports++;
+          impacts=impacts.filter(i=>i.targetId!==defender.id);
+          effect('impact',defender,{style:'psychic',duration:600});
+        }
+      }
     }
   }
   function moveToward(fighter, target, dt, speed = 18) {
@@ -208,8 +226,8 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     const d = Math.hypot(dx, dy);
     if (d < .25) return false;
     const amount = Math.min(d, speed * dt / 1000);
-    fighter.x = clamp(fighter.x + dx / d * amount, 12, 88);
-    fighter.y = clamp(fighter.y + dy / d * amount * .8, 30, 86);
+    fighter.x = clamp(fighter.x + dx / d * amount, 22, 78);
+    fighter.y = clamp(fighter.y + dy / d * amount * .8, 42, 82);
     if (Math.abs(dx) > .1) fighter.facing = dx > 0 ? -1 : 1;
     if (!MOTIONS.has(fighter.motion) || fighter.motionUntil <= time) animate(fighter, 'walk', 110);
     return true;
@@ -226,10 +244,10 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
         dx = Math.cos(angle); dy = Math.sin(angle); d = 1;
       }
       const push = Math.min((10 - d) / 2, dt * .012);
-      a.x = clamp(a.x + dx / d * push, 12, 88);
-      a.y = clamp(a.y + dy / d * push, 30, 86);
-      b.x = clamp(b.x - dx / d * push, 12, 88);
-      b.y = clamp(b.y - dy / d * push, 30, 86);
+      a.x = clamp(a.x + dx / d * push, 22, 78);
+      a.y = clamp(a.y + dy / d * push, 42, 82);
+      b.x = clamp(b.x - dx / d * push, 22, 78);
+      b.y = clamp(b.y - dy / d * push, 42, 82);
     }
   }
   function advance(dt) {
@@ -287,7 +305,7 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
     } else if (event.action === 'move') {
       const points = [{ x: 21, y: 51 }, { x: 46, y: 60 }, { x: 64, y: 77 }, { x: 31, y: 72 }];
       fighter.manualTarget = Number.isFinite(event.dx) && Number.isFinite(event.dy)
-        ? { x: clamp(fighter.x + clamp(event.dx, -1, 1) * 12, 12, 88), y: clamp(fighter.y + clamp(event.dy, -1, 1) * 12, 30, 86) }
+        ? { x: clamp(fighter.x + clamp(event.dx, -1, 1) * 12, 22, 78), y: clamp(fighter.y + clamp(event.dy, -1, 1) * 12, 42, 82) }
         : points[moveIndex++ % points.length];
       fighter.manualUntil = time + 1400;
     } else if (event.action === 'attack') {
@@ -304,11 +322,11 @@ export function createBattle({ catalog = [], elimination = false, showcase = fal
   }
   function snapshot() {
     const publicFighters = [...fighters.values()].map(fighter => {
-      const { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial } = fighter;
-      return { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial };
+      const { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial, teleportUntil, teleports } = fighter;
+      return { id, pokemonId, spawnIndex, owner, level, x, y, hp, maxHp, facing, motion, motionUntil, targetId, kills, respawnAt, cooldown, attackStyle, attackName, attackSerial, teleportUntil, teleports };
     });
     return { version: 1, time, fighters: publicFighters, effects: clone(effects), attacks, totalDefeats, lastEvent: { ...lastEvent } };
   }
   reset();
-  return { upgrade, syncRoster, tick, snapshot, action, reset };
+  return { heal, upgrade, syncRoster, tick, snapshot, action, reset };
 }

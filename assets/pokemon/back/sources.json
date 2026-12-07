@@ -1,0 +1,1513 @@
+{
+  "provider": "Pok\u00e9mon Database",
+  "gallery": "https://pokemondb.net/sprites",
+  "note": "Black/White animated front/back, not free 3D rotation.",
+  "files": [
+    {
+      "id": 1,
+      "file": "assets/pokemon/back/bulbasaur.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/bulbasaur.gif",
+      "sha256": "273d6e60cb135caf676c9db34351f896b1805d7f92309b8d26bd712416fbfa6b"
+    },
+    {
+      "id": 2,
+      "file": "assets/pokemon/back/ivysaur.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ivysaur.gif",
+      "sha256": "984ef3da09415fc88a8ef293d3459f9a1a19aa06263db18806b50f421bbd2b20"
+    },
+    {
+      "id": 3,
+      "file": "assets/pokemon/back/venusaur.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/venusaur.gif",
+      "sha256": "e3265c4d1718301d00f1e2a968b5f8ab956caae33078abe6615cc21303e738cc"
+    },
+    {
+      "id": 4,
+      "file": "assets/pokemon/back/charmander.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/charmander.gif",
+      "sha256": "e55d1291cb84277d43b44c321c4fd995dbe977843d796476312731f11dff43df"
+    },
+    {
+      "id": 5,
+      "file": "assets/pokemon/back/charmeleon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/charmeleon.gif",
+      "sha256": "f43b6f9ce84cb26546981f13658f4716ba73a72ed1fae42555906eea77a72683"
+    },
+    {
+      "id": 6,
+      "file": "assets/pokemon/back/charizard.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/charizard.gif",
+      "sha256": "2b3f35b116d8f725c203f43e77dc0241fbea767243212fd442f28d7776a69db2"
+    },
+    {
+      "id": 7,
+      "file": "assets/pokemon/back/squirtle.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/squirtle.gif",
+      "sha256": "460cdb2194226b45c52012757d397808701451d2651adb7227f8b4025eb9667e"
+    },
+    {
+      "id": 8,
+      "file": "assets/pokemon/back/wartortle.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/wartortle.gif",
+      "sha256": "c08cc2c34af4b513ff5377ecef1d20b924941449bfa4389fd087f0919731b4f3"
+    },
+    {
+      "id": 9,
+      "file": "assets/pokemon/back/blastoise.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/blastoise.gif",
+      "sha256": "f0b5e623ef266279cc8e038fb0ed2def82f08ae44165be2b7b244e7cea96735e"
+    },
+    {
+      "id": 10,
+      "file": "assets/pokemon/back/caterpie.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/caterpie.gif",
+      "sha256": "ea271f92c500dca9dd0a0a4a69d1055638817d7362cb7f66702d8b2a7c21e6f3"
+    },
+    {
+      "id": 11,
+      "file": "assets/pokemon/back/metapod.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/metapod.gif",
+      "sha256": "6d13dbf5b0a938acea96012290c1c89248472981ebf0a783f0428d7ec63134e4"
+    },
+    {
+      "id": 12,
+      "file": "assets/pokemon/back/butterfree.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/butterfree.gif",
+      "sha256": "c3af1efe9d52e5d36fb994a2d67c1da2cbb493822dd4bd5c05c0479841c7f169"
+    },
+    {
+      "id": 13,
+      "file": "assets/pokemon/back/weedle.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/weedle.gif",
+      "sha256": "7a7bce18398c2b0bf59a52973423a710a8c679349a60779225c78094bd3a9476"
+    },
+    {
+      "id": 14,
+      "file": "assets/pokemon/back/kakuna.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/kakuna.gif",
+      "sha256": "dee2bf055ba0164da9108d980a0ffbd5585f447f56dbc42984f11c49c8bd4733"
+    },
+    {
+      "id": 15,
+      "file": "assets/pokemon/back/beedrill.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/beedrill.gif",
+      "sha256": "ced1afc5dfc88f6b40b2b84f2aab4f75e73751616117e2ac7acb7d4511293d98"
+    },
+    {
+      "id": 16,
+      "file": "assets/pokemon/back/pidgey.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pidgey.gif",
+      "sha256": "6126ea8a367d58f35a7084a1383f57e6d0a17c245ee7559f9b4dffe26b330638"
+    },
+    {
+      "id": 17,
+      "file": "assets/pokemon/back/pidgeotto.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pidgeotto.gif",
+      "sha256": "c7cc4846ae629f040c8c5f86e40b3ed48175f2795e6d6c18fb7d180e0b9e9641"
+    },
+    {
+      "id": 18,
+      "file": "assets/pokemon/back/pidgeot.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pidgeot.gif",
+      "sha256": "d773f96883b74135ff91bf9e6d9a342817df0e60eeabb79a78ec1ae16f30af75"
+    },
+    {
+      "id": 19,
+      "file": "assets/pokemon/back/rattata.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/rattata.gif",
+      "sha256": "bcfd604cbbf8f94dca8cd45aeedbd4e3696f1c4f99a2fa02085f81c537933c29"
+    },
+    {
+      "id": 20,
+      "file": "assets/pokemon/back/raticate.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/raticate.gif",
+      "sha256": "7f58151ec3d77e75dd9675c46b27b89eba92eb12b63c79f42333e11ff0e1783f"
+    },
+    {
+      "id": 21,
+      "file": "assets/pokemon/back/spearow.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/spearow.gif",
+      "sha256": "e9ba46fa6f662c6dabe479e0477531ff84651738c97781a60b57ec2721cb47fd"
+    },
+    {
+      "id": 22,
+      "file": "assets/pokemon/back/fearow.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/fearow.gif",
+      "sha256": "9798213f028a6c59861fa045a3353dd820872ecc035ef11b76b6b0b156888c65"
+    },
+    {
+      "id": 23,
+      "file": "assets/pokemon/back/ekans.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ekans.gif",
+      "sha256": "76ba2d2e91b4d7c56b300878d5e78f747aa785504772d9aa64a99326431eb0bb"
+    },
+    {
+      "id": 24,
+      "file": "assets/pokemon/back/arbok.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/arbok.gif",
+      "sha256": "b90737de7648f52b75b43a0d1a0ff1a3cd354d43f1f4d7e5792207e8b2bbd697"
+    },
+    {
+      "id": 25,
+      "file": "assets/pokemon/back/pikachu.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pikachu.gif",
+      "sha256": "fc8b7f6e4502c8bacfd3af1d8867e08dd47d439b886aff1a42408a65d452d7a2"
+    },
+    {
+      "id": 26,
+      "file": "assets/pokemon/back/raichu.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/raichu.gif",
+      "sha256": "06d9ae0329dee80baeb21d153b02dd18048d53b042106f12cd3826590197f622"
+    },
+    {
+      "id": 27,
+      "file": "assets/pokemon/back/sandshrew.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/sandshrew.gif",
+      "sha256": "d967d9597b17a7ef14ee7e5c077c1fb6818f75f94a81b1d39eab22c0a6ffa280"
+    },
+    {
+      "id": 28,
+      "file": "assets/pokemon/back/sandslash.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/sandslash.gif",
+      "sha256": "17cf509c2394124204cedb0afaf9c4e0c2aa7fa878127fd78bb2a887f295d8ac"
+    },
+    {
+      "id": 29,
+      "file": "assets/pokemon/back/nidoran-f.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/nidoran-f.gif",
+      "sha256": "bb9244ee065665b8b7f1e81d06cb3f7d6c60a4991249e8383844e6874aa540cd"
+    },
+    {
+      "id": 30,
+      "file": "assets/pokemon/back/nidorina.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/nidorina.gif",
+      "sha256": "1b08536910ecb09d41b5db63ded855bb150012ce8dd5f1c81b3b3d1e824208a6"
+    },
+    {
+      "id": 31,
+      "file": "assets/pokemon/back/nidoqueen.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/nidoqueen.gif",
+      "sha256": "6e9b1d253a29922e8053225917094bd1363d94ece94d8f060dde92008d54b8d7"
+    },
+    {
+      "id": 32,
+      "file": "assets/pokemon/back/nidoran-m.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/nidoran-m.gif",
+      "sha256": "180b54290911696b43189b13100acee6e8964ff9a3c8ba9db7fd9a40a87fa838"
+    },
+    {
+      "id": 33,
+      "file": "assets/pokemon/back/nidorino.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/nidorino.gif",
+      "sha256": "00bba20a6159638d3e513d27662a01dd8705b76b351f3a18fe228006996d289b"
+    },
+    {
+      "id": 34,
+      "file": "assets/pokemon/back/nidoking.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/nidoking.gif",
+      "sha256": "5621efe069dba2df4a3aeb2042cc145583f39c271624abcf0d5939f39e7560ca"
+    },
+    {
+      "id": 35,
+      "file": "assets/pokemon/back/clefairy.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/clefairy.gif",
+      "sha256": "bd8311de579d6ed5789907d7201ff0244dbf7ffb75acd652a6e6f4c707779715"
+    },
+    {
+      "id": 36,
+      "file": "assets/pokemon/back/clefable.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/clefable.gif",
+      "sha256": "c32c5117d0a46a3d21bbb30312302b8a893409ae7d4ce4e8102f641eb29f8972"
+    },
+    {
+      "id": 37,
+      "file": "assets/pokemon/back/vulpix.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/vulpix.gif",
+      "sha256": "19181662e98da10a62b5c14bb68dda2ca0c8d0cb938af844d7b531bd17e47be2"
+    },
+    {
+      "id": 38,
+      "file": "assets/pokemon/back/ninetales.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ninetales.gif",
+      "sha256": "0a4b363d2538d9ab34cabeb1622d9478b0c08ef1a3b667e66ae3bad78a861101"
+    },
+    {
+      "id": 39,
+      "file": "assets/pokemon/back/jigglypuff.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/jigglypuff.gif",
+      "sha256": "fddb5b078f496d4791614192ae796899f2fe44a5c2861fb8ae47feb6a2bfbafb"
+    },
+    {
+      "id": 40,
+      "file": "assets/pokemon/back/wigglytuff.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/wigglytuff.gif",
+      "sha256": "dbf31b385b80ca6c9903c59352d60bbaf377f7e70fd47ca7bce3447e1ea0a58e"
+    },
+    {
+      "id": 41,
+      "file": "assets/pokemon/back/zubat.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/zubat.gif",
+      "sha256": "a28bcb23ebef417cbd04ae35c8322bf9006137018f28cce458c1052cc2c5da6e"
+    },
+    {
+      "id": 42,
+      "file": "assets/pokemon/back/golbat.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/golbat.gif",
+      "sha256": "6de36e399528c9cac479526d3948b199cba4d03d7b2b9d51eb5edd3567fa681b"
+    },
+    {
+      "id": 43,
+      "file": "assets/pokemon/back/oddish.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/oddish.gif",
+      "sha256": "815c0365392249cf77ba82f1cee5bf50fba7b49d1f2f1d21c9e2203e38e27a1e"
+    },
+    {
+      "id": 44,
+      "file": "assets/pokemon/back/gloom.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/gloom.gif",
+      "sha256": "870ccc7184a13a301b83adaba7b7f2e464bba564e85e15d986d69b96eda80f66"
+    },
+    {
+      "id": 45,
+      "file": "assets/pokemon/back/vileplume.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/vileplume.gif",
+      "sha256": "6a91a45e176748e80a0d1a6e6ee65e14c7b429991a0a2ea5e7a827148f5fff7d"
+    },
+    {
+      "id": 46,
+      "file": "assets/pokemon/back/paras.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/paras.gif",
+      "sha256": "9b3f771b3bb9490ea05f6c948cce5fed75f991f939413747bd59efe14b40464b"
+    },
+    {
+      "id": 47,
+      "file": "assets/pokemon/back/parasect.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/parasect.gif",
+      "sha256": "932bc86a97233dbd809ff117aafd456039ee503a2545c809d28a743431496568"
+    },
+    {
+      "id": 48,
+      "file": "assets/pokemon/back/venonat.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/venonat.gif",
+      "sha256": "4380a4eba429d80529b4f26eaa5b2eee62412c04ef62d28b1e6703688fcc02e6"
+    },
+    {
+      "id": 49,
+      "file": "assets/pokemon/back/venomoth.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/venomoth.gif",
+      "sha256": "e15aa7dae8284506c87d0342b519e8616c3b2c3e90021e9573c3da5519dea5ec"
+    },
+    {
+      "id": 50,
+      "file": "assets/pokemon/back/diglett.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/diglett.gif",
+      "sha256": "7320e269b7ecae8474b303018ab77f068691c0dfb0c4dc293df786fcdcc60cbd"
+    },
+    {
+      "id": 51,
+      "file": "assets/pokemon/back/dugtrio.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/dugtrio.gif",
+      "sha256": "2433990fc66566e4c53d24a5b2cbf6db7e3ca1b363c1e227e9d627918fb0d1ab"
+    },
+    {
+      "id": 52,
+      "file": "assets/pokemon/back/meowth.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/meowth.gif",
+      "sha256": "f5f1d0de8430f6170b2898918f9d514e16f3a3b4b5b257277f9e8cd244e44f2f"
+    },
+    {
+      "id": 53,
+      "file": "assets/pokemon/back/persian.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/persian.gif",
+      "sha256": "c660b117dbc43441d6d390ee843864da98d8589287c12d061118e0cf406542cc"
+    },
+    {
+      "id": 54,
+      "file": "assets/pokemon/back/psyduck.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/psyduck.gif",
+      "sha256": "45abdf8e93d084c9931d7638b713d4c8b6374ca41b24a31206505dccb332614a"
+    },
+    {
+      "id": 55,
+      "file": "assets/pokemon/back/golduck.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/golduck.gif",
+      "sha256": "3904e12777134345d935dc1a30b47271162b0320e8613b7424adefb0503df40a"
+    },
+    {
+      "id": 56,
+      "file": "assets/pokemon/back/mankey.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/mankey.gif",
+      "sha256": "db8e97ad84ddcee9df101f040df97823129e59cfb82b0d4904b72e5c2e3c77d0"
+    },
+    {
+      "id": 57,
+      "file": "assets/pokemon/back/primeape.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/primeape.gif",
+      "sha256": "9113c3ce2f2856c8f652b02f3392190ea1be7c507ccb2da0090af576c0b6ffde"
+    },
+    {
+      "id": 58,
+      "file": "assets/pokemon/back/growlithe.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/growlithe.gif",
+      "sha256": "67988cefe22aa3452bd4311bdf576812dacbacaf13a0021430cfa5ac12db52a5"
+    },
+    {
+      "id": 59,
+      "file": "assets/pokemon/back/arcanine.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/arcanine.gif",
+      "sha256": "dfa485ed2e5e150d268f3a691b549e3a99e2d1044905fa29eeea1d6d7d6f5b3a"
+    },
+    {
+      "id": 60,
+      "file": "assets/pokemon/back/poliwag.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/poliwag.gif",
+      "sha256": "4a272cb69d663b8466dccc8512712aac331210e46eaca960ba54f4a8e6ea14b9"
+    },
+    {
+      "id": 61,
+      "file": "assets/pokemon/back/poliwhirl.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/poliwhirl.gif",
+      "sha256": "f4f07c314b6a1846635ce384cbe84ef456e4411a4bd93f555a56837e2aa79ced"
+    },
+    {
+      "id": 62,
+      "file": "assets/pokemon/back/poliwrath.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/poliwrath.gif",
+      "sha256": "6fd3d1eb07bf320b73eb1dd63c3b5f33bd67e846b7107f1c6c1868664d52857c"
+    },
+    {
+      "id": 63,
+      "file": "assets/pokemon/back/abra.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/abra.gif",
+      "sha256": "a9309952c0c9d6321d1e9d36e6d42cfcf2e749d8aec8cf83c2342b28d1f7b509"
+    },
+    {
+      "id": 64,
+      "file": "assets/pokemon/back/kadabra.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/kadabra.gif",
+      "sha256": "3cfa68df16d42e52ef0bde1c43920895c8c538c2d8fb5e3be202f5127d4401d1"
+    },
+    {
+      "id": 65,
+      "file": "assets/pokemon/back/alakazam.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/alakazam.gif",
+      "sha256": "2b18e3114861fc4111c19a347d358c18e966c165f2ffaba8bf5c7e9c5c42c7e3"
+    },
+    {
+      "id": 66,
+      "file": "assets/pokemon/back/machop.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/machop.gif",
+      "sha256": "832c2ba104a6b99a5ef13899762d0532f54e38e9e72be013c945ebae3c2bb3d0"
+    },
+    {
+      "id": 67,
+      "file": "assets/pokemon/back/machoke.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/machoke.gif",
+      "sha256": "ce22ca532cbba24d27040fa64f94e85ca1647cd2e12b2bd234efc160df117b18"
+    },
+    {
+      "id": 68,
+      "file": "assets/pokemon/back/machamp.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/machamp.gif",
+      "sha256": "1e3126001daffcc96cc5b58e9bb2068caef2ad6336f550ed83eb393807381590"
+    },
+    {
+      "id": 69,
+      "file": "assets/pokemon/back/bellsprout.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/bellsprout.gif",
+      "sha256": "4b37260a6a620f92e2fe439368e01646d4528d725bd60dd345483af6077dd2a3"
+    },
+    {
+      "id": 70,
+      "file": "assets/pokemon/back/weepinbell.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/weepinbell.gif",
+      "sha256": "56bd9ba32c994541ed7915055e5a2a0371b5f196fe97f1268c005fef00d62b06"
+    },
+    {
+      "id": 71,
+      "file": "assets/pokemon/back/victreebel.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/victreebel.gif",
+      "sha256": "1c968afe95461288255cdd8f998db965de421cd0e48228e41cd60a6adf98ec64"
+    },
+    {
+      "id": 72,
+      "file": "assets/pokemon/back/tentacool.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/tentacool.gif",
+      "sha256": "ddbc6286ad6611384db9e51cb24b4b2e62e185116aa40566d1c5982194c96156"
+    },
+    {
+      "id": 73,
+      "file": "assets/pokemon/back/tentacruel.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/tentacruel.gif",
+      "sha256": "226502df97baa84357283cb7e3995b55fa2c9c0b209aa4c63b94adae1e4bc6dc"
+    },
+    {
+      "id": 74,
+      "file": "assets/pokemon/back/geodude.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/geodude.gif",
+      "sha256": "8845add1d2900f0708366b1b7e7da54e4345a1c1fa4d21a4794155b1ba2837b6"
+    },
+    {
+      "id": 75,
+      "file": "assets/pokemon/back/graveler.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/graveler.gif",
+      "sha256": "f9f605f12ed31a96af55df457e1bab0dac65e7fa72f727783d0ed694854d24b3"
+    },
+    {
+      "id": 76,
+      "file": "assets/pokemon/back/golem.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/golem.gif",
+      "sha256": "8aabbf8512225489bdbec7de4176cc526fa4ef67046e43b080a914969ce2024d"
+    },
+    {
+      "id": 77,
+      "file": "assets/pokemon/back/ponyta.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ponyta.gif",
+      "sha256": "eeeda001c08bbeb5da972142f2890d2ef179030de2a52687c510cb4610ca4dba"
+    },
+    {
+      "id": 78,
+      "file": "assets/pokemon/back/rapidash.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/rapidash.gif",
+      "sha256": "ecdd31b4e54f2686d5215bbba1749ff186881cb2d6cecbd551678057601f685e"
+    },
+    {
+      "id": 79,
+      "file": "assets/pokemon/back/slowpoke.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/slowpoke.gif",
+      "sha256": "993c5e454fe824bb72c39e83e303f6093e9f38ca507c4264980cf7812cfb1c41"
+    },
+    {
+      "id": 80,
+      "file": "assets/pokemon/back/slowbro.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/slowbro.gif",
+      "sha256": "4a60bd515eca341eadf898a7c85d81c60955339efdc51d733096ee859abd72d2"
+    },
+    {
+      "id": 81,
+      "file": "assets/pokemon/back/magnemite.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/magnemite.gif",
+      "sha256": "9192c97344bc749e085b70352791273d1cf9c17a94e012219378605d948a6d60"
+    },
+    {
+      "id": 82,
+      "file": "assets/pokemon/back/magneton.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/magneton.gif",
+      "sha256": "9feb2226875fd301bd0352f3714f753dd551b30633bcb4a552f87dd79fe8efc8"
+    },
+    {
+      "id": 83,
+      "file": "assets/pokemon/back/farfetchd.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/farfetchd.gif",
+      "sha256": "9ba4316295780abe57123c39f0f290b8de6fbe3a5d05335d90436aa358ac2650"
+    },
+    {
+      "id": 84,
+      "file": "assets/pokemon/back/doduo.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/doduo.gif",
+      "sha256": "f87264e4682bdc85d943bdd59d465b087aae011b32f1610162a8fa801f8b1904"
+    },
+    {
+      "id": 85,
+      "file": "assets/pokemon/back/dodrio.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/dodrio.gif",
+      "sha256": "6affc56858e292a1c1151ec8bc544940d602537c61645058f912f3627e8ac2a6"
+    },
+    {
+      "id": 86,
+      "file": "assets/pokemon/back/seel.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/seel.gif",
+      "sha256": "3c2ea3771baad1f8d76ea1bc3cd1004bc0c2549196185647ca4148a6064c8283"
+    },
+    {
+      "id": 87,
+      "file": "assets/pokemon/back/dewgong.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/dewgong.gif",
+      "sha256": "e2cc7cef116930ed1ad32384246fb4784f4348271193cd48e382f5f4ffff98ea"
+    },
+    {
+      "id": 88,
+      "file": "assets/pokemon/back/grimer.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/grimer.gif",
+      "sha256": "d99e3886267f61eee5385c774e403b235961660c8a18c5e9f71eb27b4ba07b3e"
+    },
+    {
+      "id": 89,
+      "file": "assets/pokemon/back/muk.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/muk.gif",
+      "sha256": "46940268fe1d2950e75b49cd4f037bd69561f97c2d5bfae4b47acc48a5535dd0"
+    },
+    {
+      "id": 90,
+      "file": "assets/pokemon/back/shellder.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/shellder.gif",
+      "sha256": "7477e485976c7d55d6a5f4fbad60d0cab7f77c50943d701a4edc08781ec79c48"
+    },
+    {
+      "id": 91,
+      "file": "assets/pokemon/back/cloyster.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/cloyster.gif",
+      "sha256": "cc40d5a99852ea9880c1802ecdeebf67ee4183b65d3a56fcd9cb371f7a48db37"
+    },
+    {
+      "id": 92,
+      "file": "assets/pokemon/back/gastly.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/gastly.gif",
+      "sha256": "55e55bdda7a895b279a7f7daa75853f3abb061d380cc0b0455eb1209f54e8b51"
+    },
+    {
+      "id": 93,
+      "file": "assets/pokemon/back/haunter.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/haunter.gif",
+      "sha256": "c8dcb338af3864b4ee0897fad9913164e550acc9960e3fb2ea1e7034c37415c2"
+    },
+    {
+      "id": 94,
+      "file": "assets/pokemon/back/gengar.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/gengar.gif",
+      "sha256": "d6037330ed479b769ba965399ae999b2812787fca066cf3c51fd9229e32a0c05"
+    },
+    {
+      "id": 95,
+      "file": "assets/pokemon/back/onix.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/onix.gif",
+      "sha256": "280b79c802558ece8fcb375fe995bcc1546eac69f2976e4691af591c4e78a341"
+    },
+    {
+      "id": 96,
+      "file": "assets/pokemon/back/drowzee.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/drowzee.gif",
+      "sha256": "b9c8e75b5ea869a30c2d63637386c220870ac3d22543309b4b848770ead07757"
+    },
+    {
+      "id": 97,
+      "file": "assets/pokemon/back/hypno.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/hypno.gif",
+      "sha256": "abb95053082af819e7e72d85e9f01ed92eeb93c5ff7363d542374a541815417d"
+    },
+    {
+      "id": 98,
+      "file": "assets/pokemon/back/krabby.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/krabby.gif",
+      "sha256": "eeabee2d5f4358a8cb364eda8a06da00777e3159e784ac500bf1545058fef7ab"
+    },
+    {
+      "id": 99,
+      "file": "assets/pokemon/back/kingler.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/kingler.gif",
+      "sha256": "82cc0c25d87741948675c2dcd88f573e1d42c884dcaf558c3c866c90b1ff6217"
+    },
+    {
+      "id": 100,
+      "file": "assets/pokemon/back/voltorb.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/voltorb.gif",
+      "sha256": "bb95636df447a4586743e902da7dab91a693910621d921bad6da1544f293ac07"
+    },
+    {
+      "id": 101,
+      "file": "assets/pokemon/back/electrode.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/electrode.gif",
+      "sha256": "acc881efbfef92ae1dc231a26ded9eccb6e63af2c0f9837a135f961eeab37a9e"
+    },
+    {
+      "id": 102,
+      "file": "assets/pokemon/back/exeggcute.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/exeggcute.gif",
+      "sha256": "18b9297cea5a6dec9d4eb6f9c52cbbc135107738b42c12b12c72128f6916c8c7"
+    },
+    {
+      "id": 103,
+      "file": "assets/pokemon/back/exeggutor.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/exeggutor.gif",
+      "sha256": "435ba07b7df9ce5775bdb3e3e36cda97320a48b1f78a8e235b59e3c97e8493cc"
+    },
+    {
+      "id": 104,
+      "file": "assets/pokemon/back/cubone.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/cubone.gif",
+      "sha256": "d1a3f4423088b51090f9e6309de97b973b6f087c5a013fab7f59d9c1450d724a"
+    },
+    {
+      "id": 105,
+      "file": "assets/pokemon/back/marowak.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/marowak.gif",
+      "sha256": "0c49bdc4defd3c5b57eb14bc9d83d80f1f84aab502d70ec0c919f46637cdcb21"
+    },
+    {
+      "id": 106,
+      "file": "assets/pokemon/back/hitmonlee.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/hitmonlee.gif",
+      "sha256": "2d31fced42586e8820abf09e2ccfd77d0f12275a671a9db682e3a8b14fe7d5d2"
+    },
+    {
+      "id": 107,
+      "file": "assets/pokemon/back/hitmonchan.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/hitmonchan.gif",
+      "sha256": "907cae3fc3e8072990cab0944bf7ddbfa50f09f7c2d93497f53f995d84526ed9"
+    },
+    {
+      "id": 108,
+      "file": "assets/pokemon/back/lickitung.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/lickitung.gif",
+      "sha256": "661c4ad51c08c224e87786a10a9c2b4fe61e3d83f8bd9a44414f0cbf571fd16b"
+    },
+    {
+      "id": 109,
+      "file": "assets/pokemon/back/koffing.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/koffing.gif",
+      "sha256": "c4869f5b0eaa384200c0ba558c50d57777ae4fd1cb5b77fe60a9ede76d9048a6"
+    },
+    {
+      "id": 110,
+      "file": "assets/pokemon/back/weezing.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/weezing.gif",
+      "sha256": "d7ee092147e452b2f3891e168b97e27396dcf797ce0835476a2c0927fa64c826"
+    },
+    {
+      "id": 111,
+      "file": "assets/pokemon/back/rhyhorn.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/rhyhorn.gif",
+      "sha256": "496a72d27bcfbff473966c1a1544c50c75cd90eafa873f9095bd0af23a5dd45a"
+    },
+    {
+      "id": 112,
+      "file": "assets/pokemon/back/rhydon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/rhydon.gif",
+      "sha256": "bd282e67c7b399f893f8c7794a70d0a78a46534f826dadc018ad0febd3718ccf"
+    },
+    {
+      "id": 113,
+      "file": "assets/pokemon/back/chansey.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/chansey.gif",
+      "sha256": "0af8ea3953dd6184d8e3d92a2fe7b0607cde284ac2caaa14f06bc798a32f5e25"
+    },
+    {
+      "id": 114,
+      "file": "assets/pokemon/back/tangela.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/tangela.gif",
+      "sha256": "a0e2b3403a2022c755cf2cd3d6c71959d6c497c2514029a48ee5474c58a67073"
+    },
+    {
+      "id": 115,
+      "file": "assets/pokemon/back/kangaskhan.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/kangaskhan.gif",
+      "sha256": "ad124b251eb2ebc575479fd221d65cc08748c9c12fb5a1b9adc1b68896639d39"
+    },
+    {
+      "id": 116,
+      "file": "assets/pokemon/back/horsea.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/horsea.gif",
+      "sha256": "112b7f9007d60077682f34e73a0b4ad52874ab7fbd3f465525551691eaeb0271"
+    },
+    {
+      "id": 117,
+      "file": "assets/pokemon/back/seadra.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/seadra.gif",
+      "sha256": "e206922e3e462f730b8f3aafa2b505a908907263b372cfd59bde07c7fac524f6"
+    },
+    {
+      "id": 118,
+      "file": "assets/pokemon/back/goldeen.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/goldeen.gif",
+      "sha256": "52e87b91bd90c8fe6bdf0b27831330d8ca633726b8d6bd0e91977cce46520ec4"
+    },
+    {
+      "id": 119,
+      "file": "assets/pokemon/back/seaking.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/seaking.gif",
+      "sha256": "5ae081b00990010bb0736fcda3a2c20d4cddce89f4b20e06dc7d5f840e06ec8e"
+    },
+    {
+      "id": 120,
+      "file": "assets/pokemon/back/staryu.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/staryu.gif",
+      "sha256": "8ba00aa6735b465d361a95ca6305f7f7db19b3ca01db5fa1f720092988ae6a45"
+    },
+    {
+      "id": 121,
+      "file": "assets/pokemon/back/starmie.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/starmie.gif",
+      "sha256": "d674a96b072343f1393e3da1a8d15ffdf8e74dee6f4af3f594ca84873a0fe2d7"
+    },
+    {
+      "id": 122,
+      "file": "assets/pokemon/back/mr-mime.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/mr-mime.gif",
+      "sha256": "7e2c579c9bc76b37ffa617d65d032b70ee1389d4c3a4c0e0cecd1bfaf407d030"
+    },
+    {
+      "id": 123,
+      "file": "assets/pokemon/back/scyther.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/scyther.gif",
+      "sha256": "c5fe3f992424848e3b07e966da5a27609079d850fb1685d9e6cdfaa37a8564a7"
+    },
+    {
+      "id": 124,
+      "file": "assets/pokemon/back/jynx.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/jynx.gif",
+      "sha256": "de4f3e83e99d33995a0ed499e53f862e2555cccdc9913ab3a6de8695d45d055a"
+    },
+    {
+      "id": 125,
+      "file": "assets/pokemon/back/electabuzz.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/electabuzz.gif",
+      "sha256": "f990fad0e92ad71727e9c567eba740596a76a9ab0997b492f2a11b7a6609d8f9"
+    },
+    {
+      "id": 126,
+      "file": "assets/pokemon/back/magmar.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/magmar.gif",
+      "sha256": "db141f9d732d1fcc6a013add411bfc44c666c9be28b4949fc4f7d7f7611b610b"
+    },
+    {
+      "id": 127,
+      "file": "assets/pokemon/back/pinsir.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pinsir.gif",
+      "sha256": "e3477b8717139b2edd1f7d06ce475ca1341a5692ba607323b80df3f60b220144"
+    },
+    {
+      "id": 128,
+      "file": "assets/pokemon/back/tauros.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/tauros.gif",
+      "sha256": "68fbb1b5e2b8e41a0c7a19d3d84d0226da54f22d5708801a7b7a8a182511c8d8"
+    },
+    {
+      "id": 129,
+      "file": "assets/pokemon/back/magikarp.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/magikarp.gif",
+      "sha256": "125191dca1e20b0d4fa695dc02af7089ad5ef4a28b3d347806e518f032a8952f"
+    },
+    {
+      "id": 130,
+      "file": "assets/pokemon/back/gyarados.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/gyarados.gif",
+      "sha256": "a83eebf49d974e5c35158a262842786f75e19852c129324e3abdd0d06a10964d"
+    },
+    {
+      "id": 131,
+      "file": "assets/pokemon/back/lapras.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/lapras.gif",
+      "sha256": "3df10059689af52f4e4ebfba8f7012c6ea8188780d689399e7ee70e7249a2f71"
+    },
+    {
+      "id": 132,
+      "file": "assets/pokemon/back/ditto.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ditto.gif",
+      "sha256": "c3ebcb845d9dc727be33061b893b5efb4f8343a2f017828ecfd6afd124cf4739"
+    },
+    {
+      "id": 133,
+      "file": "assets/pokemon/back/eevee.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/eevee.gif",
+      "sha256": "32ef975b30fa2f6eabdf1c16c6f395a77631044a6f48567bb7a44f11fda4fda8"
+    },
+    {
+      "id": 134,
+      "file": "assets/pokemon/back/vaporeon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/vaporeon.gif",
+      "sha256": "a56684b20cce701e3656197a26757a805ffc06cce92d1796f78a744f3620ec7b"
+    },
+    {
+      "id": 135,
+      "file": "assets/pokemon/back/jolteon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/jolteon.gif",
+      "sha256": "bf698290d3afa5be27881405b65a9258a2f67dcbf09759015cc197d31ab121d6"
+    },
+    {
+      "id": 136,
+      "file": "assets/pokemon/back/flareon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/flareon.gif",
+      "sha256": "ead6d43024e397ebbb939e3a27a38725f2154f261447b675c4a2b244cd35eb5e"
+    },
+    {
+      "id": 137,
+      "file": "assets/pokemon/back/porygon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/porygon.gif",
+      "sha256": "37cc29b0abdad465f794dbf7ef3c108eb59e295cebe128a7c1b0e69895d18ea8"
+    },
+    {
+      "id": 138,
+      "file": "assets/pokemon/back/omanyte.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/omanyte.gif",
+      "sha256": "af25e56093239a09c97c7e4c8a650513ed01d27a765119198f2c2cc40765af64"
+    },
+    {
+      "id": 139,
+      "file": "assets/pokemon/back/omastar.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/omastar.gif",
+      "sha256": "c2912381d3c04018d55383eeafaf9b39a7cff4902bbf8442a2c0efe0c7d6b819"
+    },
+    {
+      "id": 140,
+      "file": "assets/pokemon/back/kabuto.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/kabuto.gif",
+      "sha256": "7bb052b0c02b9ddaebd6122a639c5557e7e436b9c57c7252eafaf6629b09477c"
+    },
+    {
+      "id": 141,
+      "file": "assets/pokemon/back/kabutops.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/kabutops.gif",
+      "sha256": "bcb5807ca9e1371c4fb460b870b331211ac0eeecec443178719697cc838dd667"
+    },
+    {
+      "id": 142,
+      "file": "assets/pokemon/back/aerodactyl.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/aerodactyl.gif",
+      "sha256": "72e45b9afa58f1353f723a9bb01a1c20011e6f2a06bc689380cf526e18b0ba60"
+    },
+    {
+      "id": 143,
+      "file": "assets/pokemon/back/snorlax.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/snorlax.gif",
+      "sha256": "6fe53c7e79a0fea5197b707bdb28ff04ba6862b237ef2ad8487b024b11d56257"
+    },
+    {
+      "id": 144,
+      "file": "assets/pokemon/back/articuno.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/articuno.gif",
+      "sha256": "9ce91de6985c06841d910b63fc4333f684456838f1a4982fccab4612773cfbee"
+    },
+    {
+      "id": 145,
+      "file": "assets/pokemon/back/zapdos.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/zapdos.gif",
+      "sha256": "cfa37fe459c2c2e8fa3605d99c10ee6e20572f8dafd16d3c14d2181b171339ed"
+    },
+    {
+      "id": 146,
+      "file": "assets/pokemon/back/moltres.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/moltres.gif",
+      "sha256": "23cf1d9c1f95da8d5e4d9acdb609b45f23b81869b54164c477018a962561b9e9"
+    },
+    {
+      "id": 147,
+      "file": "assets/pokemon/back/dratini.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/dratini.gif",
+      "sha256": "9839403d75060b3103b650aa13c345a7701fdd7e73c1912831f9b49d9fd3049e"
+    },
+    {
+      "id": 148,
+      "file": "assets/pokemon/back/dragonair.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/dragonair.gif",
+      "sha256": "241f1cb9786b5adb69e44ad0d55a23c2fe5c93f3ea0a52de7dac6cfa3c26f8fa"
+    },
+    {
+      "id": 149,
+      "file": "assets/pokemon/back/dragonite.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/dragonite.gif",
+      "sha256": "b43a79137c6a7e794d221e4d5a07d767efe0128f0c198d20206d0ab38a3ebf03"
+    },
+    {
+      "id": 150,
+      "file": "assets/pokemon/back/mewtwo.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/mewtwo.gif",
+      "sha256": "843c222f80c8b2bc3a29c15b98dd7ac11f9a857a7b53113a01d3d34090b4e4c4"
+    },
+    {
+      "id": 151,
+      "file": "assets/pokemon/back/mew.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/mew.gif",
+      "sha256": "ecca96a379fe731647a48981a063510ee3a15506c911adc84dcde20ccd79f0f0"
+    },
+    {
+      "id": 152,
+      "file": "assets/pokemon/back/chikorita.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/chikorita.gif",
+      "sha256": "768be123233f037ab39ad250d71c42b4ad4636ceabe2e0307d5cc82ba2ac46dc"
+    },
+    {
+      "id": 153,
+      "file": "assets/pokemon/back/bayleef.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/bayleef.gif",
+      "sha256": "f897bd0b599641e0b259eb2220f832fa4d262b08692cf0dc0f9cfa9eccb2ee05"
+    },
+    {
+      "id": 154,
+      "file": "assets/pokemon/back/meganium.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/meganium.gif",
+      "sha256": "b5e41d18c66e4144f432fed5019aff6851c6012245d735abd427af0289c83930"
+    },
+    {
+      "id": 155,
+      "file": "assets/pokemon/back/cyndaquil.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/cyndaquil.gif",
+      "sha256": "3a40c2bdcd1e978703b850d047099a7ef44ff7a830f02b8f4ab2c3787d02363d"
+    },
+    {
+      "id": 156,
+      "file": "assets/pokemon/back/quilava.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/quilava.gif",
+      "sha256": "8f1541ed1a07bc03234e1a61e860aa0f6973b5c3d38ff62e01a33136b01c449c"
+    },
+    {
+      "id": 157,
+      "file": "assets/pokemon/back/typhlosion.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/typhlosion.gif",
+      "sha256": "13d0293e0f82fae66f1e712827a7399bc61753f150b4d60c1d9187b205d8eb5e"
+    },
+    {
+      "id": 158,
+      "file": "assets/pokemon/back/totodile.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/totodile.gif",
+      "sha256": "346c4ae191fd411c0ec2f69b7dd78c10f0a57bb2268710cd29ff110ad15a58de"
+    },
+    {
+      "id": 159,
+      "file": "assets/pokemon/back/croconaw.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/croconaw.gif",
+      "sha256": "8bf5a6c549a84d483a02671c4bd3b6bf225b5e8055d7f6ec0d0ecf782f201988"
+    },
+    {
+      "id": 160,
+      "file": "assets/pokemon/back/feraligatr.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/feraligatr.gif",
+      "sha256": "2adf61c48c230a929e2e4d22034466ae93dcdae89b84efad812e8794d2aa31ef"
+    },
+    {
+      "id": 161,
+      "file": "assets/pokemon/back/sentret.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/sentret.gif",
+      "sha256": "0f3675f7e2d4d8f8e5a44d0527273c2f01f2b57014811458128d5f855cdb1143"
+    },
+    {
+      "id": 162,
+      "file": "assets/pokemon/back/furret.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/furret.gif",
+      "sha256": "fa53e9f475ee26670ab5c7f24f47d9891af809fd21d03159b6ab65442d9d3f02"
+    },
+    {
+      "id": 163,
+      "file": "assets/pokemon/back/hoothoot.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/hoothoot.gif",
+      "sha256": "bc352c6b0b160748f71385ff48e7ea2db33701a3f75268079b54493feceb1590"
+    },
+    {
+      "id": 164,
+      "file": "assets/pokemon/back/noctowl.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/noctowl.gif",
+      "sha256": "839efd6c5d4f15d5d6c268ac68c8f37ffab92f5ef0270aab68b823a7fc278fce"
+    },
+    {
+      "id": 165,
+      "file": "assets/pokemon/back/ledyba.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ledyba.gif",
+      "sha256": "6b24381f13309b785a3f0e3b6757feda517ecd5ba6b3f7d650531f76962f3cbe"
+    },
+    {
+      "id": 166,
+      "file": "assets/pokemon/back/ledian.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ledian.gif",
+      "sha256": "61f7487344efd46f367eae4230cae598833bd172d09c0dfb89830e58db1c16cd"
+    },
+    {
+      "id": 167,
+      "file": "assets/pokemon/back/spinarak.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/spinarak.gif",
+      "sha256": "89a644fa10a9317e023cd56d60724c311e4b6d4be90872cb2616a1d51a69ba90"
+    },
+    {
+      "id": 168,
+      "file": "assets/pokemon/back/ariados.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ariados.gif",
+      "sha256": "4ea541bcaf9f31a94a92daddcbeac8c4607db22e541839232d08789fe4fca3af"
+    },
+    {
+      "id": 169,
+      "file": "assets/pokemon/back/crobat.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/crobat.gif",
+      "sha256": "704d6af51c4bd4e9e07484bf5ca6eb86ebae6405768bd57d68b00defc306ffd3"
+    },
+    {
+      "id": 170,
+      "file": "assets/pokemon/back/chinchou.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/chinchou.gif",
+      "sha256": "06b0bd5a80747f0ad754150976d51bf0fe52205f73579e16fde6ca0f64afc916"
+    },
+    {
+      "id": 171,
+      "file": "assets/pokemon/back/lanturn.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/lanturn.gif",
+      "sha256": "077a6fb44e0a8a76a9c07f81021c839cce5716f2d18d1940fcb518524c2a4681"
+    },
+    {
+      "id": 172,
+      "file": "assets/pokemon/back/pichu.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pichu.gif",
+      "sha256": "89a4eb606dda8494b6dc81d4b5f857818460f58658e833c185e8bdc64cbf1183"
+    },
+    {
+      "id": 173,
+      "file": "assets/pokemon/back/cleffa.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/cleffa.gif",
+      "sha256": "3be3a2a9ec43fbeecef86a8f418cbe0b95ad1b22cce0b62417459fc3ee503b30"
+    },
+    {
+      "id": 174,
+      "file": "assets/pokemon/back/igglybuff.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/igglybuff.gif",
+      "sha256": "c576e5d7babe31d4e9e346f291e4ee89cd920234f6324754748b0df68cd679b0"
+    },
+    {
+      "id": 175,
+      "file": "assets/pokemon/back/togepi.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/togepi.gif",
+      "sha256": "522b6547c5e1480aae018dc25d627845741010729373592910694d3101295c93"
+    },
+    {
+      "id": 176,
+      "file": "assets/pokemon/back/togetic.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/togetic.gif",
+      "sha256": "6b9b652c559a886cb65b27d49f7d90194a4c50d8c026c7939829411e973dc1e7"
+    },
+    {
+      "id": 177,
+      "file": "assets/pokemon/back/natu.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/natu.gif",
+      "sha256": "1e0e04bd73fd5004d7205a622a231dd7c64e21c06a678f6620df53f22467dcd1"
+    },
+    {
+      "id": 178,
+      "file": "assets/pokemon/back/xatu.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/xatu.gif",
+      "sha256": "ee21f018b1c3bb522fabe20566122b5ec3c9e952503d897a720783891dcc06a9"
+    },
+    {
+      "id": 179,
+      "file": "assets/pokemon/back/mareep.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/mareep.gif",
+      "sha256": "111ed43b52bc9ae265b67589a2644303e12de9eb82996ec5a90f23ca9dcf6626"
+    },
+    {
+      "id": 180,
+      "file": "assets/pokemon/back/flaaffy.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/flaaffy.gif",
+      "sha256": "d2f5902f13b5048d2ee56997afe32a67720297c22390675034801851ec03e0cc"
+    },
+    {
+      "id": 181,
+      "file": "assets/pokemon/back/ampharos.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ampharos.gif",
+      "sha256": "df01efd1f44d4d409cb4e7fc51ecbd60ca5ebe0e166c55e1c55f1a4834db18ba"
+    },
+    {
+      "id": 182,
+      "file": "assets/pokemon/back/bellossom.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/bellossom.gif",
+      "sha256": "16e1eb683157f398392c35caab692223259be9de5322186db1eaf4faf748cc79"
+    },
+    {
+      "id": 183,
+      "file": "assets/pokemon/back/marill.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/marill.gif",
+      "sha256": "906c51ab083a95932fa0e22dfe215a10dd8f0ad213b30203d3839832eb74d9da"
+    },
+    {
+      "id": 184,
+      "file": "assets/pokemon/back/azumarill.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/azumarill.gif",
+      "sha256": "6536fd513fa570e6193176d5ce75b9b7afe8c7f622e1631f03efa1453d041012"
+    },
+    {
+      "id": 185,
+      "file": "assets/pokemon/back/sudowoodo.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/sudowoodo.gif",
+      "sha256": "1e6d499c70f692ed1f400a2cb4ca6b974b8d97b8572d2ff20108a7de5ee344ca"
+    },
+    {
+      "id": 186,
+      "file": "assets/pokemon/back/politoed.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/politoed.gif",
+      "sha256": "dd481774ed39146bf389be6611538a1d51b51fdec68df315bf80a7cdac36b60f"
+    },
+    {
+      "id": 187,
+      "file": "assets/pokemon/back/hoppip.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/hoppip.gif",
+      "sha256": "92fe60bd578529f84baf27b77258840b1af67aeeb5f3ed8bebe4f9dd48489f8c"
+    },
+    {
+      "id": 188,
+      "file": "assets/pokemon/back/skiploom.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/skiploom.gif",
+      "sha256": "9df9d60db35fc2447979681f2773cb3c507eb72050eacdd0beaba2382133b03e"
+    },
+    {
+      "id": 189,
+      "file": "assets/pokemon/back/jumpluff.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/jumpluff.gif",
+      "sha256": "a1237015a3b8b664abb10e229e7338dab4606def31f63afeb77f2b08b113768a"
+    },
+    {
+      "id": 190,
+      "file": "assets/pokemon/back/aipom.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/aipom.gif",
+      "sha256": "272ff4229249766b8097264fdc3092eb4a65577ed5de43a840dbcd4f41fd0bdb"
+    },
+    {
+      "id": 191,
+      "file": "assets/pokemon/back/sunkern.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/sunkern.gif",
+      "sha256": "f7527fb54148724613ed410c30c34562940d1f24cb399647820ab498c09346b7"
+    },
+    {
+      "id": 192,
+      "file": "assets/pokemon/back/sunflora.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/sunflora.gif",
+      "sha256": "b38c61d24b0aa75b504624d9afbc08c0e93ea5e3a6139d44c817a95950c64f82"
+    },
+    {
+      "id": 193,
+      "file": "assets/pokemon/back/yanma.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/yanma.gif",
+      "sha256": "8a0363bdc4f44cdf2958e20ca71034e055a743d77c2bb6c93b6a87e74b4ee442"
+    },
+    {
+      "id": 194,
+      "file": "assets/pokemon/back/wooper.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/wooper.gif",
+      "sha256": "7d0079fdfb378e99f19d901aa723ee03897d51e0357b58815958e34016abd456"
+    },
+    {
+      "id": 195,
+      "file": "assets/pokemon/back/quagsire.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/quagsire.gif",
+      "sha256": "74705ec791c9f8137fc756311eb12ffcac2d3f855ca3de743d9ffbaffff84bd1"
+    },
+    {
+      "id": 196,
+      "file": "assets/pokemon/back/espeon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/espeon.gif",
+      "sha256": "e5102b426a85ec2e99fac45ef61b30d8dd91adea9a8e10d3dfff0706c848e6b5"
+    },
+    {
+      "id": 197,
+      "file": "assets/pokemon/back/umbreon.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/umbreon.gif",
+      "sha256": "e76f1a5d5835ee25237244bb134a71e54a80a7340eb89d636963211e75122de2"
+    },
+    {
+      "id": 198,
+      "file": "assets/pokemon/back/murkrow.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/murkrow.gif",
+      "sha256": "a57c0bda85d87d6bc4a18f40c5a251c4999f17af01ec6f799d1f03fb6d1646ce"
+    },
+    {
+      "id": 199,
+      "file": "assets/pokemon/back/slowking.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/slowking.gif",
+      "sha256": "08883e8428d1a3119466e0f5f2feb824c3267d89ee0e0bea287c06cf1ed08d26"
+    },
+    {
+      "id": 200,
+      "file": "assets/pokemon/back/misdreavus.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/misdreavus.gif",
+      "sha256": "d3ea1f573d2f1dea57db52589f5fd2a953ec2145c8affe1d452535f9fcca9833"
+    },
+    {
+      "id": 201,
+      "file": "assets/pokemon/back/unown.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/unown.gif",
+      "sha256": "f7fec0bdda72e5eee6d7c5efd63972faf1b63fda0bef3f1af559eaf076e1f0f1"
+    },
+    {
+      "id": 202,
+      "file": "assets/pokemon/back/wobbuffet.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/wobbuffet.gif",
+      "sha256": "b4dcb14d958de8554cbb470e4d6bcee9745a3c8c650e7a1b3953f05d11c2a36c"
+    },
+    {
+      "id": 203,
+      "file": "assets/pokemon/back/girafarig.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/girafarig.gif",
+      "sha256": "98bd5baf402cffccac32966b4b9406af9225c09374ab536e552d85bf86a41767"
+    },
+    {
+      "id": 204,
+      "file": "assets/pokemon/back/pineco.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pineco.gif",
+      "sha256": "23071a4c5017470de09e9360795b30a7660723c910b9dc0a5153d9d2ca957dc6"
+    },
+    {
+      "id": 205,
+      "file": "assets/pokemon/back/forretress.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/forretress.gif",
+      "sha256": "0eec370608a422189a73d1cf3032c58fd82b0d724122298759a4ddbdc978a6b4"
+    },
+    {
+      "id": 206,
+      "file": "assets/pokemon/back/dunsparce.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/dunsparce.gif",
+      "sha256": "84c9ef8334dd5325a855fb2a823f721e642cd9daf07a535cdea8cf0893599588"
+    },
+    {
+      "id": 207,
+      "file": "assets/pokemon/back/gligar.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/gligar.gif",
+      "sha256": "a830a1aca24a442e74a60474c3433c9e2a2b9897b13cc0022cb816d6b5153dcf"
+    },
+    {
+      "id": 208,
+      "file": "assets/pokemon/back/steelix.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/steelix.gif",
+      "sha256": "614bf3fad44624cfa71c023b1ca78b48ebe5960bda5432b344076d47a00eb76f"
+    },
+    {
+      "id": 209,
+      "file": "assets/pokemon/back/snubbull.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/snubbull.gif",
+      "sha256": "42c1bb785c2c07fb53e10d2095e1bfaf589c6b14e5346a358af3ad2df2f625a6"
+    },
+    {
+      "id": 210,
+      "file": "assets/pokemon/back/granbull.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/granbull.gif",
+      "sha256": "231848b62f140504e4e85fb105e382b028b5d92bbdea7b204a650ada3e908048"
+    },
+    {
+      "id": 211,
+      "file": "assets/pokemon/back/qwilfish.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/qwilfish.gif",
+      "sha256": "fa36d707a708bba2ec770bf1a31757279206117b69669803fe8cc79ee34fd179"
+    },
+    {
+      "id": 212,
+      "file": "assets/pokemon/back/scizor.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/scizor.gif",
+      "sha256": "db44532f12eb53f809646950292490062fd8ca4173d05d6e91a4b25da7ba5f00"
+    },
+    {
+      "id": 213,
+      "file": "assets/pokemon/back/shuckle.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/shuckle.gif",
+      "sha256": "03dde2485a98b9eae371aeda0b4cc80eea847d41bdc905613dab1dd5996ae575"
+    },
+    {
+      "id": 214,
+      "file": "assets/pokemon/back/heracross.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/heracross.gif",
+      "sha256": "70e8adb816e9c257f3bb302bc1be815605bfb6fa878fdd4138dd0baae96b2ff2"
+    },
+    {
+      "id": 215,
+      "file": "assets/pokemon/back/sneasel.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/sneasel.gif",
+      "sha256": "c6f78987a46259ef2ab15d407f138d43a38da058094548a838d355439e74088b"
+    },
+    {
+      "id": 216,
+      "file": "assets/pokemon/back/teddiursa.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/teddiursa.gif",
+      "sha256": "268a19351ee1ca995497528c80fd58c2da105e594de1cfb427038e85b575722d"
+    },
+    {
+      "id": 217,
+      "file": "assets/pokemon/back/ursaring.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ursaring.gif",
+      "sha256": "c48849b820cc7c13f5a4ffe66207166b8a4023d1440d17ac745426683e8927e0"
+    },
+    {
+      "id": 218,
+      "file": "assets/pokemon/back/slugma.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/slugma.gif",
+      "sha256": "3cfde5bef3fad79c68a31d466d267e192881620660884dd7d17bd242af8aa14b"
+    },
+    {
+      "id": 219,
+      "file": "assets/pokemon/back/magcargo.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/magcargo.gif",
+      "sha256": "9b049c012e0f3f1e41073b128f0e770f54e80990c567a7c0c88c4b86ac996c0d"
+    },
+    {
+      "id": 220,
+      "file": "assets/pokemon/back/swinub.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/swinub.gif",
+      "sha256": "303dddcae417c38b40abaed804814b95011c3e2d6d189cc854e91beefd86cd8e"
+    },
+    {
+      "id": 221,
+      "file": "assets/pokemon/back/piloswine.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/piloswine.gif",
+      "sha256": "140bb95b54456e21998aca0106507975aea1abf852939ff74b084819dabfe161"
+    },
+    {
+      "id": 222,
+      "file": "assets/pokemon/back/corsola.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/corsola.gif",
+      "sha256": "2d6916935da20db18a8ec61c02e991cb0ceff15fc56e53316ef0eb4d6a6b8612"
+    },
+    {
+      "id": 223,
+      "file": "assets/pokemon/back/remoraid.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/remoraid.gif",
+      "sha256": "18bea6c90c7f975e2be1e539fe186018a9004e514cf78af6a6257ab9d40c11d6"
+    },
+    {
+      "id": 224,
+      "file": "assets/pokemon/back/octillery.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/octillery.gif",
+      "sha256": "b640e3255375b9431b73eabe5129e52a91f96cb152a2ba99cc3d0c7ab46b4d0a"
+    },
+    {
+      "id": 225,
+      "file": "assets/pokemon/back/delibird.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/delibird.gif",
+      "sha256": "0e9f7b2fe9eef160ed88c9123209fd80910f277569870cc05f0382eec8cfbc93"
+    },
+    {
+      "id": 226,
+      "file": "assets/pokemon/back/mantine.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/mantine.gif",
+      "sha256": "e5c448eb977a49c19320007e457c303df4e6d4d0da0e026ca089697e51f30a5d"
+    },
+    {
+      "id": 227,
+      "file": "assets/pokemon/back/skarmory.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/skarmory.gif",
+      "sha256": "2054864bec57dfcfd5170261ede57bca1152652b38c6fe67525125e13c8d2771"
+    },
+    {
+      "id": 228,
+      "file": "assets/pokemon/back/houndour.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/houndour.gif",
+      "sha256": "790ead2b329c4dda6a6219afb86841a142b062fe22adc9530cc7537e13c68582"
+    },
+    {
+      "id": 229,
+      "file": "assets/pokemon/back/houndoom.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/houndoom.gif",
+      "sha256": "0ad6c55197191991679bb9ea5290bd7b3428d58bc1db9401e87b8b6811d1e057"
+    },
+    {
+      "id": 230,
+      "file": "assets/pokemon/back/kingdra.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/kingdra.gif",
+      "sha256": "e4bda5e7c81a5dada283bec7e5fe939487126366fb02ce46a489b370ce7ad1e6"
+    },
+    {
+      "id": 231,
+      "file": "assets/pokemon/back/phanpy.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/phanpy.gif",
+      "sha256": "6d7d32d2fd9443bcd5ef9dc1f4a0bbfd9683daddf3fb9dda8246adc57d78a20c"
+    },
+    {
+      "id": 232,
+      "file": "assets/pokemon/back/donphan.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/donphan.gif",
+      "sha256": "031b7ba7714f3fe340e84c0f1db0cfee6b4008cfec808cd455bc1a07f5220617"
+    },
+    {
+      "id": 233,
+      "file": "assets/pokemon/back/porygon2.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/porygon2.gif",
+      "sha256": "ff55558d9140f91afb64d6c89a6d480e5d6957aa600c43a7cc82903394784942"
+    },
+    {
+      "id": 234,
+      "file": "assets/pokemon/back/stantler.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/stantler.gif",
+      "sha256": "7c2726cbdf9acddeb46a4411b0dee1c3fe044eed97a0fa7a6cdf3aad93db7622"
+    },
+    {
+      "id": 235,
+      "file": "assets/pokemon/back/smeargle.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/smeargle.gif",
+      "sha256": "b237fbe1e26050d5e5a13cfde6e95592878f258eaeed27fec639835ed5f55edf"
+    },
+    {
+      "id": 236,
+      "file": "assets/pokemon/back/tyrogue.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/tyrogue.gif",
+      "sha256": "8d064b1436d46d5e31745fc4a4b95ceca310b834036d94566889647121984f09"
+    },
+    {
+      "id": 237,
+      "file": "assets/pokemon/back/hitmontop.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/hitmontop.gif",
+      "sha256": "5d293433ea4f0f348a5f2adece1b39859fd63774ae686904e46da6b7638d556f"
+    },
+    {
+      "id": 238,
+      "file": "assets/pokemon/back/smoochum.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/smoochum.gif",
+      "sha256": "957b87efe1ef37f386db0cc127c238017875d20975c5b4bfb21f265caaf24a43"
+    },
+    {
+      "id": 239,
+      "file": "assets/pokemon/back/elekid.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/elekid.gif",
+      "sha256": "7c12c56f29f2c67152124200d458682d2ef2c4c4b2ece5b6ac0196e3b3f8f47b"
+    },
+    {
+      "id": 240,
+      "file": "assets/pokemon/back/magby.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/magby.gif",
+      "sha256": "ddbe2dc473802f8493a742f60e4c704b3a835d9a4be85a592fe6e309bc3bcca5"
+    },
+    {
+      "id": 241,
+      "file": "assets/pokemon/back/miltank.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/miltank.gif",
+      "sha256": "73a033887167c9e229a65509f92c295873c3726b0ab6528fadfd9525e960fa18"
+    },
+    {
+      "id": 242,
+      "file": "assets/pokemon/back/blissey.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/blissey.gif",
+      "sha256": "20a821cdb57b6e6cf0ae526112b8378bf76790680f64d997b34b890a7dca1864"
+    },
+    {
+      "id": 243,
+      "file": "assets/pokemon/back/raikou.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/raikou.gif",
+      "sha256": "acfe3ec78deba192cedca20affc4a904c63dbbfc344897a41668b97f865ea439"
+    },
+    {
+      "id": 244,
+      "file": "assets/pokemon/back/entei.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/entei.gif",
+      "sha256": "11e7638edf2731ce18897499f3b7398f034d7108d9ba61ae95120f08e3c361d0"
+    },
+    {
+      "id": 245,
+      "file": "assets/pokemon/back/suicune.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/suicune.gif",
+      "sha256": "3e6e8f156f9bd81a2efad4b95d75842531785b71501b6718c6d98404ac6102e1"
+    },
+    {
+      "id": 246,
+      "file": "assets/pokemon/back/larvitar.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/larvitar.gif",
+      "sha256": "bb4ee3a431b923aa43b732dbcc9b731b618b511409b2c0ea1801e96ea0e5eabc"
+    },
+    {
+      "id": 247,
+      "file": "assets/pokemon/back/pupitar.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/pupitar.gif",
+      "sha256": "2f9e8d5a6a6dbc551af4980611c28e9a942167f98fe0c8c776156c8f17f5f54a"
+    },
+    {
+      "id": 248,
+      "file": "assets/pokemon/back/tyranitar.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/tyranitar.gif",
+      "sha256": "98ced56a3766fc5c1e51331f8e9977a1e9657b71a839a225e8999e05f08d2605"
+    },
+    {
+      "id": 249,
+      "file": "assets/pokemon/back/lugia.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/lugia.gif",
+      "sha256": "e5f5df38e7df6cc04706a9e57d58ec84a42ef173b078e0f057f8a2c5d2670f8e"
+    },
+    {
+      "id": 250,
+      "file": "assets/pokemon/back/ho-oh.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/ho-oh.gif",
+      "sha256": "937bd5a9a9f17de92b688f3c6a1deef0e0ef659606cd7670e10d828e87da16a8"
+    },
+    {
+      "id": 251,
+      "file": "assets/pokemon/back/celebi.gif",
+      "url": "https://img.pokemondb.net/sprites/black-white/anim/back-normal/celebi.gif",
+      "sha256": "86ec187bbb24f44a382d5e04e27a3e69f073b4cee1f89bb958442d9f4d38f60a"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ const catalog = JSON.parse(await readFile(new URL('./assets/pokemon/catalog.json
 const zero = () => 0;
 test('owner photos persist, follow the trainer through changes, and reject unsafe image URLs', () => {
   const trainers = createTrainerProgression({randomIndex:zero});
-  const rounds = createRounds({catalog,trainers,randomIndex:zero});
+  const rounds = createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero});
   const avatarUrl = 'https://example.com/ana.jpg';
   const initial = rounds.tap({owner:'Ana',count:50,avatarUrl}).state;
   assert.equal(initial.roster[0].avatarUrl,avatarUrl);
@@ -45,7 +45,7 @@ test('random replacement is a different evolvable base at level one and can rest
 
 test('replacement updates the existing slot without adding taps and is blocked during combat', () => {
   const trainers = createTrainerProgression({randomIndex:zero});
-  const rounds = createRounds({catalog,trainers,randomIndex:zero});
+  const rounds = createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero});
   const before = rounds.tap({owner:'Ana',count:250}).state;
   const next = rounds.changeTrainerPokemon('Ana');
   assert.equal(next.roster.length,1);
@@ -88,7 +88,7 @@ test('personal capture, levels, evolution and branch decisions persist through r
 
 test('training never adds duplicate entrants and locked rounds do not change saved profiles', () => {
   const trainers = createTrainerProgression({ randomIndex: zero });
-  const rounds = createRounds({ catalog, trainers, randomIndex: zero });
+  const rounds = createRounds({battleIntroMs:0,finalRevealMs:0, catalog, trainers, randomIndex: zero });
   rounds.tap({ owner: 'Ana', count: 49 });
   assert.equal(rounds.snapshot().roster.length, 0);
   rounds.tap({ owner: 'Ana', count: 1 });
@@ -154,7 +154,7 @@ test('real server saves progress and returns the same trainer after a server res
 
 test('Donita evolves to level twenty, gives a round-only mega and preserves higher levels', () => {
   const trainers = createTrainerProgression({randomIndex:zero});
-  const rounds = createRounds({catalog,trainers,randomIndex:zero,idleMs:1000,countdownMs:100});
+  const rounds = createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero,idleMs:1000,countdownMs:100});
   assert.throws(()=>rounds.donut('Ana'));
   rounds.tap({owner:'Ana',count:50});
   let state = rounds.donut('Ana');
@@ -181,7 +181,7 @@ test('Donita evolves to level twenty, gives a round-only mega and preserves high
 
 test('last-second captures and evolutions drain before the full ten-second duel countdown',()=>{
  const trainers=createTrainerProgression({randomIndex:zero});
- const rounds=createRounds({catalog,trainers,randomIndex:zero});
+ const rounds=createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero});
  rounds.tick(119000);
  for(let n=0;n<5;n++)rounds.tap({owner:'Viewer '+n,count:50,avatarUrl:'https://example.com/p.jpg'});
  rounds.tick(500);
@@ -203,10 +203,99 @@ test('last-second captures and evolutions drain before the full ten-second duel 
 
 test('a capture and two evolutions in one tap batch are queued in order',()=>{
  const trainers=createTrainerProgression({randomIndex:zero});
- const rounds=createRounds({catalog,trainers,randomIndex:zero});
+ const rounds=createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero});
  const state=rounds.tap({owner:'Ana',count:250}).state;
  assert.deepEqual(state.presentations.queue.map(e=>[e.kind,e.from,e.to]),[['capture',1,1],['evolution',1,2],['evolution',2,3]]);
  rounds.tick(450);assert.equal(rounds.snapshot().presentations.active[0].to,1);
  rounds.tick(5600);assert.equal(rounds.snapshot().presentations.active[0].to,2);
  rounds.tick(5600);assert.equal(rounds.snapshot().presentations.active[0].to,3);
+});
+
+test('three qualifying winners enter a team final; audience taps heal boss and never revive heroes',()=>{
+ const trainers=createTrainerProgression({randomIndex:zero});
+ const rounds=createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero,idleMs:20,countdownMs:20,celebrationMs:20});
+ for(let n=0;n<3;n++){
+  rounds.tap({owner:'Hero '+n,count:1000});
+  for(let i=0;i<10000 && rounds.snapshot().phase!=='celebration';i++)rounds.tick(50);
+  assert.equal(rounds.snapshot().phase,'celebration');
+  assert.equal(rounds.snapshot().finalists.length,n+1);
+  rounds.tick(20);
+ }
+ let state=rounds.snapshot();assert.equal(state.finalMode,true);assert.equal(state.roster.length,4);
+ assert.equal(state.roster[3].level,25);
+ rounds.tick(20);assert.equal(rounds.snapshot().phase,'battle');
+ rounds.tick(5000);state=rounds.snapshot();
+ for(const f of state.battle.fighters){if(f.targetId){const other=state.roster.find(e=>e.id===f.targetId);assert.notEqual(other.team,state.roster.find(e=>e.id===f.id).team);}}
+ const before=state.battle.fighters[3].hp;
+ rounds.tap({owner:'Audience',count:10});
+ assert.equal(rounds.snapshot().battle.fighters[3].hp,before);
+ assert.throws(()=>rounds.donut('Hero 0'));
+ for(let i=0;i<10000 && rounds.snapshot().phase==='battle';i++)rounds.tick(50);
+ assert.equal(rounds.snapshot().phase,'celebration');rounds.tick(20);
+ assert.equal(rounds.snapshot().finalMode,false);assert.equal(rounds.snapshot().finalists.length,0);
+});
+
+test('Corgi raises a captured trainer to level 100 without lowering or duplicating slots',()=>{
+ const trainers=createTrainerProgression({randomIndex:zero});
+ const rounds=createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero});
+ rounds.tap({owner:'Corgi viewer',count:50});
+ const state=rounds.donut('Corgi viewer',100);
+ assert.equal(state.roster.length,1);assert.equal(state.roster[0].level,100);
+ assert.equal(state.battle.fighters[0].maxHp,595);
+ assert.equal(trainers.peek('Corgi viewer').level,100);
+});
+test('manual tour fills ten slots and reaches final without modifying saved trainers',()=>{
+ const trainers=createTrainerProgression({randomIndex:zero});
+ const rounds=createRounds({battleIntroMs:0,finalRevealMs:0,catalog,trainers,randomIndex:zero});
+ let state=rounds.previewStep(true);
+ assert.equal(state.previewMode,true);assert.equal(state.phase,'capture');assert.equal(state.roster.length,10);
+ assert.deepEqual(rounds.tick(10000),state);
+ for(let i=0;i<3;i++){
+  state=rounds.previewStep();assert.equal(state.phase,'battle');
+  state=rounds.previewStep();assert.equal(state.phase,'celebration');assert.equal(state.finalists.length,i+1);
+  assert.deepEqual(rounds.tick(30000),state);
+  state=rounds.previewStep();
+ }
+ assert.equal(state.finalMode,true);assert.equal(state.phase,'countdown');
+ state=rounds.previewStep();assert.equal(state.phase,'battle');
+ state=rounds.previewStep();assert.equal(state.phase,'celebration');
+ state=rounds.previewStep();assert.equal(state.phase,'capture');assert.equal(state.finalists.length,0);
+ assert.equal(trainers.peek('Viewer 1').captured,false);
+ rounds.reset();assert.equal(rounds.snapshot().previewMode,false);
+});
+
+test('five-second opening freezes combat and rejects final healing until attacks begin',()=>{
+ const rounds=createRounds({catalog,randomIndex:zero});
+ let state=rounds.startDemoDuel();assert.equal(state.introRemainingMs,5000);
+ rounds.tick(4999);state=rounds.snapshot();assert.equal(state.battle.time,0);assert.equal(state.battle.attacks,0);assert.equal(state.introRemainingMs,1);
+ rounds.tick(1);assert.equal(rounds.snapshot().introRemainingMs,0);assert.equal(rounds.snapshot().battle.time,0);
+ rounds.tick(5000);assert.ok(rounds.snapshot().battle.attacks>0);
+});
+test('final includes ten-second lineup, fifteen-second reveal, opening and all surviving winners; bosses rotate',()=>{
+ const trainers=createTrainerProgression({randomIndex:zero});
+ const rounds=createRounds({catalog,trainers,randomIndex:zero});
+ rounds.previewStep(true);
+ const reachFinal=()=>{for(let i=0;i<3;i++){rounds.previewStep();rounds.previewStep();rounds.previewStep();}};
+ reachFinal();let state=rounds.snapshot();
+ assert.equal(state.finalMode,true);assert.equal(state.finalLineupRemainingMs,10000);assert.equal(state.phaseRemainingMs,25000);assert.equal(state.roster[3].pokemonId,150);
+ rounds.tick(9999);assert.equal(rounds.snapshot().finalLineupRemainingMs,1);assert.equal(rounds.snapshot().battle.attacks,0);
+ rounds.tick(1);assert.equal(rounds.snapshot().finalLineupRemainingMs,0);assert.equal(rounds.snapshot().phaseRemainingMs,15000);
+ rounds.tick(15000);assert.equal(rounds.snapshot().introRemainingMs,5000);assert.equal(rounds.snapshot().battle.attacks,0);
+ rounds.tick(5000);assert.equal(rounds.snapshot().battle.attacks,0);
+ state=rounds.previewStep();assert.equal(state.phase,'celebration');
+ assert.deepEqual(state.finalSurvivors.map(e=>e.id),state.battle.fighters.filter(f=>f.hp>0).map(f=>f.id));
+ assert.equal(state.finalSurvivors.length,3,'all surviving teammates are included in the final celebration');
+ rounds.previewStep();reachFinal();state=rounds.snapshot();assert.equal(state.roster[3].pokemonId,250);
+});
+
+test('final preview permits healing tests without altering saved trainer progress',()=>{
+ const trainers=createTrainerProgression({randomIndex:zero});
+ const rounds=createRounds({catalog,trainers,randomIndex:zero,battleIntroMs:0,finalRevealMs:0});
+ rounds.previewStep(true);for(let i=0;i<10;i++)rounds.previewStep();rounds.tick(6000);
+ const before=rounds.snapshot();assert.equal(before.roster[3].level,25);assert.equal(before.battle.fighters[3].maxHp,660);
+ assert.equal(rounds.tap({owner:'Público',count:99}).accepted,true);assert.equal(rounds.snapshot().support.last.healed,0);
+ rounds.tap({owner:'Another viewer',count:1});assert.equal(rounds.snapshot().support.last.healed,13);
+ rounds.tap({owner:'Hundreds of viewers',count:10000});assert.equal(rounds.snapshot().support.last.healed,13);
+ rounds.tap({owner:'More viewers',count:10000});assert.equal(rounds.snapshot().support.last.healed,0);
+ assert.equal(trainers.peek('Público').taps,0);
 });

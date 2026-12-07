@@ -11,13 +11,14 @@ import { normalizeAvatarUrl } from './avatars.js';
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const APP = 'pokemon-animation-lab';
 const MAX_BODY = 8192;
-const ACTIONS = new Set(['reset', 'tap', 'demo-duel', 'trainer-reroll', 'trainer-restore', 'gift']);
+const ACTIONS = new Set(['preview-start', 'preview-next', 'reset', 'tap', 'demo-duel', 'trainer-reroll', 'trainer-restore', 'gift']);
 const RETIRED_ACTIONS = new Set(['move', 'attack', 'hit', 'heal', 'respawn']);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.png': 'image/png', '.gif': 'image/gif', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon',
+  '.mp3': 'audio/mpeg',
   '.md': 'text/plain; charset=utf-8',
 };
 
@@ -33,7 +34,7 @@ function validateAction(body) {
   if (['trainer-reroll', 'trainer-restore', 'gift'].includes(body.action)) {
     try { normalizeDisplayName(body.owner); } catch { return 'Indica el nombre del entrenador.'; }
   }
-  if (body.action === 'gift' && !['rose', 'donut'].includes(body.gift)) return 'Regalos admitidos: rose (Rosa) y donut (Donita).';
+  if (body.action === 'gift' && !['rose', 'donut', 'corgi'].includes(body.gift)) return 'Regalos admitidos: rose (Rosa), donut (Donita) y corgi.';
   if (body.action === 'demo-duel' && body.pokemonIds !== undefined && (!Array.isArray(body.pokemonIds) || body.pokemonIds.length !== 2 || body.pokemonIds.some(id => !Number.isInteger(id) || id < 1 || id > 251) || body.pokemonIds[0] === body.pokemonIds[1])) return 'Elige dos Pokémon diferentes, con números del 1 al 251.';
   if (body.action === 'tap') {
     try { normalizeAvatarUrl(body.avatarUrl); } catch { return 'La foto debe ser una URL HTTPS válida.'; }
@@ -170,15 +171,16 @@ export function createDemoServer({ root = ROOT, catalog, randomIndex, roundOptio
           json(res, 200, { ok: true, event, accepted: result.accepted, acceptedCount: result.acceptedCount, ignoredCount: result.ignoredCount, reason: result.reason, state: result.state, clients: clients.size });
           return;
         }
-        if (body.action === 'gift' && body.gift === 'donut') {
-          event.gift = 'donut'; event.owner = normalizeDisplayName(body.owner);
-          rounds.donut(body.owner);
+        if (body.action === 'gift' && ['donut','corgi'].includes(body.gift)) {
+          event.gift = body.gift; event.owner = normalizeDisplayName(body.owner);
+          rounds.donut(body.owner,body.gift==='corgi'?100:20);
         }
         else if (['trainer-reroll', 'trainer-restore', 'gift'].includes(body.action)) {
           if (rounds.snapshot().phase !== 'capture') { json(res, 409, { error: 'Espera a la pantalla de inicio para cambiar el Pokémon.' }); return; }
           if (body.action === 'gift') { event.gift = 'rose'; event.owner = normalizeDisplayName(body.owner); }
           rounds.changeTrainerPokemon(body.owner, body.action === 'trainer-restore');
         }
+        else if (body.action === 'preview-start' || body.action === 'preview-next') rounds.previewStep(body.action === 'preview-start');
         else if (body.action === 'demo-duel') {
           if (body.pokemonIds !== undefined) event.pokemonIds = body.pokemonIds;
           rounds.startDemoDuel(body.pokemonIds);

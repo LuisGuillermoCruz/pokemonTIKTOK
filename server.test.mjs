@@ -11,7 +11,7 @@ async function fixture(t, roundOptions = {}) {
   await writeFile(path.join(root, 'index.html'), '<!doctype html><title>Prueba</title>');
   await writeFile(path.join(root, 'README.md'), '# Guía de uso');
   const catalog = Array.from({ length: 251 }, (_, i) => ({ id: i + 1, name: `Pokemon ${i + 1}`, generation: i < 151 ? 1 : 2 }));
-  const server = createDemoServer({ root, catalog, randomIndex: () => 0, roundOptions, trainerProgression: false });
+  const server = createDemoServer({ root, catalog, randomIndex: () => 0, roundOptions:{battleIntroMs:0,finalRevealMs:0,...roundOptions}, trainerProgression: false });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const url = `http://127.0.0.1:${server.address().port}`;

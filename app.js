@@ -1,3 +1,6 @@
+import { hasMegaEvolution } from './megas.js';
+import { createBattlePresentation } from './battle-presentation.js';
+import { createArenaAudio } from './arena-audio.js';
 import { ATTACK_STYLES, renderAttackEffect } from './attacks.js';
 import { createSpriteMode } from './sprites.js';
 import { getPokemonMoves } from './movesets.js';
@@ -19,6 +22,8 @@ import { normalizeAvatarUrl } from './avatars.js';
   const evolutionScene = createMultiEvolution({ catalog, sprites, reducedMotion });
   const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
   const xml = (text) => String(text).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[char]));
+  const arenaAudio = createArenaAudio();
+  const battlePresentation = createBattlePresentation({catalog,sprites});
   let state = null;
   let previousState = null;
   let stateAt = 0;
@@ -80,7 +85,7 @@ import { normalizeAvatarUrl } from './avatars.js';
     const roster = new Map(value.roster.map((p) => [p.id, p]));
     const fighterIds = new Set();
     for (const f of combat.fighters) {
-      if (!point(f) || !roster.has(f.id) || fighterIds.has(f.id) || f.pokemonId !== roster.get(f.id).pokemonId || !finite(f.hp) || f.hp > f.maxHp || !Number.isInteger(f.level) || f.level < 1 || f.level > 100 || f.maxHp !== 100 + 5 * (f.level - 1) || ![1, -1].includes(f.facing) || !['idle', 'walk', 'attack', 'hit', 'faint', 'respawn', 'heal'].includes(f.motion) || !finite(f.motionUntil) || !integer(f.kills) || !finite(f.respawnAt)) return false;
+      if (!point(f) || !roster.has(f.id) || fighterIds.has(f.id) || f.pokemonId !== roster.get(f.id).pokemonId || !finite(f.hp) || f.hp > f.maxHp || !Number.isInteger(f.level) || f.level < 1 || f.level > 100 || f.maxHp !== (100 + 5 * (f.level - 1)) * (roster.get(f.id).team==='boss'?3:1) || ![1, -1].includes(f.facing) || !['idle', 'walk', 'attack', 'hit', 'faint', 'respawn', 'heal'].includes(f.motion) || !finite(f.motionUntil) || !integer(f.kills) || !finite(f.respawnAt)) return false;
       if (f.attackStyle !== undefined && !ATTACK_STYLES.includes(f.attackStyle) || f.attackName !== undefined && (typeof f.attackName !== 'string' || f.attackName.length > 50) || f.attackSerial !== undefined && !integer(f.attackSerial)) return false;
       fighterIds.add(f.id);
     }
@@ -99,11 +104,12 @@ import { normalizeAvatarUrl } from './avatars.js';
     toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 3400);
   }
   function updateButtons() {
-    const open = connected && state?.phase === 'capture' && catalogReady;
+    const open = connected && (!state?.previewMode || (state?.finalMode&&state.phase==='battle'&&!state.introRemainingMs)) && (state?.phase === 'capture' || (state?.finalMode && state.phase==='battle' && !state.introRemainingMs)) && catalogReady;
     document.querySelectorAll('[data-taps]').forEach((button) => { button.disabled = !open || pendingTaps; });
-    $('#trainer-donut').disabled = !state || state.phase !== 'capture' || pendingTaps;
-    $('#trainer-reroll').disabled = !open || pendingTaps;
-    $('#trainer-restore').disabled = !open || pendingTaps;
+    $('#trainer-corgi').disabled = !connected || state?.previewMode || state?.phase !== 'capture' || pendingTaps;
+    $('#trainer-donut').disabled = !state || state.previewMode || state.phase !== 'capture' || pendingTaps;
+    $('#trainer-reroll').disabled = !open || state?.phase !== 'capture' || pendingTaps;
+    $('#trainer-restore').disabled = !open || state?.phase !== 'capture' || pendingTaps;
     $('#reset').disabled = !connected || !state;
     const demoReady = connected && state && catalogReady && !pendingDemo;
     $('#demo-duel').disabled = !demoReady || $('#demo-pokemon-a').value === $('#demo-pokemon-b').value;
@@ -195,6 +201,8 @@ import { normalizeAvatarUrl } from './avatars.js';
       slot.el.classList.toggle('filled', Boolean(entry));
       slot.el.classList.toggle('empty', !entry);
       slot.el.classList.remove('new-capture');
+      slot.el.querySelector('.mega-capability')?.remove();
+      slot.el.classList.toggle('has-mega',Boolean(entry && hasMegaEvolution(entry.pokemonId)));
       if (entry && pokemon) {
         const image = document.createElement('img');
         image.src = sprites.source(pokemon, entry.mega);
@@ -203,6 +211,11 @@ import { normalizeAvatarUrl } from './avatars.js';
         image.alt = pokemon.name;
         image.draggable = false;
         slot.art.replaceChildren(image);
+        if(hasMegaEvolution(entry.pokemonId)){
+          const badge=document.createElement('span');badge.className='mega-capability';badge.textContent=entry.mega?'¡Megaevolucionado!':'Tiene megaevolución';
+          badge.title='Su cadena tiene una megaforma disponible. La Donita completa la evolución y activa la megaevolución.';
+          slot.el.append(badge);
+        }
         slot.name.textContent = entry.mega ? `Mega ${pokemon.name}` : pokemon.name;
         slot.owner.textContent = entry.owner;
         slot.owner.classList.toggle('streamer-marker', entry.isStreamer);
@@ -277,17 +290,34 @@ import { normalizeAvatarUrl } from './avatars.js';
     if (!state) return;
     const phaseKey = `${state.round}:${state.phase}`;
     $('#game-screen').dataset.phase = state.phase;
-    $('#lobby-scene').hidden = !['capture', 'countdown'].includes(state.phase);
+    const nextPreview=document.getElementById('preview-next');if(nextPreview){nextPreview.disabled=!state.previewMode;nextPreview.textContent=({capture:'Iniciar combate',countdown:'Entrar al combate',battle:'Mostrar ganador',celebration:state.finalists?.length===3&&!state.finalMode?'Ver entrada a la final':'Continuar ronda'})[state.phase];}
+    $('#game-screen').classList.toggle('boss-final',Boolean(state.finalMode));
+    const teamVictory=state.finalMode&&state.phase==='celebration'&&!state.winner?.isStreamer;
+    $('#game-screen').classList.toggle('team-victory',Boolean(teamVictory));
+    document.querySelector('.winner-heading>p').textContent=teamVictory?'EQUIPO VICTORIOSO':'ÚLTIMO EN PIE';
+    const bossName=catalog.get(state.roster.find(e=>e.team==='boss')?.pokemonId)?.name||'el legendario';
+    document.querySelector('.battle-phase').lastChild.textContent = state.finalMode ? ' FINAL CONTRA '+bossName.toLocaleUpperCase('es') : ' DUELO EN CURSO';
+    document.querySelector('.battle-footer>span').textContent = state.finalMode ? 'TUS TAPS CURAN A TU POKÉMON · EL PÚBLICO CURA AL JEFE' : 'SOLO UNO SERÁ EL GANADOR';
+    document.querySelector('.winner-heading h2').textContent = state.finalMode ? '¡Final terminada!' : '¡Tenemos ganador!';
+    const finalists = $('#finalists'); finalists.replaceChildren(); finalists.hidden = !state.finalists?.length;
+    for(const [index,entry] of (state.finalists||[]).entries()){const card=document.createElement('div');const image=document.createElement('img');image.src=sprites.source(catalog.get(entry.pokemonId));image.alt=catalog.get(entry.pokemonId)?.name || 'Pokémon';const label=document.createElement('span');label.textContent=`${index+1}. ${entry.owner} · Nv ${entry.level||1}`;card.append(image,label);finalists.append(card);}
+    $('#final-title').hidden = !state.finalists?.length;
+    $('#lobby-scene').hidden = state.finalMode || !['capture', 'countdown'].includes(state.phase);
     $('#countdown-scene').hidden = state.phase !== 'countdown';
     $('#battle-scene').hidden = !['battle', 'celebration'].includes(state.phase);
     $('#winner-scene').hidden = state.phase !== 'celebration';
-    $('#capture-lock').hidden = state.phase === 'capture';
+    $('#capture-lock').hidden = state.phase === 'capture' || (state.finalMode && state.phase==='battle');
     const phases = { capture: 'CAPTURA', countdown: 'EN 10 SEGUNDOS', battle: 'DUELO', celebration: 'GANADOR' };
     $('#phase-label').textContent = phases[state.phase];
     $('#phase-label').classList.toggle('closed', state.phase !== 'capture');
     $('#round-number').textContent = String(state.round).padStart(2, '0');
     $('#lobby-count').textContent = String(state.roster.length);
     $('#slot-total').textContent = `${state.roster.length} / 10`;
+    $('#support-panel').hidden=!state.finalMode;
+    const boss=state.battle.fighters.find(f=>state.roster.find(e=>e.id===f.id)?.team==='boss');
+    if(boss){$('#boss-health').max=boss.maxHp;$('#boss-health').value=boss.hp;$('#support-rules').textContent=`${bossName} · nivel ${boss.level} · ${boss.hp}/${boss.maxHp} PS. Público: 100 taps = 2%, máximo 4% cada 5 s. Entrenador: 50 taps = 5%, máximo 10% cada 5 s.`;}
+    $('#support-status').textContent=`Público: ${state.support?.audienceProgress||0}/100 taps hacia la próxima curación.`;
+    const help=state.support?.last;$('#support-last').textContent=help?`${help.owner}: +${help.healed} PS a ${help.side==='boss'?'jefe':'su Pokémon'} · ${help.progress}/${help.threshold} taps`:'Todavía no hay curación. Espera al primer ataque para probar los taps.';
     $('#round-participants').textContent = String(state.roster.length);
     $('#round-attacks').textContent = state.battle.attacks.toLocaleString('es-MX');
     $('#round-defeats').textContent = String(state.battle.totalDefeats);
@@ -296,7 +326,7 @@ import { normalizeAvatarUrl } from './avatars.js';
     $('#tap-meter').setAttribute('aria-valuenow', String(state.taps.progress));
     $('#tap-progress-bar').style.width = `${state.taps.progress * 2}%`;
     $('#tap-remaining').textContent = state.phase === 'capture' ? `Faltan ${50 - state.taps.progress}` : 'Capturas cerradas';
-    $('#countdown-roster-count').textContent = state.awaitingPresentations ? 'Terminando capturas y evoluciones… Después comienza la cuenta de 10.' : `${state.roster.length} Pokémon. Un solo ganador.`;
+    $('#countdown-roster-count').textContent = state.finalMode ? `FINAL: tres campeones contra ${bossName}. Taps propios curan a tu Pokémon; los demás curan al jefe.` : state.awaitingPresentations ? 'Terminando capturas y evoluciones… Después comienza la cuenta de 10.' : `${state.roster.length} Pokémon. Un solo ganador.`;
     const alive = state.battle.fighters.filter((f) => f.hp > 0).length;
     $('#alive-count').textContent = String(alive);
     $('#alive-label').textContent = alive === 1 ? 'EN PIE' : 'EN PIE';
@@ -308,13 +338,17 @@ import { normalizeAvatarUrl } from './avatars.js';
       const camera = $('#arena-camera');
       if (state.phase === 'celebration' && state.winner) {
         const winner = state.winner;
-        camera.style.transformOrigin = `${winner.x}% ${winner.y}%`;
-        camera.style.transform = `translate(${50 - winner.x}%,${53 - winner.y}%) scale(2.15)`;
+        const teamWin=state.finalMode&&!winner.isStreamer;
+        camera.style.transformOrigin = teamWin?'50% 60%':`${winner.x}% ${winner.y}%`;
+        camera.style.transform = teamWin?'none':`translate(${50 - winner.x}%,${53 - winner.y}%) scale(2.15)`;
         const pokemon = catalog.get(winner.pokemonId);
         $('#winner-name').textContent = `${winner.mega ? 'Mega ' : ''}${pokemon?.name || 'Pokémon'}`;
-        $('#winner-owner').textContent = winner.owner;
+        $('#winner-owner').textContent = state.finalMode ? (winner.isStreamer ? 'El jefe ganó la final' : '¡Ganó el equipo de finalistas!') : winner.owner;
         $('#winner-round').textContent = `CAMPEÓN DE LA RONDA ${String(state.round).padStart(2, '0')}`;
-        $('#winner-stats').textContent = `${winner.kills} ${winner.kills === 1 ? 'rival derrotado' : 'rivales derrotados'} · ${winner.hp} PS restantes`;
+        const survivors=$('#team-survivors');survivors.replaceChildren();survivors.hidden=!teamWin;
+        if(teamWin)for(const entry of state.finalSurvivors||[]){const card=document.createElement('div');const image=document.createElement('img');image.src=sprites.source(catalog.get(entry.pokemonId));image.alt=catalog.get(entry.pokemonId)?.name||'Pokémon';const label=document.createElement('strong');label.textContent=entry.owner;card.append(image,label);survivors.append(card);}
+        $('#winner-name').hidden=teamWin;
+        $('#winner-stats').textContent = teamWin ? `${state.finalSurvivors.length} sobrevivientes · ${state.finalSurvivors.reduce((sum,e)=>sum+e.hp,0)} PS de equipo` : `${winner.kills} ${winner.kills === 1 ? 'rival derrotado' : 'rivales derrotados'} · ${winner.hp} PS restantes`;
       } else { camera.style.transform = ''; camera.style.transformOrigin = ''; }
     }
     const result = state.lastResult;
@@ -340,9 +374,11 @@ import { normalizeAvatarUrl } from './avatars.js';
       if (p >= 1) continue;
       const x = e.x * 6, y = e.y * 9;
       if (e.type === 'projectile' || e.type === 'impact') {
-        markup += renderAttackEffect(e, p, { reducedMotion });
+        const travel=e.type==='projectile'?Math.min(1,p/.9):0;
+        const cx=x+((e.toX??e.x)*6-x)*travel, cy=y+((e.toY??e.y)*9-y)*travel;
+        markup += `<g transform="translate(${cx} ${cy}) scale(.6) translate(${-cx} ${-cy})">${renderAttackEffect(e,p,{reducedMotion})}</g>`;
       } else if (e.type === 'damage' || e.type === 'heal') {
-        markup += `<text x="${x}" y="${y - 38 - p * 45}" opacity="${1 - p * p}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="26" font-weight="800" stroke="#183326" stroke-width="4" paint-order="stroke" fill="#ffe1ad">${xml(e.text)}</text>`;
+        markup += `<text x="${x}" y="${y - 38 - p * 45}" opacity="${1 - p * p}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="800" stroke="#183326" stroke-width="4" paint-order="stroke" fill="#ffe1ad">${xml(e.text)}</text>`;
       }
     }
     $('#effects').innerHTML = markup;
@@ -367,10 +403,18 @@ import { normalizeAvatarUrl } from './avatars.js';
       const y = interpolate ? prior.y + (f.y - prior.y) * alpha : f.y;
       item.el.style.left = `${x}%`;
       item.el.style.top = `${y}%`;
-      item.el.style.zIndex = String(Math.round(y));
-      item.el.style.setProperty('--facing', f.facing);
+      item.el.style.zIndex = String(200+Math.round(y));
+      const image=item.el.querySelector('.fighter-core img');
+      const target=state.battle.fighters.find(t=>t.id===f.targetId);
+      const dy=prior&&Math.abs(f.y-prior.y)>.02?f.y-prior.y:target?target.y-f.y:0;
+      if(state.phase==='celebration')image.dataset.back='false';
+      else if(Math.abs(dy)>.02)image.dataset.back=String(dy<0);
+      const source=sprites.source(catalog.get(f.pokemonId),state.roster.find(e=>e.id===f.id)?.mega,image.dataset.back==='true');
+      if(image.getAttribute('src')!==source)image.src=source;
+      item.el.classList.toggle('teleporting',Boolean(f.teleportUntil && state.battle.time<f.teleportUntil));
+      item.el.style.setProperty('--facing', state.phase==='celebration'?1:f.facing);
       item.el.dataset.attackStyle = f.attackStyle || 'charge';
-      item.el.classList.toggle('winner', state.phase === 'celebration' && state.winner?.id === f.id);
+      item.el.classList.toggle('winner', state.phase === 'celebration' && (state.winner?.id === f.id || (state.finalMode && state.finalSurvivors?.some(e=>e.id===f.id))));
       if (item.el.dataset.motion !== f.motion) item.el.dataset.motion = f.motion;
       item.health.classList.toggle('low', f.hp <= 30);
       item.fill.style.width = `${100 * f.hp / f.maxHp}%`;
@@ -385,7 +429,7 @@ import { normalizeAvatarUrl } from './avatars.js';
       $('#idle-time').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
       $('#idle-note').textContent = state.roster.length === 0 ? `Al cerrar, entrarán 2 Pokémon de ${state.streamerName}.` : state.roster.length === 1 ? `Al cerrar, entrará 1 Pokémon de ${state.streamerName}.` : 'Al cerrar, se muestran las animaciones y comienza el duelo.';
     } else if (state.phase === 'countdown') $('#countdown-number').textContent = state.awaitingPresentations ? '…' : String(Math.max(1, Math.ceil((state.phaseRemainingMs - age) / 1000)));
-    else if (state.phase === 'celebration') $('#next-round').textContent = `Nueva ronda en ${Math.max(1, Math.ceil((state.phaseRemainingMs - age) / 1000))} s`;
+    else if (state.phase === 'celebration') $('#next-round').textContent = state.previewMode ? 'Pulsa Continuar ronda para avanzar' : `Nueva ronda en ${Math.max(1, Math.ceil((state.phaseRemainingMs - age) / 1000))} s`;
   }
   async function loadCatalog() {
     try {
@@ -424,11 +468,11 @@ import { normalizeAvatarUrl } from './avatars.js';
       const response = await fetch('/api/event', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, source: 'Prueba local', ...extra }) });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || 'No se pudo enviar la acción.');
-      if (action === 'tap' && result.accepted === false) toast('Capturas cerradas. Espera a la siguiente ronda.');
+      if(action==='tap' && result.reason && (result.state?.finalMode||!result.accepted))toast(result.reason);
     } catch (error) { toast(error.message || 'No se pudo conectar con el servidor.'); }
   }
   document.querySelectorAll('[data-taps]').forEach((button) => button.addEventListener('click', async () => {
-    if (pendingTaps || state?.phase !== 'capture') return;
+    if (pendingTaps || (state?.phase !== 'capture' && !(state?.finalMode && state.phase==='battle' && !state.introRemainingMs))) return;
     pendingTaps = true;
     updateButtons();
     const owner = $('#participant-name').value.trim() || 'Espectador';
@@ -437,12 +481,16 @@ import { normalizeAvatarUrl } from './avatars.js';
     } catch (error) { toast(error.message); }
     finally { pendingTaps = false; updateButtons(); }
   }));
+  for(const image of document.querySelectorAll('[data-gift-icon]'))image.addEventListener('error',()=>{image.hidden=true;});
+  $('#trainer-corgi').addEventListener('click',async()=>{try{await sendAction('gift',{gift:'corgi',owner:$('#participant-name').value.trim()||'Espectador'});await loadTrainerProfile();}catch(e){toast(e.message);}});
   $('#trainer-donut').addEventListener('click', async () => {
     if (pendingTaps) return; pendingTaps = true; updateButtons();
     try { await sendAction('gift', {gift:'donut', owner:$('#participant-name').value.trim() || 'Espectador'}); await loadTrainerProfile(); }
     catch (error) { toast(error.message); }
     finally { pendingTaps = false; updateButtons(); }
   });
+  const previewPanel=document.createElement('section');previewPanel.className='panel preview-panel';previewPanel.innerHTML='<h2>Recorrido de prueba</h2><p>Llena diez plazas y avanza por las tres rondas y la final. Reiniciar ronda vuelve al juego normal.</p><button id=preview-start>Iniciar recorrido</button> <button id=preview-next>Continuar pantalla</button>';document.querySelector('.control-column').append(previewPanel);
+  for(const action of ['preview-start','preview-next'])document.getElementById(action).addEventListener('click',()=>sendAction(action).catch(e=>toast(e.message)));
   $('#reset').addEventListener('click', () => sendAction('reset'));
   document.querySelectorAll('[data-evolution-preview]').forEach(button => button.addEventListener('click', () => { if (catalogReady) evolutionScene.preview(Number(button.dataset.evolutionPreview)); }));
   for (const action of ['trainer-reroll', 'trainer-restore']) {
@@ -507,6 +555,8 @@ import { normalizeAvatarUrl } from './avatars.js';
       evolutionScene.accept(state, next);
       previousState = state;
       state = next;
+      battlePresentation.update(next);
+      arenaAudio.update(next);
       stateAt = performance.now();
       reconcileRoster();
       updatePhase();

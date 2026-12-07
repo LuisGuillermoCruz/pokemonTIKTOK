@@ -91,5 +91,5 @@ export function createTrainerProgression({ file, randomIndex = randomInt } = {})
     try { save(); } catch (error) { if (previous) profiles.set(key, previous); else profiles.delete(key); throw error; }
     return describe(profile);
   }
-  return { peek, boost: owner => { const p = peek(owner); if (!p.captured) throw new Error('Primero captura un Pokémon con 50 tap taps.'); return tap(owner, Math.max(0, 1000 - p.taps)); }, tap, reroll: owner => replace(owner), restore: owner => replace(owner, true) };
+  return { peek, boost: (owner, level = 20) => { const p = peek(owner); if (!p.captured) throw new Error('Primero captura un Pokémon con 50 tap taps.'); return tap(owner, Math.max(0, level * 50 - p.taps)); }, tap, reroll: owner => replace(owner), restore: owner => replace(owner, true) };
 }

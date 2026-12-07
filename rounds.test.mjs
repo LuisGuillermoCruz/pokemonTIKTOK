@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRounds, normalizeDisplayName } from './rounds.mjs';
 
 const catalog = Array.from({ length: 251 }, (_, i) => ({ id: i + 1, name: `Pokémon ${i + 1}`, generation: i < 151 ? 1 : 2 }));
-const create = options => createRounds({ catalog, randomIndex: () => 0, ...options });
+const create = options => createRounds({ catalog, battleIntroMs:0, finalRevealMs:0, randomIndex: () => 0, ...options });
 
 test('capture starts empty, fills one slot per 50 taps and assigns the completing viewer', () => {
   const rounds = create();

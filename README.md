@@ -140,3 +140,41 @@ El botón **Simular Donita** permite probarlo sin TikTok. Se incluyen 21 megafor
 Al capturar aparece una Pokébola, después el Pokémon y el nombre del viewer. Capturas, evoluciones y megaevoluciones comparten una cola sincronizada por el servidor. Se agrupan llegadas dentro de 450 ms y se muestran hasta cuatro personas distintas durante 5.6 segundos. Una animación iniciada no se divide ni interrumpe: las llegadas posteriores van al siguiente grupo. Cinco personas pendientes se presentan cuatro y después una. Las etapas de un mismo entrenador conservan su orden y no comparten grupo.
 
 La barra superior muestra las fotos y nombres de los eventos en espera; si no se recibió foto, muestra iniciales. El cierre de captura bloquea taps y regalos, pero conserva la cola. El duelo espera a terminar todas sus animaciones y después cuenta diez segundos. La cola avanza aun sin pestañas abiertas; al reconectarse una vista muestra el evento vigente con su tiempo restante, sin repetir eventos pasados.
+
+### Escenarios por partida
+
+La arena alterna automáticamente entre **Valle nevado**, **Bosque esmeralda**, **Dunas del sol** y **Cráter volcánico**, según el número de ronda. Cada escenario tiene suelo, vegetación o rocas y colores propios. Todas las vistas de una misma ronda usan el mismo escenario; se conserva la cámara móvil, los ataques y el zoom del ganador.
+
+### Tres clasificatorias y final contra el jefe
+
+Los ganadores de tres rondas normales se muestran en la pantalla de inicio, en orden, con Pokémon y entrenador. Después de la tercera celebración entran desde abajo a una final por equipos contra un legendario rotativo, en un escenario oscuro. El jefe tiene nivel igual al promedio de los tres niveles multiplicado por 1.25 y redondeado hacia arriba (máximo 100), con tres veces los PS normales. Los finalistas conservan su especie y nivel de clasificación y comienzan con vida completa; no se atacan entre sí.
+
+Durante la final vuelven a habilitarse los taps: cada 50 taps de un finalista curan 5% de PS de su Pokémon (máximo 10% en cinco segundos); cada 100 taps del público curan 2% al jefe (máximo global 4% en cinco segundos). La vida no supera el máximo y no se revive a los eliminados. Si un entrenador clasificó más de un Pokémon, sus taps curan sus plazas activas. Los regalos siguen bloqueados. Termina al derrotar al jefe o al caer los tres aliados, celebra el resultado y comienza un ciclo nuevo. Las pruebas de duelo no clasifican. Reiniciar ronda borra la clasificación; la clasificación del torneo vive en la sesión del servidor, mientras que el progreso personal continúa guardado en disco.
+
+### Audios y entrada final
+
+Los MP3 proporcionados se sirven desde `assets/audio`: captura, victoria, Gym Leader para clasificatorias y Champion para la entrada y batalla final. Wild Battle queda como alternativa sin reproducirse automáticamente. Pulsa **Activar sonido** en la vista usada para transmitir; el navegador requiere interacción para permitir audio. La pantalla de inicio no reproduce música de fondo. Durante los diez segundos de presentación final se muestran los aliados, la cámara sube y revela a Mewtwo, con las reglas de curación en pantalla.
+
+### Recorrido manual y regalos
+
+**Iniciar recorrido** crea diez participantes de prueba en nivel 20. El segundo botón cambia según la pantalla: **Iniciar combate**, **Mostrar ganador**, **Continuar ronda** y **Ver entrada a la final**. La captura y la celebración esperan a que pulses continuar; el combate y la entrada final se animan. Tras tres campeones se muestra la final. Este recorrido no modifica los perfiles guardados. **Reiniciar ronda** regresa al modo normal.
+
+El título grande se sustituye por una guía compacta con imágenes locales de Rosa, Donita y Corgi. Los primeros 50 taps capturan, los siguientes entrenan; Rosa cambia Pokémon; Donita activa la megaforma compatible y sube al menos a nivel 20; **Corgi sube al nivel 100**, sin exigir una megaforma. Evento: `{"action":"gift","gift":"corgi","owner":"Nombre del viewer"}`. Los regalos siguen limitados a captura abierta. Fuentes de los iconos: `assets/gifts/sources.json`.
+
+El único control de audio es **Activar sonido / Desactivar sonido**. Activarlo reproduce inmediatamente una muestra de captura para comprobarlo y habilita las pistas automáticas. En la vista de stream el botón también queda accesible. Ya no hay selectores de archivos. El inicio permanece sin música de fondo.
+
+### Aperturas de combate y presentación de finalistas
+
+Cada combate tiene una apertura de Pokébola de cinco segundos. La pista de batalla comienza al abrirse; el reloj de combate y el daño permanecen detenidos hasta terminar. Después de la tercera celebración se presentan los tres clasificados con una cuenta de diez segundos, se revela al jefe durante quince segundos con reglas centradas y, finalmente, se abre la Pokébola antes del primer ataque. Los taps de curación solo se aceptan al empezar la pelea.
+
+El jefe alterna por finales entre Mewtwo, Ho-Oh, Mew, Raikou, Suicune, Entei y Lugia. Su nivel es 25% mayor al promedio de los finalistas (máximo 100), con PS reforzados. Si ganan los entrenadores, se muestran y celebran todos sus Pokémon sobrevivientes; si gana el jefe, celebra el jefe. El recorrido manual permite saltar cada etapa con el botón de continuar.
+
+### Sprites direccionales y equilibrio del jefe
+
+La tercera vista **Direccionales** usa animaciones Black/White de frente y espalda de Pokémon Database para las 251 especies. Al desplazarse o atacar hacia arriba muestra la espalda; hacia abajo muestra el frente. Se conserva el giro lateral. Son dos vistas dibujadas, no rotación 3D libre ni una hoja de caminata en ocho direcciones. Las megaformas conservan la imagen del paquete HOME. Los archivos de espalda y sus fuentes quedan en `assets/pokemon/back/`.
+
+Los Pokémon y sus partículas se reducen; todo el plano de luchadores y efectos queda delante de la decoración. La cámara limita su desplazamiento según los luchadores vivos y el motor reserva márgenes laterales. El jefe se teletransporta a otra zona segura al cruzar por primera vez 80%, 60%, 40% y 20% de vida. Las curaciones no vuelven a activar umbrales ya cruzados.
+
+El jefe pasa a nivel `ceil(promedio de finalistas × 1.25)`, máximo 100, con tres veces los PS normales de ese nivel: tres finalistas de nivel 20 enfrentan nivel 25 con 660 PS. El público acumula 100 taps por una curación de 2% de PS máximos, limitada globalmente a 4% durante cualquier ventana de cinco segundos, aunque sean viewers diferentes. Cada entrenador acumula 50 taps por 5% de PS de su Pokémon, con máximo de 10% en cinco segundos. Se redondean los PS hacia abajo. No se revive. Los bloques que exceden el límite se descartan, sin guardarse como curaciones futuras.
+
+En la final del recorrido de prueba se habilitan los taps reales del panel: usa un nombre de finalista para ayudarlo o cualquier otro nombre para apoyar al jefe. **+100** y **+1000** permiten comprobar el límite; el panel muestra nivel, PS exactos, progreso y última curación. Los diez Pokémon simulados siguen en nivel 20.
